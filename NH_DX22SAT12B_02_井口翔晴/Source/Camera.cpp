@@ -14,7 +14,7 @@ Camera::~Camera()
 {
 }
 
-DirectX::XMFLOAT4X4 Camera::GetViewMatrix(bool transpose)
+DirectX::XMFLOAT4X4 Camera::GetViewMatrix(bool transpose) const
 {
 	//ビュー変換行列の取得
 	DirectX::XMMATRIX view;
@@ -37,7 +37,7 @@ DirectX::XMFLOAT4X4 Camera::GetViewMatrix(bool transpose)
 	return mat;
 }
 
-DirectX::XMFLOAT4X4 Camera::GetProjectionMatrix(bool transpose)
+DirectX::XMFLOAT4X4 Camera::GetProjectionMatrix(bool transpose) const
 {
 	//プロジェクション変換行列の作成
 	DirectX::XMMATRIX proj;

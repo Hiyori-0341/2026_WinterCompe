@@ -1,11 +1,11 @@
 #include "Input.h"
-#include "InputKeyboard.h"
+#include "InputManager.h"
 
-namespace { InputKeyboard keyboard; }
-HRESULT InitInput() { return keyboard.InitInput(); }
-void UninitInput() { keyboard.UninitInput(); }
-void UpdateInput() { keyboard.UpdateInput(); }
-bool IsKeyPress(BYTE key) { return keyboard.IsKeyPress(key); }
-bool IsKeyTrigger(BYTE key) { return keyboard.IsKeyTrigger(key); }
-bool IsKeyRelease(BYTE key) { return keyboard.IsKeyRelease(key); }
-bool IsKeyRepeat(BYTE key) { return keyboard.IsKeyRepeat(key); }
+// Legacy entry points delegate to the same devices as the action-based API.
+HRESULT InitInput() { return InputManager::Instance().Init(); }
+void UninitInput() { InputManager::Instance().UnInit(); }
+void UpdateInput() { InputManager::Instance().Update(); }
+bool IsKeyPress(BYTE key) { return InputManager::Instance().IsKeyPress(key); }
+bool IsKeyTrigger(BYTE key) { return InputManager::Instance().IsKeyTrigger(key); }
+bool IsKeyRelease(BYTE key) { return InputManager::Instance().IsKeyRelease(key); }
+bool IsKeyRepeat(BYTE key) { return InputManager::Instance().IsKeyRepeat(key); }

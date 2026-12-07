@@ -1,126 +1,270 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Application">
+      <UniqueIdentifier>{37859297-CB63-41AB-A220-00EE50AF9925}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Audio">
+      <UniqueIdentifier>{1F910752-ED0B-4898-A878-810BC20F32B5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="リソース ファイル">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{217E9E38-7FF9-4B46-9B43-DB1DE1A00920}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\System">
-      <UniqueIdentifier>{cefddf4c-25f8-4c1d-8607-61de56336227}</UniqueIdentifier>
+    <Filter Include="Debug">
+      <UniqueIdentifier>{A7AA4AF0-8840-40DC-BCA1-860C265837E5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Application">
-      <UniqueIdentifier>{d673194b-5c9e-4080-b67b-7f46a1565ba8}</UniqueIdentifier>
+    <Filter Include="External">
+      <UniqueIdentifier>{F20471F2-778E-4130-986A-8BD78715C8A6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\System">
-      <UniqueIdentifier>{5858150b-de72-4b6e-8ecf-8f81d5d8b4f6}</UniqueIdentifier>
+    <Filter Include="External\Json">
+      <UniqueIdentifier>{3A7E10E1-3846-482F-AC22-5F6CD58596B8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\Application">
-      <UniqueIdentifier>{5c1a610b-1606-4f4a-817c-d5b1c7d94851}</UniqueIdentifier>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{71436914-83DC-4666-BCD1-23AD1F21EA7D}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Work">
-      <UniqueIdentifier>{d40b6216-14f8-474d-bd1d-053eaf07e0c5}</UniqueIdentifier>
+    <Filter Include="Graphics\DirectX">
+      <UniqueIdentifier>{DA49F075-25FF-4B76-8940-A75EF002E314}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\System\DirectX">
-      <UniqueIdentifier>{f3668724-0776-4a81-bfe4-460b3b211f3f}</UniqueIdentifier>
+    <Filter Include="Graphics\Geometry">
+      <UniqueIdentifier>{A2ED967D-AD61-4606-B7D3-6C74A9652773}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\System\DirectX">
-      <UniqueIdentifier>{36a071c1-5faa-4aab-876a-ec9bef09e703}</UniqueIdentifier>
+    <Filter Include="Graphics\Model">
+      <UniqueIdentifier>{FD3B5448-6468-4A71-8D84-EDB5F87EFE2E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics\Sprite">
+      <UniqueIdentifier>{C18FB296-8AD3-45B4-A2FC-1BAF378D497A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui">
+      <UniqueIdentifier>{372CB26E-C8AF-42D9-A916-A02B1D23A450}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui\Backends">
+      <UniqueIdentifier>{A8E49A6D-77B1-47B8-9D8B-82AEF3F72D1A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{55136CA2-A45F-44B3-85B8-1F0D28FDE302}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{2F49AA13-7E1C-485F-BD58-DF7F2734EFA9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{F41F066E-B4C5-4BC4-8012-34B1AB4624C8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utility">
+      <UniqueIdentifier>{4A172801-F854-4201-ADC0-97EEF1E0CBD5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GamePlay">
+      <UniqueIdentifier>{241ee877-183a-44b7-818f-86ab879dde61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GamePlay\Player">
+      <UniqueIdentifier>{ccab8994-b0c2-4094-a67c-173bb9e262b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GamePlay\Stage">
+      <UniqueIdentifier>{21dfa76b-91ee-457b-9b08-9fe7f24f3ec9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Startup.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Sprite.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Input.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Geometory.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="SceneGame.cpp">
-      <Filter>ソース ファイル\Application</Filter>
-    </ClCompile>
     <ClCompile Include="Main.cpp">
-      <Filter>ソース ファイル\Application</Filter>
+      <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="_model.cpp">
-      <Filter>ソース ファイル\Work</Filter>
+    <ClCompile Include="Startup.cpp">
+      <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="_geometory.cpp">
-      <Filter>ソース ファイル\Work</Filter>
+    <ClCompile Include="Sound.cpp">
+      <Filter>Audio</Filter>
     </ClCompile>
-    <ClCompile Include="Model.cpp">
-      <Filter>ソース ファイル\System</Filter>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Camera</Filter>
     </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>ソース ファイル\System</Filter>
+    <ClCompile Include="DebugGui.cpp">
+      <Filter>Debug</Filter>
     </ClCompile>
     <ClCompile Include="DirectX.cpp">
-      <Filter>ソース ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="MeshBuffer.cpp">
-      <Filter>ソース ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="Shader.cpp">
-      <Filter>ソース ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="ShaderList.cpp">
-      <Filter>ソース ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="Texture.cpp">
-      <Filter>ソース ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
+    </ClCompile>
+    <ClCompile Include="_geometory.cpp">
+      <Filter>Graphics\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Geometory.cpp">
+      <Filter>Graphics\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="_model.cpp">
+      <Filter>Graphics\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>Graphics\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Sprite.cpp">
+      <Filter>Graphics\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_tables.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\backends\imgui_impl_dx11.cpp">
+      <Filter>ImGui\Backends</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\backends\imgui_impl_win32.cpp">
+      <Filter>ImGui\Backends</Filter>
+    </ClCompile>
+    <ClCompile Include="Input.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="InputController.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="InputKeyboard.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="InputManager.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneFade.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneGame.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneTitle.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="UIBase.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Transform.cpp">
+      <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelRenderer.cpp">
+      <Filter>Graphics\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>GamePlay\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Ground.cpp">
+      <Filter>GamePlay\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="GameCamera.cpp">
+      <Filter>Camera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Geometory.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Input.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Sprite.h">
-      <Filter>ヘッダー ファイル\System</Filter>
+      <Filter>Application</Filter>
     </ClInclude>
     <ClInclude Include="Main.h">
-      <Filter>ヘッダー ファイル\Application</Filter>
+      <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="SceneGame.h">
-      <Filter>ヘッダー ファイル\Application</Filter>
+    <ClInclude Include="Sound.h">
+      <Filter>Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Model.h">
-      <Filter>ヘッダー ファイル\System</Filter>
+    <ClInclude Include="Camera.h">
+      <Filter>Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>ヘッダー ファイル\System</Filter>
+    <ClInclude Include="DebugGui.h">
+      <Filter>Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="json.hpp">
+      <Filter>External\Json</Filter>
     </ClInclude>
     <ClInclude Include="DirectX.h">
-      <Filter>ヘッダー ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="MeshBuffer.h">
-      <Filter>ヘッダー ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="Shader.h">
-      <Filter>ヘッダー ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="ShaderList.h">
-      <Filter>ヘッダー ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="Texture.h">
-      <Filter>ヘッダー ファイル\System\DirectX</Filter>
+      <Filter>Graphics\DirectX</Filter>
+    </ClInclude>
+    <ClInclude Include="Geometory.h">
+      <Filter>Graphics\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>Graphics\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Sprite.h">
+      <Filter>Graphics\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="Input.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputAction.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputController.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputKeyboard.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputManager.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneFade.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneGame.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneTitle.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="UIBase.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Easing.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Transform.h">
+      <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelRenderer.h">
+      <Filter>Graphics\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>GamePlay\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="GameCamera.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Ground.h">
+      <Filter>GamePlay\Stage</Filter>
     </ClInclude>
   </ItemGroup>
-<ItemGroup><ClCompile Include="InputKeyboard.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="InputController.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="Sound.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="Camera.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClInclude Include="Easing.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="InputKeyboard.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="InputController.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="Sound.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="Camera.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude></ItemGroup><ItemGroup><ClCompile Include="SceneManager.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="SceneTitle.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="SceneFade.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="UIBase.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="DebugGui.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\imgui.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\imgui_draw.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\imgui_tables.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\imgui_widgets.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\backends\imgui_impl_dx11.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClCompile Include="ImGui\backends\imgui_impl_win32.cpp"><Filter>ソース ファイル\System</Filter></ClCompile><ClInclude Include="SceneManager.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="SceneTitle.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="SceneFade.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="UIBase.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="DebugGui.h"><Filter>ヘッダー ファイル\System</Filter></ClInclude><ClInclude Include="json.hpp"><Filter>ヘッダー ファイル\System</Filter></ClInclude></ItemGroup></Project>
+</Project>

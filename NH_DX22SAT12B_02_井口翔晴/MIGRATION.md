@@ -15,7 +15,7 @@
 - Enter：ゲームへ移動。以前の移動・拡縮デモを維持。
 - Esc：ゲームからタイトルへ戻る。
 - F1：デバッグGUI表示切り替え（Debug構成）。
-- 矢印／左スティック：デモの四角を移動。R／A：リセット。
+- WASD／矢印／十字キー／左スティック：デモの四角を移動。R／X：リセット。
 
 タイトル画像、HUD、文字描画、射撃、敵、ダンジョン自動生成は今回の移植には含めていない。タイトル表示を完成させる際はUIBaseを使う画像UI等を追加する。
 
@@ -28,3 +28,13 @@ ModelとAnimationManagerはセットでの検証、Effekseerは関連ライブ�
 ## 検証
 
 MSVC v143でx64 Debug/Releaseをビルド確認する。画面・入力・音声の実機動作確認は別途必要。
+
+## 入力と音声の統合
+
+InputManagerを入力専用として追加しました。HEW版にあったInputSound依存、音源読み込み、BGM/SE再生API、音声Update・終了処理は持ち込んでいません。音声はMainからSoundを直接管理します。
+
+MainでInputManagerを初期化し、毎フレーム1回だけUpdateしてから各シーンを更新します。タイトル・ゲーム・デバッグGUIはInputAction/DebugKeyで入力を取得します。SceneGameは個別のInputControllerを所有しません。既存Input.hの関数も同じInputManagerへ委譲するため、互換APIと混在しても別の入力デバイスは作成されません。ただしUpdateInputとInputManager::Updateを同じフレームで両方呼ばないでください。
+
+InputActionの割り当てはInputManager.cppのGetBindingに集約しています。DecideはEnter/A、CancelはEsc/B、ResetはR/X、PauseはP/Startです。移動はWASD・矢印・十字キー・左スティックに対応し、入力の合成後に長さを1以下に制限します。斜め方向も同じ最大速度です。Pauseは割り当てのみで、ゲームのポーズ機能はまだありません。
+
+Main → InputManager / Sound → SceneManager → 各Sceneという構成です。キー割り当てを変更する際、シーン側へのWin32キーコードやXInputボタン定数の追加は不要です。

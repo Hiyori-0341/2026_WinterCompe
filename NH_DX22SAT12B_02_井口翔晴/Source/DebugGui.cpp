@@ -1,5 +1,5 @@
 #include "DebugGui.h"
-#include "Input.h"
+#include "InputManager.h"
 
 // IMGUI
 #include "imgui.h"
@@ -38,7 +38,7 @@ HRESULT InitDebugGui(HWND hWnd, ID3D11Device* device, ID3D11DeviceContext* conte
 void UpdateDebugGui()
 {
 #ifdef _DEBUG
-	if(IsKeyTrigger(VK_F1))
+	if(InputManager::Instance().IsTrigger(DebugKey::ToggleDebugGui))
 	{
 		s_showDebugGui = !s_showDebugGui;
 	}

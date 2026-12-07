@@ -108,9 +108,9 @@ public:
 	{
 		Vertices		vertices;
 		Indices			indices;
-		unsigned int	materialID;
+		unsigned int	materialID = 0;
 		Bones			bones;
-		MeshBuffer*		pMesh;
+		MeshBuffer*		pMesh = nullptr;
 	};
 	using Meshes = std::vector<Mesh>;
 
@@ -184,7 +184,7 @@ public:
 
 private:
 	// äeéÌê∂ê¨
-	void MakeMesh(const void* ptr, float scale, Flip flip);
+	bool MakeMesh(const void* ptr, float scale, Flip flip);
 	void MakeMaterial(const void* ptr, std::string directory);
 	void MakeBoneNodes(const void* ptr);
 	void MakeWeight(const void* ptr, int meshIdx);

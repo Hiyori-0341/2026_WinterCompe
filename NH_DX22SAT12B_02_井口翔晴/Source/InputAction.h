@@ -1,0 +1,15 @@
+#pragma once
+
+// Logical actions shared by keyboard and the first XInput controller.
+enum class InputAction
+{
+    Decide, 
+    Cancel,
+    Pause, 
+    Up,
+    Down,
+    Left,
+    Right,
+    Reset
+};
+enum class DebugKey { ToggleDebugGui };
