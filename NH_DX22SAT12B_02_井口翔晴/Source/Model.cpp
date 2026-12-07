@@ -135,24 +135,17 @@ Model::~Model()
 */
 void Model::Reset()
 {
-	auto meshIt = m_meshes.begin();
-	while (meshIt != m_meshes.end())
-	{
-		if (meshIt->pMesh) delete meshIt->pMesh;
-		++meshIt;
-	}
-
-	auto matIt = m_materials.begin();
-	while (matIt != m_materials.end())
-	{
-		if (matIt->pTexture) delete matIt->pTexture;
-		++matIt;
-	}
+    for (auto& mesh : m_meshes) { SAFE_DELETE(mesh.pMesh); }
+    for (auto& material : m_materials) { SAFE_DELETE(material.pTexture); }
+    m_meshes.clear();
+    m_materials.clear();
+    m_nodes.clear();
+    m_animes.clear();
+    for (auto& transforms : m_nodeTransform) transforms.clear();
+    m_playNo = m_blendNo = ANIME_NONE;
+    m_parametric[0] = m_parametric[1] = ANIME_NONE;
 }
 
-/*
-* @brief 頂点シェーダー設定
-*/
 void Model::SetVertexShader(VertexShader* vs)
 {
 	m_pVS = vs;
@@ -213,7 +206,10 @@ bool Model::Load(const char* file, float scale, Flip flip)
 	// ノードの作成
 	MakeBoneNodes(pScene);
 	// メッシュ作成
-	MakeMesh(pScene, scale, flip);
+	if (!MakeMesh(pScene, scale, flip)) {
+        Reset();
+        return false;
+    }
 	// マテリアルの作成
 	MakeMaterial(pScene, directory);
 
@@ -248,7 +244,7 @@ void Model::Draw(int meshNo)
 		if (isAutoTexture) {
 			m_pPS->SetTexture(0, m_materials[m_meshes[i].materialID].pTexture);
 		}
-		m_meshes[i].pMesh->Draw();
+		if (m_meshes[i].pMesh) m_meshes[i].pMesh->Draw();
 	}
 }
 

@@ -61,3 +61,14 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+
+# Prebuilt dependencies and game assets are binary files.
+*.lib binary
+*.dll binary
+*.fbx binary
+*.png binary
+*.jpg binary
+*.dds binary
+*.wav binary
+*.ogg binary

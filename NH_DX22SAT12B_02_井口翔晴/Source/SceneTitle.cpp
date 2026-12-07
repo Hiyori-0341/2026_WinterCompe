@@ -1,6 +1,6 @@
 #include "SceneTitle.h"
 #include "SceneManager.h"
-#include "Input.h"
+#include "InputManager.h"
 #include "Defines.h"
 #include <cmath>
 
@@ -12,7 +12,7 @@ SceneTitle::SceneTitle()
 void SceneTitle::Update()
 {
     m_elapsed += 1.0f / fFPS;
-    if (IsKeyTrigger(VK_RETURN)) SceneManager::Instance().RequestChange(SceneType::Game);
+    if (InputManager::Instance().IsTrigger(InputAction::Decide)) SceneManager::Instance().RequestChange(SceneType::Game);
 }
 void SceneTitle::Draw()
 {

@@ -21,8 +21,8 @@ public:
 	//XVˆ—
 	virtual void Update() = 0;
 
-	DirectX::XMFLOAT4X4 GetViewMatrix(bool transpose = true);
-	virtual DirectX::XMFLOAT4X4 GetProjectionMatrix(bool transpose = true);
+	DirectX::XMFLOAT4X4 GetViewMatrix(bool transpose = true) const;
+	virtual DirectX::XMFLOAT4X4 GetProjectionMatrix(bool transpose = true) const;
 
 	//À•W‚Ìİ’è
 	DirectX::XMFLOAT3 GetPos() const;

@@ -361,3 +361,15 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Prebuilt third-party libraries must remain available after cloning.
+!**/Source/DirectXTex/Win32/
+!**/Source/DirectXTex/Win32/Debug/
+!**/Source/DirectXTex/Win32/Release/
+!**/Source/DirectXTex/x64/
+!**/Source/DirectXTex/x64/Debug/
+!**/Source/DirectXTex/x64/Release/
+!**/Source/DirectXTex/**/*.lib
+
+# Local ImGui window layout.
+imgui.ini

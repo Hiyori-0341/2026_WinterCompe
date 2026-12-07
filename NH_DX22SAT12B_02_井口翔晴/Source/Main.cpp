@@ -2,7 +2,7 @@
 #include "DirectX.h"
 #include "Geometory.h"
 #include "Sprite.h"
-#include "Input.h"
+#include "InputManager.h"
 #include "SceneManager.h"
 #include "ShaderList.h"
 #include "Sound.h"
@@ -20,7 +20,7 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
     Sprite::Init();
     ShaderList::Init();
     resourcesReady = true;
-    hr = InitInput();
+    hr = InputManager::Instance().Init();
     if (FAILED(hr)) return hr;
     Sound::Instance().InitSound(); // Audio remains optional.
     hr = InitDebugGui(hWnd, GetDevice(), GetContext());
@@ -34,7 +34,7 @@ void Uninit()
     SceneManager::Instance().Shutdown();
     if (guiReady) { UninitDebugGui(); guiReady=false; }
     Sound::Instance().UninitSound();
-    UninitInput();
+    InputManager::Instance().UnInit();
     if (resourcesReady) {
         ShaderList::Uninit();
         Sprite::Uninit();
@@ -45,7 +45,7 @@ void Uninit()
 }
 void Update()
 {
-    UpdateInput();
+    InputManager::Instance().Update();
     UpdateDebugGui();
     Sound::Instance().Update(1.0f / 60.0f);
     BeginDebugGui();
