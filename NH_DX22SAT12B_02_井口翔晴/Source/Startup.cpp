@@ -1,6 +1,8 @@
 #include <windows.h>
 #include "Defines.h"
 #include "Main.h"
+#include "ImGui/backends/imgui_impl_win32.h"
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 #include <stdio.h>
 #include <crtdbg.h>
 
@@ -111,7 +113,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 // ウィンドウプロシージャ
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
-	switch (message)
+	if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam)) return 1;
+    switch (message)
 	{
 	case WM_DESTROY:
 		PostQuitMessage(0);

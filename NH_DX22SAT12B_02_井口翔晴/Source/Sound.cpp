@@ -1,4 +1,4 @@
-﻿#include "Sound.h"
+#include "Sound.h"
 
 #include <fstream>
 #include <cstdint>
@@ -205,6 +205,13 @@ void Sound::Play(int soundId, bool loop, float volume)
 
 	sound.voice->SetVolume(volume);
 
+	//音量とフェード状態の初期化
+	sound.volume = volume;
+	sound.isFade = false;
+	sound.isFadeOut = false;
+	sound.isPauseAfterFade = false;
+	sound.isPaused = false;
+
 	XAUDIO2_BUFFER buffer = {};
 
 	buffer.AudioBytes = static_cast<UINT32>(sound.audioData.size());
@@ -237,4 +244,189 @@ void Sound::Stop(int soundId)
 		sound.voice->Stop();
 		sound.voice->FlushSourceBuffers();
 	}
+
+	//フェード状態を解除
+	sound.isFade = false;
+	sound.isFadeOut = false;
+	sound.isPauseAfterFade = false;
+	sound.isPaused = false;
+}
+
+void Sound::Update(float deltaTime)
+{
+	for (auto& pair : m_sounds)
+	{
+		auto& sound = *pair.second;
+
+		// フェード中なら処理をする
+		if (!sound.isFade || sound.voice == nullptr)
+			continue;
+
+		//経過時間を加算
+		sound.fadeElapsed += deltaTime;
+
+		//フェードの進行度計算
+		float t = sound.fadeElapsed / sound.fadeTime;
+
+		if (t >= 1.0f)
+		{
+			t = 1.0f;
+		}
+
+		//音量を線形補間
+		sound.volume = sound.startVolume + 
+			(sound.targetVolume - sound.startVolume) * t;
+
+		//音量を反映
+		sound.voice->SetVolume(sound.volume);
+
+		//フェード終了判定
+		if (t >= 1.0f)
+		{
+			if (sound.isFadeOut)
+			{
+				if (sound.isPauseAfterFade)
+				{
+					//一時停止
+					Pause(pair.first);
+				}
+				else
+				{
+					//完全停止
+					Stop(pair.first);
+				}
+			}
+
+			sound.isFade = false;
+
+		}
+	}
+}
+
+void Sound::FadeIn(int soundId, float time, float volume)
+{
+	const auto it = m_sounds.find(soundId);
+	if (it == m_sounds.end()) return;
+
+	auto& sound = *it->second;
+
+	if (sound.voice == nullptr) return;
+
+	//時間が0以下なら通常再生
+	if (time <= 0.0f)
+	{
+		Play(soundId, true, volume);
+		return;
+	}
+
+	//音量0でBGMを再生
+	Play(soundId, true, 0.0f);
+
+	sound.startVolume = 0.0f;
+	sound.targetVolume = volume;
+
+	sound.fadeTime = time;
+	sound.fadeElapsed = 0.0f;
+
+	sound.isFade = true;
+	sound.isFadeOut = false;
+}
+
+void Sound::FadeOut(int soundId, float time, bool pause)
+{
+	const auto it = m_sounds.find(soundId);
+	if (it == m_sounds.end()) return;
+
+	auto& sound = *it->second;
+
+	//時間が0以下なら停止
+	if (time <= 0.0f)
+	{
+		if (pause)
+		{
+			Pause(soundId);
+            } else { Stop(soundId);
+		}
+		return;
+	}
+
+	//現在の音量から0まで下げる
+	sound.startVolume = sound.volume;
+	sound.targetVolume = 0.0f;
+
+	sound.fadeTime = time;
+	sound.fadeElapsed = 0.0f;
+
+	sound.isFade = true;
+	sound.isFadeOut = true;
+
+	//フェード後に一時停止するか
+	sound.isPauseAfterFade = pause;
+}
+void Sound::Pause(int soundId)
+{
+
+	const auto it = m_sounds.find(soundId);
+	if (it == m_sounds.end()) return;
+
+	auto& sound = *it->second;
+
+	if (sound.voice == nullptr) return;
+
+	//音声を一時停止
+	if (FAILED(sound.voice->Stop()))return;
+
+	//状態を変更
+	sound.isFade = false;
+	sound.isFadeOut = false;
+	sound.isPauseAfterFade = false;
+	sound.isPaused = true;
+}
+
+/// <summary>
+/// 一時停止した位置から再生する
+/// </summary>
+void Sound::ResumeFadeIn(int soundId, float time, float volume)
+{
+	const auto it = m_sounds.find(soundId);
+	if (it == m_sounds.end()) return;
+
+	auto& sound = *it->second;
+
+	if (sound.voice == nullptr) return;
+
+	//一時停止中でないなら処理しない
+	if (!sound.isPaused) return;
+
+	//時間が0以下なら指定した音量で再開
+	if (time <= 0.0f)
+	{
+		sound.volume = volume;
+		sound.voice->SetVolume(volume);
+
+		if (FAILED(sound.voice->Start()))return;
+
+		sound.isPaused = false;
+		return;
+	}
+
+	//音量を0に設定
+	sound.volume = 0.0f;
+	sound.voice->SetVolume(0.0f);
+
+	//停止した位置から再生
+	if (FAILED(sound.voice->Start())) return;
+
+	sound.isPaused = false;
+
+	//フェードインの設定
+	sound.startVolume = 0.0f;
+	sound.targetVolume = volume;
+
+	sound.fadeTime = time;
+	sound.fadeElapsed = 0.0f;
+
+	sound.isFade = true;
+	sound.isFadeOut = false;
+	sound.isPauseAfterFade = false;
 }

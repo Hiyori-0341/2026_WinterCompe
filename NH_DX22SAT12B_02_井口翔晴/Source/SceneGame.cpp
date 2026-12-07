@@ -3,6 +3,7 @@
 #include "Input.h"
 #include "Geometory.h"
 #include "Sound.h"
+#include "SceneManager.h"
 
 DemoCamera::DemoCamera()
 {
@@ -15,17 +16,18 @@ SceneGame::SceneGame()
 {
     m_controller.Init();
     // Audio initialization is optional on machines without audio devices.
-    Sound::Instance().InitSound();
+
 }
 
 SceneGame::~SceneGame()
 {
     m_controller.UnInit();
-    Sound::Instance().UninitSound();
+
 }
 
 void SceneGame::Update()
 {
+    if (IsKeyTrigger(VK_ESCAPE)) { SceneManager::Instance().RequestChange(SceneType::Title); return; }
     m_controller.Update();
     const Float2 stick = m_controller.GetLeftStick();
     m_x += (stick.x + (IsKeyPress(VK_RIGHT) ? 1.0f : 0.0f)
