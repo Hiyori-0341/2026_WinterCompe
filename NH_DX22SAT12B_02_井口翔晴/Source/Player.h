@@ -12,6 +12,8 @@ public:
 
 	bool Init();
 	void Update(float deltaTime);
+	void UpdateAim(const Camera& camera);
+
 	void Draw(const Camera& camera);
 
 	const Transform& GetTransform() const;

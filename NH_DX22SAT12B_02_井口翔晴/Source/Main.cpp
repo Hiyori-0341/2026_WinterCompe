@@ -20,6 +20,7 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
     Sprite::Init();
     ShaderList::Init();
     resourcesReady = true;
+    InputManager::Instance().SetWindow(hWnd);
     hr = InputManager::Instance().Init();
     if (FAILED(hr)) return hr;
     Sound::Instance().InitSound(); // Audio remains optional.
@@ -45,7 +46,7 @@ void Uninit()
 }
 void Update()
 {
-    InputManager::Instance().Update();
+    InputManager::Instance().Update(1.0f / fFPS);
     UpdateDebugGui();
     Sound::Instance().Update(1.0f / 60.0f);
     BeginDebugGui();

@@ -267,4 +267,4 @@
       <Filter>GamePlay\Stage</Filter>
     </ClInclude>
   </ItemGroup>
-</Project>
+<ItemGroup><ClCompile Include="AimInput.cpp"><Filter>Input</Filter></ClCompile><ClInclude Include="AimInput.h"><Filter>Input</Filter></ClInclude></ItemGroup></Project>
