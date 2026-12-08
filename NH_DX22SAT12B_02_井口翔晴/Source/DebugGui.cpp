@@ -78,7 +78,20 @@ void DrawDebugGui()
 				ImGui::GetIO().DisplaySize.x,
 				ImGui::GetIO().DisplaySize.y);
 
-	ImGui::End();
+	    const auto& aim = InputManager::Instance().GetAimInput();
+    ImGui::Text("Aim: %s (%s)", aim.valid ? "active" : "inactive",
+        aim.device == AimDevice::Mouse ? "mouse" : "controller");
+    ImGui::Text("Aim pixel: %.1f, %.1f", aim.pos.x, aim.pos.y);
+    if (aim.valid) {
+        const ImVec2 origin = ImGui::GetMainViewport()->Pos;
+        const ImVec2 p(origin.x + aim.pos.x, origin.y + aim.pos.y);
+        auto* draw = ImGui::GetForegroundDrawList();
+        const ImU32 color = IM_COL32(255, 220, 80, 255);
+        draw->AddLine(ImVec2(p.x - 8, p.y), ImVec2(p.x + 8, p.y), color, 2.0f);
+        draw->AddLine(ImVec2(p.x, p.y - 8), ImVec2(p.x, p.y + 8), color, 2.0f);
+    }
+
+    ImGui::End();
 
 	//‘€ì•\¦
 

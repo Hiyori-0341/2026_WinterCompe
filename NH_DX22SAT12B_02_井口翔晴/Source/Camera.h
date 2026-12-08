@@ -29,4 +29,11 @@ public:
 
 	//注視点の設定
 	DirectX::XMFLOAT3 GetLook() const;
+
+	// 画面座標から、指定した高さの地面上の座標を求める
+	bool ScreenToGround(
+		const DirectX::XMFLOAT2& screenPos, 
+		const DirectX::XMFLOAT2& viewportSize,
+		float groundY,
+		DirectX::XMFLOAT3& worldPos) const;
 };

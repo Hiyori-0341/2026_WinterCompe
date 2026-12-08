@@ -47,6 +47,9 @@ void SceneGame::Update()
         m_player.GetTransform().GetPos());
 
     m_camera.Update();
+
+	// プレイヤーの照準更新
+	m_player.UpdateAim(m_camera);
 }
 
 void SceneGame::Draw()

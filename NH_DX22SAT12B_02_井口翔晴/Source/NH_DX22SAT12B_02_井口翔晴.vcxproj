@@ -168,6 +168,7 @@
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="Ground.cpp" />
     <ClCompile Include="InputManager.cpp" />
+    <ClCompile Include="AimInput.cpp" />
     <ClCompile Include="DirectX.cpp" />
     <ClCompile Include="Geometory.cpp" />
     <ClCompile Include="Input.cpp" />
@@ -192,6 +193,7 @@
     <ClInclude Include="Ground.h" />
     <ClInclude Include="InputAction.h" />
     <ClInclude Include="InputManager.h" />
+    <ClInclude Include="AimInput.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="DirectX.h" />
     <ClInclude Include="Geometory.h" />
