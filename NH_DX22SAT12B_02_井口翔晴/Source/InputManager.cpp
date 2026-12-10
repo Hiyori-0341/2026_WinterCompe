@@ -340,8 +340,9 @@ int InputManager::GetDebugBinding(DebugKey debug) const
 {
     switch (debug)
     {
-    case DebugKey::ToggleDebugGui:
-        return VK_F1;
+    case DebugKey::ToggleDebugGui:  return VK_F1;
+    case DebugKey::DamagePlayer: return VK_F2;
+    case DebugKey::HealPlayer: return VK_F3;
     }
 
     return 0;

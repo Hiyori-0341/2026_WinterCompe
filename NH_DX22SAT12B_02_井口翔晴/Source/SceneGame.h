@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "BulletManager.h"
 #include "Target.h"
+#include "GameHUD.h"
 
 class DemoCamera final : public Camera
 {
@@ -37,4 +38,6 @@ private:
 	BulletManager m_bullets;
 
     Target m_target;
+
+    GameHUD m_hud;
 };

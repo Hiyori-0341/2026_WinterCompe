@@ -14,9 +14,14 @@ void UIBase::Hide()
 	m_isVisible = false;
 }
 
-void UIBase::DrawSprite(Texture& tex, DirectX::XMFLOAT2 pos, DirectX::XMFLOAT2 size,float alpha)
+void UIBase::DrawSprite(Texture& tex, DirectX::XMFLOAT2 pos, DirectX::XMFLOAT2 size, float alpha)
 {
-	if (!IsVisible() || !tex.GetResource()) return;
+    DrawSprite(tex, pos, size, DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, alpha));
+}
+
+void UIBase::DrawSprite(Texture& tex, DirectX::XMFLOAT2 pos, DirectX::XMFLOAT2 size, const DirectX::XMFLOAT4& color)
+{
+    if (!IsVisible() || !tex.GetResource()) return;
 
 
     // 画面中央が原点。単位はpx、右・上が正
@@ -53,7 +58,7 @@ void UIBase::DrawSprite(Texture& tex, DirectX::XMFLOAT2 pos, DirectX::XMFLOAT2 s
 
     Sprite::SetUVPos({ 0.0f, 0.0f });
     Sprite::SetUVScale({ 1.0f, 1.0f });
-    Sprite::SetColor({ 1.0f, 1.0f, 1.0f, alpha });
+    Sprite::SetColor(color);
 
     Sprite::SetTexture(&tex);
     Sprite::Draw();

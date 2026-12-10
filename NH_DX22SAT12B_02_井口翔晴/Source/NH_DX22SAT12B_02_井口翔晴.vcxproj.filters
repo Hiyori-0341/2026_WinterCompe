@@ -70,6 +70,9 @@
     <Filter Include="GamePlay\Target">
       <UniqueIdentifier>{5751ea9b-c6d2-4f3b-a569-ed6adc5f8d27}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Status">
+      <UniqueIdentifier>{97c52fd9-7284-471e-8b34-af51ac6c66db}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -192,6 +195,13 @@
     <ClCompile Include="Target.cpp">
       <Filter>GamePlay\Target</Filter>
     </ClCompile>
+    <ClCompile Include="Health.cpp">
+      <Filter>GamePlay\Status</Filter>
+    </ClCompile>
+    <ClCompile Include="UIGauge.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="GameHUD.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -298,6 +308,15 @@
     </ClInclude>
     <ClInclude Include="Target.h">
       <Filter>GamePlay\Target</Filter>
+    </ClInclude>
+    <ClInclude Include="Health.h">
+      <Filter>GamePlay\Status</Filter>
+    </ClInclude>
+    <ClInclude Include="GameHUD.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIGauge.h">
+      <Filter>UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
