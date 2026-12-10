@@ -32,6 +32,7 @@ private:
     float m_y = 0.0f;
     float m_elapsed = 0.0f;
 
+    float m_deadTimer = 0.0f;
 private:
     Player m_player;
     Ground m_ground;

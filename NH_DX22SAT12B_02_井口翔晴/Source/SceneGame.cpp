@@ -42,6 +42,23 @@ void SceneGame::Update()
         return;
     }
 
+    // 死亡後、操作を止めて、少し待ってからシーンを切り替える
+    if (m_player.GetHealth().IsDead())
+    {
+        constexpr float GAMEOVER_DELAY = 1.0f;
+
+        m_deadTimer += dt;
+        m_bullets.Update(dt);
+        m_hud.Update(dt, m_player.GetHealth());
+
+        if (m_deadTimer >= GAMEOVER_DELAY)
+        {
+            SceneManager::Instance().RequestChange(SceneType::GameOver);
+        }
+
+        return;
+    }
+
     // プレイヤーの更新処理
     m_player.Update(dt);
 
