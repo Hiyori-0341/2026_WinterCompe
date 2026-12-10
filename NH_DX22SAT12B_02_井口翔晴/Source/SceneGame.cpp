@@ -57,6 +57,13 @@ void SceneGame::Update()
 
 	// ’e‚Ì“–‚½‚è”»’è
 	CheckBulletHits();
+
+#ifdef _DEBUG
+    if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
+    if (input.IsTrigger(DebugKey::HealPlayer)) m_player.GetHealth().Heal(10.0f);
+#endif
+
+    m_hud.Update(dt, m_player.GetHealth());
 }
 
 void SceneGame::Draw()
@@ -78,6 +85,7 @@ void SceneGame::Draw()
     m_player.DrawDebug(m_camera);
 #endif
 
+    m_hud.Draw();
 }
 
 void SceneGame::CheckBulletHits()

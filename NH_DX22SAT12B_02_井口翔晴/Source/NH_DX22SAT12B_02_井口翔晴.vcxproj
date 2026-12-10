@@ -169,7 +169,9 @@
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="GameCamera.cpp" />
+    <ClCompile Include="GameHUD.cpp" />
     <ClCompile Include="Ground.cpp" />
+    <ClCompile Include="Health.cpp" />
     <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="AimInput.cpp" />
     <ClCompile Include="DirectX.cpp" />
@@ -189,6 +191,7 @@
     <ClCompile Include="Target.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="UIGauge.cpp" />
     <ClCompile Include="_geometory.cpp" />
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
@@ -197,7 +200,9 @@
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="GameCamera.h" />
+    <ClInclude Include="GameHUD.h" />
     <ClInclude Include="Ground.h" />
+    <ClInclude Include="Health.h" />
     <ClInclude Include="InputAction.h" />
     <ClInclude Include="InputManager.h" />
     <ClInclude Include="AimInput.h" />
@@ -217,6 +222,7 @@
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="Target.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="UIGauge.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputKeyboard.cpp" />

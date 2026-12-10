@@ -20,6 +20,7 @@ Player::Player()
 	, m_fireTimer(0.0f)
 	, m_fireInterval(0.15f)
 	, m_moveSpeed(PLAYER_MOVE_SPEED)
+	, m_health(100.0f)
 {}
 
 Player::~Player()
@@ -137,4 +138,14 @@ DirectX::XMFLOAT3 Player::GetForward() const
 	return { std::sin(m_aimYaw),
 			 0.0f,
 			 std::cos(m_aimYaw) };
+}
+
+Health& Player::GetHealth()
+{
+	return m_health;
+}
+
+const Health& Player::GetHealth() const
+{
+	return m_health;
 }

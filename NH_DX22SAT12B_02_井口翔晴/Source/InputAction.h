@@ -13,4 +13,10 @@ enum class InputAction
     Right,
     Reset
 };
-enum class DebugKey { ToggleDebugGui };
+
+enum class DebugKey
+{ 
+    ToggleDebugGui ,
+    DamagePlayer,
+    HealPlayer
+};

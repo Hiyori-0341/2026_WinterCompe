@@ -1,6 +1,7 @@
 #pragma once
 #include "Transform.h"
 #include "ModelRenderer.h"
+#include  "Health.h"
 
 class Camera;
 class BulletManager;
@@ -35,4 +36,11 @@ private:
 	float m_modelYawOffset;
 	float m_fireTimer;
 	float m_fireInterval;
+
+public:
+	Health& GetHealth();
+	const Health& GetHealth() const;
+
+private:
+	Health m_health;
 };

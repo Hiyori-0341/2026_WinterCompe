@@ -18,6 +18,12 @@ public:
 		DirectX::XMFLOAT2 pos,
 		DirectX::XMFLOAT2 size,
 		float alpha = 1.0f);
+	void DrawSprite(
+		Texture& tex,
+		DirectX::XMFLOAT2 pos,
+		DirectX::XMFLOAT2 size,
+		const DirectX::XMFLOAT4& color);
+
 
 	bool IsVisible() const;
 
