@@ -168,6 +168,7 @@
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="DebugWallTest.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
     <ClCompile Include="Ground.cpp" />
@@ -200,6 +201,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="DebugWallTest.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />
     <ClInclude Include="Ground.h" />
