@@ -4,11 +4,13 @@
 #include "Geometory.h"
 #include "DirectX.h"
 
+constexpr int   HALF_COUNT = 20;
+constexpr float SPACING = 1.0f;
+constexpr float EXTENT = HALF_COUNT * SPACING;
+
+
 void Ground::Draw(const Camera& camera)
 {
-	constexpr int halfCount = 20;
-	constexpr float spacing = 1.0f;
-	constexpr float extent = halfCount * spacing;
 
 	DirectX::XMFLOAT4X4 world;
 
@@ -25,21 +27,21 @@ void Ground::Draw(const Camera& camera)
 
 	const DirectX::XMFLOAT4 gridColor{ 0.35f,0.35f,0.35f,1.0f };
 
-	for (int i = -halfCount; i <= halfCount; ++i)
+	for (int i = -HALF_COUNT; i <= HALF_COUNT; ++i)
 	{
-		const float pos = i * spacing;
+		const float pos = i * SPACING;
 
 		// X•ûŒü‚ÉL‚Ñ‚éü
 		Geometory::AddLine(
-			{ -extent, 0.0f, pos },
-			{  extent, 0.0f, pos },
+			{ -EXTENT, 0.0f, pos },
+			{  EXTENT, 0.0f, pos },
 			gridColor
 		);
 
 		// Z•ûŒü‚ÉL‚Ñ‚éü
 		Geometory::AddLine(
-			{ pos, 0.0f, -extent },
-			{ pos, 0.0f,  extent },
+			{ pos, 0.0f, -EXTENT },
+			{ pos, 0.0f,  EXTENT },
 			gridColor
 		);
 	}
