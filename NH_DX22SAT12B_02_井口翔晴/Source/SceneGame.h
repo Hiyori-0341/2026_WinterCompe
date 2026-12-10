@@ -4,7 +4,7 @@
 #include "GameCamera.h"
 #include "Ground.h"
 #include "Player.h"
-
+#include "BulletManager.h"
 
 class DemoCamera final : public Camera
 {
@@ -30,4 +30,5 @@ private:
 private:
     Player m_player;
     Ground m_ground;
+	BulletManager m_bullets;
 };

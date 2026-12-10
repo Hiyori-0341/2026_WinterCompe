@@ -32,6 +32,8 @@ SceneGame::~SceneGame() = default;
 
 void SceneGame::Update()
 {
+	const float dt = 1.0f / fFPS;
+
     auto& input = InputManager::Instance();
 
     // タイトルに戻る処理
@@ -41,7 +43,7 @@ void SceneGame::Update()
     }
 
     // プレイヤーの更新処理
-    m_player.Update(1.0f / fFPS);
+    m_player.Update(dt);
 
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
@@ -50,6 +52,11 @@ void SceneGame::Update()
 
 	// プレイヤーの照準更新
 	m_player.UpdateAim(m_camera);
+    m_player.UpdateFire(dt,m_bullets);
+	m_bullets.Update(dt);
+
+
+
 }
 
 void SceneGame::Draw()
@@ -59,5 +66,13 @@ void SceneGame::Draw()
 
     // プレイヤーの描画処理
     m_player.Draw(m_camera);
+
+	// 弾の描画処理
+	m_bullets.Draw(m_camera);
+
+#ifdef _DEBUG
+    // デバッグ描画
+    m_player.DrawDebug(m_camera);
+#endif
 
 }

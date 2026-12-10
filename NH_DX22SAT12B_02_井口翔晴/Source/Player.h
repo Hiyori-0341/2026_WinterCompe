@@ -3,6 +3,7 @@
 #include "ModelRenderer.h"
 
 class Camera;
+class BulletManager;
 
 class Player
 {
@@ -13,14 +14,25 @@ public:
 	bool Init();
 	void Update(float deltaTime);
 	void UpdateAim(const Camera& camera);
+	void UpdateFire(float deltaTime, BulletManager& bullets);
 
 	void Draw(const Camera& camera);
+#ifdef _DEBUG
+	void DrawDebug(const Camera& camera);
+#endif
+
 
 	const Transform& GetTransform() const;
+	DirectX::XMFLOAT3 GetForward() const;
 
 private:
 	Transform m_transform;
 	ModelRenderer m_renderer;
 
 	float m_moveSpeed;
+
+	float m_aimYaw;
+	float m_modelYawOffset;
+	float m_fireTimer;
+	float m_fireInterval;
 };
