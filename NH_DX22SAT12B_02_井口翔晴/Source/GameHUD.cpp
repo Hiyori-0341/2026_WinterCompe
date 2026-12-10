@@ -39,7 +39,7 @@ GameHUD::GameHUD()
 	// ç∂è„Ç…îzíu
 	m_hpGauge.SetPos({
 		-SCREEN_WIDTH * 0.5f + MARGIN + HP_WIDTH * 0.5f,
-		 SCREEN_HEIGHT * 0.5f + MARGIN - HP_HEIGHT * 0.5f
+		 SCREEN_HEIGHT * 0.5f - MARGIN - HP_HEIGHT * 0.5f
 		});
 
 }

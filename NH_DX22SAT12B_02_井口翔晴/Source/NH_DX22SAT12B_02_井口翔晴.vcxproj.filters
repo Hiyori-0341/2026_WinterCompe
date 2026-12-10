@@ -201,7 +201,9 @@
     <ClCompile Include="UIGauge.cpp">
       <Filter>UI</Filter>
     </ClCompile>
-    <ClCompile Include="GameHUD.cpp" />
+    <ClCompile Include="GameHUD.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
