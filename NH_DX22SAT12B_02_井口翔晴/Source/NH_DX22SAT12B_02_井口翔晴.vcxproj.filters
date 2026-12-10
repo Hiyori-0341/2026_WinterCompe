@@ -64,6 +64,12 @@
     <Filter Include="GamePlay\Bullet">
       <UniqueIdentifier>{c789491b-ac33-4547-bf32-5d6f6efd0cf8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Collision">
+      <UniqueIdentifier>{29381315-4850-4455-bee5-9b2487a29f81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GamePlay\Target">
+      <UniqueIdentifier>{5751ea9b-c6d2-4f3b-a569-ed6adc5f8d27}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -180,6 +186,12 @@
     <ClCompile Include="BulletManager.cpp">
       <Filter>GamePlay\Bullet</Filter>
     </ClCompile>
+    <ClCompile Include="Collision.cpp">
+      <Filter>GamePlay\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Target.cpp">
+      <Filter>GamePlay\Target</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -280,6 +292,12 @@
     </ClInclude>
     <ClInclude Include="BulletManager.h">
       <Filter>GamePlay\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Collision.h">
+      <Filter>GamePlay\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Target.h">
+      <Filter>GamePlay\Target</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

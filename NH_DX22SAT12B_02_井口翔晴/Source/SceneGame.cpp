@@ -1,6 +1,6 @@
 #include "SceneGame.h"
 #include "InputManager.h"
-
+#include "Collision.h"
 #include "SceneManager.h"
 
 DemoCamera::DemoCamera()
@@ -55,14 +55,17 @@ void SceneGame::Update()
     m_player.UpdateFire(dt,m_bullets);
 	m_bullets.Update(dt);
 
-
-
+	// 弾の当たり判定
+	CheckBulletHits();
 }
 
 void SceneGame::Draw()
 {
     // 地面の描画処理
     m_ground.Draw(m_camera);
+
+	// 標的の描画処理
+	m_target.Draw(m_camera);
 
     // プレイヤーの描画処理
     m_player.Draw(m_camera);
@@ -75,4 +78,35 @@ void SceneGame::Draw()
     m_player.DrawDebug(m_camera);
 #endif
 
+}
+
+void SceneGame::CheckBulletHits()
+{
+	if (!m_target.IsAlive()) return;
+
+    for (Bullet& bullets : m_bullets.GetBullets())
+    {
+		if (!bullets.IsAlive()) continue;
+
+        // 弾の太さを標的の半径に足す
+        const float hitRadius = 
+			m_target.GetRadius() + bullets.GetRadius();
+
+        const bool hit = Collision::SegmentCircleXZ(
+            bullets.GetPreviousPos(),
+            bullets.GetPos(),
+            m_target.GetPos(),
+			hitRadius);
+
+		if (!hit) continue;
+
+        // 弾を消す
+        bullets.Kill();
+        // 標的にダメージを与える
+        m_target.TakeDamage(1.0f);
+
+
+        // 標的を倒した後は標的への判定を終了する
+		if (!m_target.IsAlive()) break;
+    }
 }

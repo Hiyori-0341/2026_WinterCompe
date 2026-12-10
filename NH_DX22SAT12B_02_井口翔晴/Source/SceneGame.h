@@ -5,6 +5,7 @@
 #include "Ground.h"
 #include "Player.h"
 #include "BulletManager.h"
+#include "Target.h"
 
 class DemoCamera final : public Camera
 {
@@ -21,6 +22,9 @@ public:
     void Update() override;
     void Draw() override;
 private:
+    void CheckBulletHits();
+
+private:
     GameCamera m_camera;
 
     float m_x = 0.0f;
@@ -31,4 +35,6 @@ private:
     Player m_player;
     Ground m_ground;
 	BulletManager m_bullets;
+
+    Target m_target;
 };
