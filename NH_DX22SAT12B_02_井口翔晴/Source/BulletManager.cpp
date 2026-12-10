@@ -32,6 +32,8 @@ void BulletManager::Draw(const Camera& camera)
 
 	for (const Bullet& bullets : m_bullets)
 	{
+		if (!bullets.IsAlive()) continue;
+
 		const auto pos = bullets.GetPos();
 		const auto radius = bullets.GetRadius() * 2.0f;
 
