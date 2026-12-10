@@ -3,6 +3,7 @@
 // Logical actions shared by keyboard and the first XInput controller.
 enum class InputAction
 {
+    Fire,
     Decide, 
     Cancel,
     Pause, 

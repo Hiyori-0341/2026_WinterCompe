@@ -265,6 +265,7 @@ InputManager::Binding InputManager::GetBinding(InputAction action) const
 {
     switch (action)
     {
+	case InputAction::Fire: return { VK_LBUTTON, 0, XINPUT_GAMEPAD_RIGHT_SHOULDER };
     case InputAction::Decide: return {VK_RETURN, 0, XINPUT_GAMEPAD_A};
     case InputAction::Cancel: return {VK_ESCAPE, 0, XINPUT_GAMEPAD_B};
     case InputAction::Pause: return {'P', 0, XINPUT_GAMEPAD_START};
