@@ -1,8 +1,10 @@
 #include "SceneManager.h"
 #include "SceneGame.h"
 #include "SceneTitle.h"
+#include "SceneGameOver.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
+
 bool SceneManager::Init()
 {
     Shutdown();
@@ -12,7 +14,8 @@ bool SceneManager::Init()
 }
 std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 {
-    if (type == SceneType::Game) return std::make_unique<SceneGame>();
+    if (type == SceneType::Game)     return std::make_unique<SceneGame>();
+    if (type == SceneType::GameOver) return std::make_unique<SceneGameOver>();
     return std::make_unique<SceneTitle>();
 }
 void SceneManager::Shutdown()

@@ -3,7 +3,8 @@
 #include "Scene.h"
 #include "SceneFade.h"
 
-enum class SceneType { Title, Game };
+enum class SceneType { Title, Game, GameOver };
+
 class SceneManager
 {
 public:
@@ -20,4 +21,5 @@ private:
     enum class Transition { None, Out, In };
     Transition m_transition = Transition::None;
     SceneType m_next = SceneType::Title;
+
 };

@@ -204,6 +204,7 @@
     <ClCompile Include="GameHUD.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="SceneGameOver.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -319,6 +320,9 @@
     </ClInclude>
     <ClInclude Include="UIGauge.h">
       <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneGameOver.h">
+      <Filter>Scene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
