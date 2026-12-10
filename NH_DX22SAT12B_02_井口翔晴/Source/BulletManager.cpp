@@ -30,10 +30,10 @@ void BulletManager::Draw(const Camera& camera)
 	SetDepthTest(true);
 	SetBlendMode(BLEND_NONE);
 
-	for (const Bullet& buletts : m_bullets)
+	for (const Bullet& bullets : m_bullets)
 	{
-		const auto pos = buletts.GetPos();
-		const auto radius = buletts.GetRadius() * 2.0f;
+		const auto pos = bullets.GetPos();
+		const auto radius = bullets.GetRadius() * 2.0f;
 
 		DirectX::XMFLOAT4X4 world;
 		DirectX::XMStoreFloat4x4(

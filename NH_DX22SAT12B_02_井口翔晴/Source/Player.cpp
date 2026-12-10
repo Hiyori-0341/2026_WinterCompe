@@ -9,14 +9,17 @@
 #include "Geometory.h"
 #endif
 
+constexpr float PLAYER_MOVE_SPEED = 3.0f;
+
+
 Player::Player()
 	: m_transform()
 	, m_renderer()
-	, m_moveSpeed(3.0f)
 	, m_aimYaw(0.0f)
 	, m_modelYawOffset(0.0f)
 	, m_fireTimer(0.0f)
 	, m_fireInterval(0.15f)
+	, m_moveSpeed(PLAYER_MOVE_SPEED)
 {}
 
 Player::~Player()
@@ -27,7 +30,7 @@ bool Player::Init()
 	m_transform.Reset();
 
 	return m_renderer.Load(
-		ASSET("Model/heart_teamRed.fbx"));
+		(ASSET("Model/heart_teamRed.fbx"));
 }
 
 void Player::Update(float deltaTime)
