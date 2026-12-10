@@ -65,6 +65,10 @@ void SceneGame::Update()
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
 
+#ifdef _DEBUG
+	m_wallTest.Update(m_camera);
+#endif
+
     m_camera.Update();
 
 	// プレイヤーの照準更新
@@ -87,6 +91,11 @@ void SceneGame::Draw()
 {
     // 地面の描画処理
     m_ground.Draw(m_camera);
+
+#ifdef _DEBUG
+    // 壁の描画処理
+	m_wallTest.Draw(m_camera);
+#endif
 
 	// 標的の描画処理
 	m_target.Draw(m_camera);

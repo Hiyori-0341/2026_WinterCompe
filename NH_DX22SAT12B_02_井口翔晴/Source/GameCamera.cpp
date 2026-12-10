@@ -26,3 +26,13 @@ void GameCamera::Update()
 		m_targetPos.z + m_offset.z
 	};
 }
+
+void GameCamera::SetOffset(const DirectX::XMFLOAT3& offset)
+{
+	m_offset = offset;
+}
+
+const DirectX::XMFLOAT3& GameCamera::GetOffset() const
+{
+	return m_offset;
+}

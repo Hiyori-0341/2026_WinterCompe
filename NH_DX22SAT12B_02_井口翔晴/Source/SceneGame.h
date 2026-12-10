@@ -8,6 +8,10 @@
 #include "Target.h"
 #include "GameHUD.h"
 
+#ifdef _DEBUG
+#include "DebugWallTest.h"
+#endif
+
 class DemoCamera final : public Camera
 {
 public:
@@ -41,4 +45,10 @@ private:
     Target m_target;
 
     GameHUD m_hud;
+
+#ifdef _DEBUG
+	DebugWallTest m_wallTest;
+
+#endif
+
 };
