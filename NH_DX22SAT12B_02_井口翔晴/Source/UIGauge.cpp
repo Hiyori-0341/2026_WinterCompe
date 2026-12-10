@@ -57,7 +57,7 @@ void UIGauge::Update(float deltaTime)
 		return;
 	}
 
-	m_lagRatio += deltaTime;
+	m_lagTimer += deltaTime;
 	if (m_lagTimer < m_style.lagDelay) return;
 
 	m_lagRatio -= m_style.lagSpeed * deltaTime;
