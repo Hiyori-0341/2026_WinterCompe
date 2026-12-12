@@ -114,22 +114,24 @@ bool DungeonGenerator::Validate(const DungeonMap& map)
 	// 外周が壁かどうか
     for (int x = 0; x < width; ++x)
     {
-        if (!map.IsFloor(x, 0)) return false;
-        if (!map.IsFloor(x, height - 1)) return false;
+        if (map.IsFloor(x, 0)) return false;
+        if (map.IsFloor(x, height - 1)) return false;
 	}
 
     for (int y = 0; y < height; ++y)
     {
-        if (!map.IsFloor(0, y)) return false;
-        if (!map.IsFloor(width - 1, y)) return false;
+        if (map.IsFloor(0, y)) return false;
+        if (map.IsFloor(width - 1, y)) return false;
 	}
 
     // 部屋が二つ以上
 	if (map.rooms.size() < 2) return false;
 
-    // スタートと会談が床で、同じ場所に存在しない
+    // スタートと階段が床で、同じ場所に存在しない
 	if (!map.IsFloor(map.startX, map.startY)) return false;
 	if (!map.IsFloor(map.stairsX, map.stairsY)) return false;
+    if (map.startX == map.stairsX &&
+		map.startY == map.stairsY) return false;
 
     // スタートから全ての床に到達できるかどうか
 	const std::vector<int> dist = CalcDistances(map, map.startX, map.startY);
@@ -178,6 +180,7 @@ std::vector<int> DungeonGenerator::CalcDistances(const DungeonMap& map, int sx, 
             const int nY = cY + dy[i];
             if (!map.InBounds(nX, nY)) continue;
             if (!map.IsFloor(nX, nY)) continue;
+			if (dist[nY * width + nX] != 0) continue;
 
             dist[nY * width + nX] = dist[current] + 1;
 
