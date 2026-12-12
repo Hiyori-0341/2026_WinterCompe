@@ -10,6 +10,7 @@
 
 #ifdef _DEBUG
 #include "DebugWallTest.h"
+#include "DungeonDebugView.h"
 #endif
 
 class DemoCamera final : public Camera
@@ -48,7 +49,7 @@ private:
 
 #ifdef _DEBUG
 	DebugWallTest m_wallTest;
-
+	DungeonDebugView m_dungeonView;
 #endif
 
 };

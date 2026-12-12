@@ -169,6 +169,9 @@
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="DebugWallTest.cpp" />
+    <ClCompile Include="DungeonDebugView.cpp" />
+    <ClCompile Include="DungeonGenerator.cpp" />
+    <ClCompile Include="DungeonMap.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
     <ClCompile Include="Ground.cpp" />
@@ -202,6 +205,9 @@
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="DebugWallTest.h" />
+    <ClInclude Include="DungeonDebugView.h" />
+    <ClInclude Include="DungeonGenerator.h" />
+    <ClInclude Include="DungeonMap.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />
     <ClInclude Include="Ground.h" />
