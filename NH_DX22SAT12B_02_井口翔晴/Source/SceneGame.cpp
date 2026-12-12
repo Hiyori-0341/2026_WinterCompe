@@ -67,6 +67,7 @@ void SceneGame::Update()
 
 #ifdef _DEBUG
 	m_wallTest.Update(m_camera);
+	m_dungeonView.Update();
 #endif
 
     m_camera.Update();

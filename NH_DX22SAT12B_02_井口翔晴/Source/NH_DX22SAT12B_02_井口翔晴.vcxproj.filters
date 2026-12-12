@@ -73,6 +73,9 @@
     <Filter Include="GamePlay\Status">
       <UniqueIdentifier>{97c52fd9-7284-471e-8b34-af51ac6c66db}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Dungeon">
+      <UniqueIdentifier>{1776d382-5938-4dc9-9c3d-afe9e7b03a9f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -210,6 +213,13 @@
     <ClCompile Include="SceneGameOver.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
+    <ClCompile Include="DungeonMap.cpp">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClCompile>
+    <ClCompile Include="DungeonGenerator.cpp">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClCompile>
+    <ClCompile Include="DungeonDebugView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -331,6 +341,15 @@
     </ClInclude>
     <ClInclude Include="DebugWallTest.h">
       <Filter>Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="DungeonGenerator.h">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClInclude>
+    <ClInclude Include="DungeonMap.h">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClInclude>
+    <ClInclude Include="DungeonDebugView.h">
+      <Filter>GamePlay\Dungeon</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
