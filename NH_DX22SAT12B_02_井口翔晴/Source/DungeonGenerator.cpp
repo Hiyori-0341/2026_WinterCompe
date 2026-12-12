@@ -180,7 +180,7 @@ std::vector<int> DungeonGenerator::CalcDistances(const DungeonMap& map, int sx, 
             const int nY = cY + dy[i];
             if (!map.InBounds(nX, nY)) continue;
             if (!map.IsFloor(nX, nY)) continue;
-			if (dist[nY * width + nX] != 0) continue;
+			if (dist[nY * width + nX] != -1) continue;
 
             dist[nY * width + nX] = dist[current] + 1;
 
@@ -188,7 +188,7 @@ std::vector<int> DungeonGenerator::CalcDistances(const DungeonMap& map, int sx, 
         }
     }
 
-    return std::vector<int>(dist);
+    return dist;
 }
 
 void DungeonGenerator::PlaceRooms(DungeonMap& map, const DungeonParams& params, std::mt19937 &rng)
@@ -347,5 +347,38 @@ void DungeonGenerator::PlaceStartAndStairs(DungeonMap& map)
 
 DungeonMap DungeonGenerator::MakeFallBack(const DungeonParams& params)
 {
-    return DungeonMap();
+	DungeonMap map(params.width, params.height);
+
+    // 部屋を2つ固定の位置に配置
+    Room a;
+    a.x = 2;
+    a.y = 2;
+	a.width = 6;
+	a.height = 5;
+
+	Room b;
+	b.x = params.width - 9;
+	b.y = params.height - 8;
+	b.width = 6;
+	b.height = 5;
+    
+    // aとbを床にする
+	map.FillRect(a.x, a.y, a.width, a.height, TileType::Floor);
+	map.FillRect(b.x, b.y, b.width, b.height, TileType::Floor);
+
+    // aとbをroomに追加する
+	map.rooms.push_back(a);
+	map.rooms.push_back(b);
+
+	// aの中心からbの中心まで通路を掘る
+	Carve::CarveHorizontal(map, a.CenterX(), b.CenterX(), a.CenterY(), params.corridorWidth);
+	Carve::CarveVertical(map, a.CenterY(), b.CenterY(), b.CenterX(), params.corridorWidth);
+
+	// スタートと階段を配置する
+	map.startX = a.CenterX();
+	map.startY = a.CenterY();
+	map.stairsX = b.CenterX();
+	map.stairsY = b.CenterY();
+
+    return map;
 }
