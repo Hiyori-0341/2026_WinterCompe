@@ -78,7 +78,19 @@ namespace Carve
 
 DungeonMap DungeonGenerator::Generate(const DungeonParams& params, unsigned int seed)
 {
-    return DungeonMap();
+    constexpr int MAX_TRIES = 20;
+
+    for (int i = 0; i < MAX_TRIES; ++i)
+    {
+        DungeonMap map;
+        
+        if (TryGenerate(params, seed + i, map))
+        {
+            return map;
+		}
+    }
+
+	return MakeFallBack(params);
 }
 
 bool DungeonGenerator::TryGenerate(const DungeonParams& params, unsigned int seed, DungeonMap& out)
@@ -96,7 +108,45 @@ bool DungeonGenerator::TryGenerate(const DungeonParams& params, unsigned int see
 
 bool DungeonGenerator::Validate(const DungeonMap& map)
 {
-    return false;
+	const int width = map.GetWidth();
+	const int height = map.GetHeight();
+
+	// 外周が壁かどうか
+    for (int x = 0; x < width; ++x)
+    {
+        if (!map.IsFloor(x, 0)) return false;
+        if (!map.IsFloor(x, height - 1)) return false;
+	}
+
+    for (int y = 0; y < height; ++y)
+    {
+        if (!map.IsFloor(0, y)) return false;
+        if (!map.IsFloor(width - 1, y)) return false;
+	}
+
+    // 部屋が二つ以上
+	if (map.rooms.size() < 2) return false;
+
+    // スタートと会談が床で、同じ場所に存在しない
+	if (!map.IsFloor(map.startX, map.startY)) return false;
+	if (!map.IsFloor(map.stairsX, map.stairsY)) return false;
+
+    // スタートから全ての床に到達できるかどうか
+	const std::vector<int> dist = CalcDistances(map, map.startX, map.startY);
+
+	// 全ての床を調べて、distが-1のものがあれば失敗
+    for (int y = 0; y < height; ++y)
+    {
+        for (int x = 0; x < width; ++x)
+        {
+            if (map.IsFloor(x, y) && dist[y * width + x] < 0)
+            {
+                return false;
+			}
+        }
+    }
+
+	return true;
 }
 
 std::vector<int> DungeonGenerator::CalcDistances(const DungeonMap& map, int sx, int sy)
