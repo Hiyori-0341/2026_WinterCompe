@@ -140,6 +140,11 @@ DirectX::XMFLOAT3 Player::GetForward() const
 			 std::cos(m_aimYaw) };
 }
 
+void Player::SetPosition(const DirectX::XMFLOAT3& pos)
+{
+	m_transform.SetPos(pos);
+}
+
 Health& Player::GetHealth()
 {
 	return m_health;

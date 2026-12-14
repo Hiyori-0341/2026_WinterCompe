@@ -172,6 +172,7 @@
     <ClCompile Include="DungeonDebugView.cpp" />
     <ClCompile Include="DungeonGenerator.cpp" />
     <ClCompile Include="DungeonMap.cpp" />
+    <ClCompile Include="DungeonRenderer.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
     <ClCompile Include="Ground.cpp" />
@@ -208,6 +209,7 @@
     <ClInclude Include="DungeonDebugView.h" />
     <ClInclude Include="DungeonGenerator.h" />
     <ClInclude Include="DungeonMap.h" />
+    <ClInclude Include="DungeonRenderer.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />
     <ClInclude Include="Ground.h" />

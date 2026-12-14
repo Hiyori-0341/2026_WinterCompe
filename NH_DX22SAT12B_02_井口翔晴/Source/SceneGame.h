@@ -7,6 +7,8 @@
 #include "BulletManager.h"
 #include "Target.h"
 #include "GameHUD.h"
+#include "DungeonMap.h"
+#include "DungeonRenderer.h"
 
 #ifdef _DEBUG
 #include "DebugWallTest.h"
@@ -51,5 +53,9 @@ private:
 	DebugWallTest m_wallTest;
 	DungeonDebugView m_dungeonView;
 #endif
+
+private:
+	DungeonMap m_map;
+	DungeonRenderer m_dungeonRenderer;
 
 };
