@@ -219,7 +219,12 @@
     <ClCompile Include="DungeonGenerator.cpp">
       <Filter>GamePlay\Dungeon</Filter>
     </ClCompile>
-    <ClCompile Include="DungeonDebugView.cpp" />
+    <ClCompile Include="DungeonRenderer.cpp">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClCompile>
+    <ClCompile Include="DungeonDebugView.cpp">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -349,6 +354,9 @@
       <Filter>GamePlay\Dungeon</Filter>
     </ClInclude>
     <ClInclude Include="DungeonDebugView.h">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClInclude>
+    <ClInclude Include="DungeonRenderer.h">
       <Filter>GamePlay\Dungeon</Filter>
     </ClInclude>
   </ItemGroup>

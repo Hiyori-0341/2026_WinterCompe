@@ -2,6 +2,7 @@
 #include "InputManager.h"
 #include "Collision.h"
 #include "SceneManager.h"
+#include "DungeonGenerator.h"
 
 DemoCamera::DemoCamera()
 {
@@ -22,8 +23,18 @@ SceneGame::SceneGame()
         );
     }
 
+	// ダンジョンの生成
+	DungeonParams params;
+	m_map = DungeonGenerator::Generate(params, 12345u);
+
+    // 生成された開始タイルにプレイヤーを配置する
+	const auto startPos = 
+        DungeonMap::TileToWorld(m_map.startX, m_map.startY);
+
+	m_player.SetPosition(startPos);
+
     m_camera.SetTargetPos(
-        m_player.GetTransform().GetPos());
+		m_player.GetTransform().GetPos());
 
     m_camera.Update();
 };
@@ -90,12 +101,18 @@ void SceneGame::Update()
 
 void SceneGame::Draw()
 {
+    m_dungeonRenderer.Draw(
+        m_camera,
+        m_map,
+        m_player.GetTransform().GetPos());
+
+
     // 地面の描画処理
-    m_ground.Draw(m_camera);
+   // m_ground.Draw(m_camera);
 
 #ifdef _DEBUG
     // 壁の描画処理
-	m_wallTest.Draw(m_camera);
+	//m_wallTest.Draw(m_camera);
 #endif
 
 	// 標的の描画処理
@@ -111,6 +128,7 @@ void SceneGame::Draw()
     // デバッグ描画
     m_player.DrawDebug(m_camera);
 #endif
+
 
     m_hud.Draw();
 }

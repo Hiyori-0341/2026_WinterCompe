@@ -6,6 +6,12 @@
 #include "imgui.h"
 
 DungeonDebugView::DungeonDebugView()
+	: m_params()
+	, m_map()
+	, m_seed(0)
+	, m_lastSucceeded(false)
+	, m_stressFailures(-1)
+	, m_firstFailedSeed(-1)
 {
 	GenerateOnce();
 }

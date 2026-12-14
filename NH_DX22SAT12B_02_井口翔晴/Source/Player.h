@@ -26,6 +26,8 @@ public:
 	const Transform& GetTransform() const;
 	DirectX::XMFLOAT3 GetForward() const;
 
+	void SetPosition(const DirectX::XMFLOAT3& pos);
+
 private:
 	Transform m_transform;
 	ModelRenderer m_renderer;
