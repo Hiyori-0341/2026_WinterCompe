@@ -3,6 +3,7 @@
 #include "Collision.h"
 #include "SceneManager.h"
 #include "DungeonGenerator.h"
+#include "DungeonCollision.h"
 
 DemoCamera::DemoCamera()
 {
@@ -37,6 +38,11 @@ SceneGame::SceneGame()
 		m_player.GetTransform().GetPos());
 
     m_camera.Update();
+
+	// 標的の初期位置を設定する
+	const Room& room = m_map.rooms[1];
+	const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
+	m_target.SetPos({pos.x,0.5f,pos.z});
 };
 
 SceneGame::~SceneGame() = default;
@@ -73,6 +79,16 @@ void SceneGame::Update()
     // プレイヤーの更新処理
     m_player.Update(dt);
 
+    if (input.IsTrigger(InputAction::Reset))
+    {
+        m_player.SetPosition(DungeonMap::TileToWorld(m_map.startX, m_map.startY));
+    }
+
+    // 壁の外に押し出す
+    m_player.SetPosition(
+        DungeonCollision::PushOutCircle(
+            m_map, m_player.GetTransform().GetPos(), m_player.GetRadius()));
+
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
 
@@ -89,6 +105,7 @@ void SceneGame::Update()
 	m_bullets.Update(dt);
 
 	// 弾の当たり判定
+	CheckBulletWallHits();
 	CheckBulletHits();
 
 #ifdef _DEBUG
@@ -162,4 +179,18 @@ void SceneGame::CheckBulletHits()
         // 標的を倒した後は標的への判定を終了する
 		if (!m_target.IsAlive()) break;
     }
+}
+
+void SceneGame::CheckBulletWallHits()
+{
+    for (auto& bullet : m_bullets.GetBullets())
+    {
+		if (!bullet.IsAlive()) continue;
+
+        if(DungeonCollision::IsWallAt(m_map, bullet.GetPos()))
+        {
+            bullet.Kill();
+		}
+    }
+
 }

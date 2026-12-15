@@ -25,6 +25,7 @@ public:
 
 	const Transform& GetTransform() const;
 	DirectX::XMFLOAT3 GetForward() const;
+	float GetRadius() const;
 
 	void SetPosition(const DirectX::XMFLOAT3& pos);
 
@@ -39,6 +40,7 @@ private:
 	float m_fireTimer;
 	float m_fireInterval;
 
+	float m_radius;
 public:
 	Health& GetHealth();
 	const Health& GetHealth() const;

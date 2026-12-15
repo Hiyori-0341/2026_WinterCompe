@@ -47,3 +47,8 @@ void Target::TakeDamage(float damage)
 	}
 }
 
+void Target::SetPos(const DirectX::XMFLOAT3& pos)
+{
+	m_pos = pos;
+}
+

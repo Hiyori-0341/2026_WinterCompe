@@ -31,6 +31,7 @@ public:
     void Draw() override;
 private:
     void CheckBulletHits();
+    void CheckBulletWallHits();
 
 private:
     GameCamera m_camera;
