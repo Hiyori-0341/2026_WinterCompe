@@ -29,7 +29,9 @@ public:
 	static void AddLine(DirectX::XMFLOAT3 start, DirectX::XMFLOAT3 end,
 		DirectX::XMFLOAT4 color = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f));
 	static void DrawLines();
-	static void DrawBox();
+	static void DrawBox(
+		DirectX::XMFLOAT4 color =
+		DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f));
 	static void DrawCylinder();
 	static void DrawSphere();
 

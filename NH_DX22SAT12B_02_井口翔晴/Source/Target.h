@@ -14,6 +14,8 @@ public:
 
 	void TakeDamage(float damage);
 
+	void SetPos(const DirectX::XMFLOAT3& pos);
+
 private:
 	DirectX::XMFLOAT3 m_pos{0.0f,0.5f,4.0f};
 	float m_radius = 0.5f;

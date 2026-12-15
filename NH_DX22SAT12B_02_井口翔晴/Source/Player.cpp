@@ -21,6 +21,7 @@ Player::Player()
 	, m_fireInterval(0.15f)
 	, m_moveSpeed(PLAYER_MOVE_SPEED)
 	, m_health(100.0f)
+	, m_radius(0.4f)
 {}
 
 Player::~Player()
@@ -46,11 +47,6 @@ void Player::Update(float deltaTime)
 		0.0f,
 		axis.y * m_moveSpeed * deltaTime
 		});
-
-	if (input.IsTrigger(InputAction::Reset))
-	{
-		m_transform.Reset();
-	}
 }
 
 void Player::UpdateAim(const Camera& camera)
@@ -153,4 +149,9 @@ Health& Player::GetHealth()
 const Health& Player::GetHealth() const
 {
 	return m_health;
+}
+
+float Player::GetRadius() const
+{
+	return m_radius;
 }

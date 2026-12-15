@@ -68,7 +68,8 @@ void DungeonRenderer::DrawFloorTile(int x, int y) const
 		sizeX, sizeY, sizeZ);
 
 	// °‚ğ•`‰æ‚·‚é
-	Geometory::DrawBox();
+	// °FˆÃ‚¢Â
+	Geometory::DrawBox({ 0.20f, 0.30f, 0.40f, 1.0f });
 
 }
 
@@ -90,7 +91,8 @@ void DungeonRenderer::DrawWallTile(int x, int y) const
 		sizeX, sizeY, sizeZ);
 
 	// •Ç‚ğ•`‰æ‚·‚é
-	Geometory::DrawBox();
+	// •ÇF–¾‚é‚¢’ƒF
+	Geometory::DrawBox({ 0.75f, 0.60f, 0.40f, 1.0f });
 
 }
 
