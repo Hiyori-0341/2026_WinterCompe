@@ -89,6 +89,8 @@ void Geometory::DrawCylinder()
 		return;
 	m_pVS->WriteBuffer(0, m_WVP);
 	m_pVS->Bind();
+	DirectX::XMFLOAT4 color{ 1.0f, 1.0f, 1.0f, 1.0f };
+	m_pPS->WriteBuffer(0, &color);
 	m_pPS->Bind();
 	m_pCylinder->Draw();
 }

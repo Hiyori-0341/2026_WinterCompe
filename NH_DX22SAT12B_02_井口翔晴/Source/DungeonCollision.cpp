@@ -71,10 +71,10 @@ void DungeonCollision::PushOutFromTile(int tileX, int tileY, float radius, float
 	}
 
 	// ‹——£‚ª‚Ù‚Ú0‚Ì‚Æ‚«
-	const float toLeft = std::abs(posX - minX);
-	const float toRight = std::abs(posX - maxX);
-	const float toTop = std::abs(posZ - minZ);
-	const float toBottom = std::abs(posZ - maxZ);
+	const float toLeft   = std::abs(posX - minX);
+	const float toRight  = std::abs(posX - maxX);
+	const float toBottom    = std::abs(posZ - minZ);
+	const float toTop = std::abs(posZ - maxZ);
 
 	float smallest = toLeft;
 	int side = 0;

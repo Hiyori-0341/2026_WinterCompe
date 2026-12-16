@@ -225,7 +225,9 @@
     <ClCompile Include="DungeonDebugView.cpp">
       <Filter>GamePlay\Dungeon</Filter>
     </ClCompile>
-    <ClCompile Include="DungeonCollision.cpp" />
+    <ClCompile Include="DungeonCollision.cpp">
+      <Filter>GamePlay\Dungeon</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
