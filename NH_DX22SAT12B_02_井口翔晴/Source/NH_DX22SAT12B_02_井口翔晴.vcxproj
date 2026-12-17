@@ -169,6 +169,7 @@
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="DebugWallTest.cpp" />
+    <ClCompile Include="DropManager.cpp" />
     <ClCompile Include="DungeonCollision.cpp" />
     <ClCompile Include="DungeonDebugView.cpp" />
     <ClCompile Include="DungeonGenerator.cpp" />
@@ -186,7 +187,9 @@
     <ClCompile Include="DirectX.cpp" />
     <ClCompile Include="Geometory.cpp" />
     <ClCompile Include="Input.cpp" />
+    <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Material.cpp" />
     <ClCompile Include="MeshBuffer.cpp" />
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="ModelRenderer.cpp" />
@@ -210,6 +213,8 @@
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="DebugWallTest.h" />
+    <ClInclude Include="DropItem.h" />
+    <ClInclude Include="DropManager.h" />
     <ClInclude Include="DungeonCollision.h" />
     <ClInclude Include="DungeonDebugView.h" />
     <ClInclude Include="DungeonGenerator.h" />
@@ -229,7 +234,9 @@
     <ClInclude Include="DirectX.h" />
     <ClInclude Include="Geometory.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="Inventory.h" />
     <ClInclude Include="Main.h" />
+    <ClInclude Include="Material.h" />
     <ClInclude Include="MeshBuffer.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />

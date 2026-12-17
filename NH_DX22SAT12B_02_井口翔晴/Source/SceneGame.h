@@ -11,6 +11,7 @@
 #include "DungeonRenderer.h"
 #include "RunState.h"
 #include "EnemyManager.h"
+#include "DropManager.h"
 
 #ifdef _DEBUG
 #include "DebugWallTest.h"
@@ -48,6 +49,7 @@ private:
     Ground m_ground;
 	BulletManager m_bullets;
     EnemyManager m_enemies;
+    DropManager m_drops;
 
     Target m_target;
 

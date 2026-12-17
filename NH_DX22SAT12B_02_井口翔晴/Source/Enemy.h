@@ -1,6 +1,7 @@
 #pragma once
 #include <DirectXMath.h>
 #include "Health.h"
+#include "Material.h"
 
 class Camera;
 class DungeonMap;
@@ -35,6 +36,9 @@ public:
 	void OnAttacked();
 	float GetContactDamage() const;
 
+	MaterialID GetDropMaterial() const;
+	float GetDropRate() const;
+
 protected:
 
 	virtual void UpdateAI(
@@ -50,4 +54,7 @@ protected:
 	float m_contactDamage;
 	float m_attackInterval;
 	float m_attackTimer;
+
+	MaterialID m_dropMaterial;
+	float m_dropRate;
 };

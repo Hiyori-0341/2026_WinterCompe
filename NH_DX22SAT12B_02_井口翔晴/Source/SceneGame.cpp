@@ -5,6 +5,11 @@
 #include "DungeonGenerator.h"
 #include "DungeonCollision.h"
 
+#ifdef _DEBUG
+#include "imgui.h"
+#include "Material.h"
+#endif
+
 DemoCamera::DemoCamera()
 {
     m_pos = {0.0f, 8.0f, -10.0f};
@@ -97,6 +102,10 @@ void SceneGame::Update()
     m_enemies.HitBullets(m_bullets);
 	CheckBulletHits();
 
+    // ドロップアイテムの
+    m_drops.Spawn(m_enemies.ConsumeDrops());
+    m_drops.Update(dt, m_player.GetTransform().GetPos(), m_player.GetRadius(), m_run.inventory);
+
     // 敵とプレイヤーの接触判定
     m_enemies.ApplyContactDamage(
         m_player.GetTransform().GetPos(),
@@ -107,6 +116,11 @@ void SceneGame::Update()
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
     if (input.IsTrigger(DebugKey::HealPlayer))   m_player.GetHealth().Heal(10.0f);
     if (input.IsTrigger(DebugKey::NextFloor))    StartFloor(m_run.floor + 1);
+
+    // 持ち物の確認
+    ImGui::Begin("Inventory");
+    ImGui::Text("%s: %d", GetMaterialInfo(MaterialID::Jelly).name, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
+    ImGui::End();
 #endif
 
     m_hud.Update(dt, m_player.GetHealth());
@@ -138,6 +152,9 @@ void SceneGame::Draw()
 
     // 敵の描画処理
     m_enemies.Draw(m_camera);
+
+    // ドロップアイテムの描画
+    m_drops.Draw(m_camera);
 
 	// 弾の描画処理
 	m_bullets.Draw(m_camera);
@@ -226,6 +243,9 @@ void SceneGame::StartFloor(int floor)
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
     m_camera.Update();
+
+    // 
+    m_drops.Clear();
 }
 
 void SceneGame::CheckStairs()
