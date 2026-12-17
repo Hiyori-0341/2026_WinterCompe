@@ -94,13 +94,13 @@ void Geometory::DrawCylinder()
 	m_pPS->Bind();
 	m_pCylinder->Draw();
 }
-void Geometory::DrawSphere()
+void Geometory::DrawSphere(DirectX::XMFLOAT4 color)
 {
 	if (m_pSphere == nullptr)
 		return;
 	m_pVS->WriteBuffer(0, m_WVP);
 	m_pVS->Bind();
-	DirectX::XMFLOAT4 color{ 1.0f, 1.0f, 1.0f, 1.0f };
+
 	m_pPS->WriteBuffer(0, &color);
 	m_pPS->Bind();
 	m_pSphere->Draw();

@@ -10,6 +10,7 @@
 #include "DungeonMap.h"
 #include "DungeonRenderer.h"
 #include "RunState.h"
+#include "EnemyManager.h"
 
 #ifdef _DEBUG
 #include "DebugWallTest.h"
@@ -46,6 +47,7 @@ private:
     Player m_player;
     Ground m_ground;
 	BulletManager m_bullets;
+    EnemyManager m_enemies;
 
     Target m_target;
 
@@ -66,6 +68,5 @@ private:
 
     void StartFloor(int floor);
     void CheckStairs();
-
 
 };

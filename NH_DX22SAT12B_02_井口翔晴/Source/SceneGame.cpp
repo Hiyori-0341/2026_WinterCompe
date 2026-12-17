@@ -1,7 +1,7 @@
 #include "SceneGame.h"
+#include "SceneManager.h"
 #include "InputManager.h"
 #include "Collision.h"
-#include "SceneManager.h"
 #include "DungeonGenerator.h"
 #include "DungeonCollision.h"
 
@@ -86,9 +86,22 @@ void SceneGame::Update()
     m_player.UpdateFire(dt,m_bullets);
 	m_bullets.Update(dt);
 
+    // “G‚ÌˆÚ“®‚ÆUŒ‚ƒ^ƒCƒ}[‚ÌXV
+    m_enemies.Update(
+        dt,
+        m_player.GetTransform().GetPos(),
+        m_map);
+
 	// ’e‚Ì“–‚½‚è”»’è
 	CheckBulletWallHits();
+    m_enemies.HitBullets(m_bullets);
 	CheckBulletHits();
+
+    // “G‚ÆƒvƒŒƒCƒ„[‚ÌÚG”»’è
+    m_enemies.ApplyContactDamage(
+        m_player.GetTransform().GetPos(),
+        m_player.GetRadius(),
+        m_player.GetHealth());
 
 #ifdef _DEBUG
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
@@ -122,6 +135,9 @@ void SceneGame::Draw()
 
     // ƒvƒŒƒCƒ„[‚Ì•`‰æˆ—
     m_player.Draw(m_camera);
+
+    // “G‚Ì•`‰æˆ—
+    m_enemies.Draw(m_camera);
 
 	// ’e‚Ì•`‰æˆ—
 	m_bullets.Draw(m_camera);
@@ -196,6 +212,10 @@ void SceneGame::StartFloor(int floor)
 
     // ”ò‚ñ‚Å‚¢‚é’e‚ğÁ‹‚·‚é
     m_bullets.Clear();
+
+    // ‘O‚ÌŠK‘w‚Ì“G‚ğÁ‚µAV‚µ‚¢ŠK‘w‚Ì“G‚ğ¶¬
+    m_enemies.Clear();
+    m_enemies.SpawnForFloor(m_map, floor, m_run.GetSeed(floor));
 
     // •W“I‚Ì‰ŠúˆÊ’u‚ğİ’è‚·‚é
     const Room& room = m_map.rooms[1];

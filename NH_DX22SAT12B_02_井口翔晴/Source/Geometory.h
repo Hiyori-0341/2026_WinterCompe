@@ -33,7 +33,9 @@ public:
 		DirectX::XMFLOAT4 color =
 		DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f));
 	static void DrawCylinder();
-	static void DrawSphere();
+	static void DrawSphere(
+		DirectX::XMFLOAT4 color =
+		DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f));
 
 private:
 	static void MakeVS();
