@@ -25,12 +25,14 @@ namespace
 void EnemyManager::Clear()
 {
 	m_enemies.clear();
+	m_pendingDrops.clear();
 }
 
 void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed)
 {
 	// マップ生成とは別の乱数を使用する
 	std::mt19937 rng(seed ^ 67890u);
+	m_dropRng.seed(seed ^ 0x9e3779b9u);
 
 	const auto& rooms = map.rooms;
 
@@ -153,10 +155,20 @@ int EnemyManager::GetAliveCount() const
 
 void EnemyManager::RemoveDead()
 {
+
 	// 死んだ敵を配列から消す
 	m_enemies.erase(std::remove_if(m_enemies.begin(), m_enemies.end(),
 		[](const std::unique_ptr<Enemy>& enemy)
 		{return !enemy->IsAlive(); }), m_enemies.end());
 
+}
+
+std::vector<DropRequest> EnemyManager::ConsumeDrops()
+{
+	// 返す用の配列にswapする
+	std::vector<DropRequest>swapDrops;
+	m_pendingDrops.swap(swapDrops);
+
+	return swapDrops;
 }
 

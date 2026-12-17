@@ -1,8 +1,10 @@
 #pragma once
 #include <vector>
 #include <memory>
+#include <random>
 #include <DirectXMath.h>
 #include "Enemy.h"
+#include "DropItem.h"
 
 class Camera;
 class DungeonMap;
@@ -39,4 +41,11 @@ private:
 
 private:
 	std::vector<std::unique_ptr<Enemy>> m_enemies;
+
+public:
+	std::vector<DropRequest> ConsumeDrops();
+
+private:
+	std::vector<DropRequest> m_pendingDrops;
+	std::mt19937 m_dropRng;
 };

@@ -12,6 +12,8 @@ Enemy::Enemy(const DirectX::XMFLOAT3& pos, float radius, float maxHealth)
 	, m_contactDamage(5.0f)
 	, m_attackInterval(1.0f)
 	, m_attackTimer(0.0f)
+	, m_dropMaterial(MaterialID::Jelly)
+	, m_dropRate(1.0f)
 {
 }
 
@@ -88,4 +90,14 @@ void Enemy::OnAttacked()
 float Enemy::GetContactDamage() const
 {
 	return m_contactDamage;
+}
+
+MaterialID Enemy::GetDropMaterial() const
+{
+	return m_dropMaterial;
+}
+
+float Enemy::GetDropRate() const
+{
+	return m_dropRate;
 }
