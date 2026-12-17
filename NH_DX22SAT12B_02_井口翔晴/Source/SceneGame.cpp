@@ -24,25 +24,7 @@ SceneGame::SceneGame()
         );
     }
 
-	// ダンジョンの生成
-	DungeonParams params;
-	m_map = DungeonGenerator::Generate(params, 12345u);
-
-    // 生成された開始タイルにプレイヤーを配置する
-	const auto startPos = 
-        DungeonMap::TileToWorld(m_map.startX, m_map.startY);
-
-	m_player.SetPosition(startPos);
-
-    m_camera.SetTargetPos(
-		m_player.GetTransform().GetPos());
-
-    m_camera.Update();
-
-	// 標的の初期位置を設定する
-	const Room& room = m_map.rooms[1];
-	const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
-	m_target.SetPos({pos.x,0.5f,pos.z});
+    StartFloor(1);
 };
 
 SceneGame::~SceneGame() = default;
@@ -110,10 +92,13 @@ void SceneGame::Update()
 
 #ifdef _DEBUG
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
-    if (input.IsTrigger(DebugKey::HealPlayer)) m_player.GetHealth().Heal(10.0f);
+    if (input.IsTrigger(DebugKey::HealPlayer))   m_player.GetHealth().Heal(10.0f);
+    if (input.IsTrigger(DebugKey::NextFloor))    StartFloor(m_run.floor + 1);
 #endif
 
     m_hud.Update(dt, m_player.GetHealth());
+
+    CheckStairs();
 }
 
 void SceneGame::Draw()
@@ -193,4 +178,52 @@ void SceneGame::CheckBulletWallHits()
 		}
     }
 
+}
+
+void SceneGame::StartFloor(int floor)
+{
+    m_run.floor = floor;
+
+    // ダンジョンの生成
+    DungeonParams params;
+    m_map = DungeonGenerator::Generate(params, m_run.GetSeed(floor));
+
+    // 生成された開始タイルにプレイヤーを配置する
+    const auto startPos =
+        DungeonMap::TileToWorld(m_map.startX, m_map.startY);
+
+    m_player.SetPosition(startPos);
+
+    // 飛んでいる弾を消去する
+    m_bullets.Clear();
+
+    // 標的の初期位置を設定する
+    const Room& room = m_map.rooms[1];
+    const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
+    m_target.SetPos({ pos.x,0.5f,pos.z });
+
+    // カメラをプレイヤーの位置に合わせる
+    m_camera.SetTargetPos(
+        m_player.GetTransform().GetPos());
+    m_camera.Update();
+}
+
+void SceneGame::CheckStairs()
+{
+    // プレイヤー座標を求める
+	const auto playerPos = m_player.GetTransform().GetPos();
+    int tileX, tileY;
+    DungeonMap::WorldToTile(playerPos, tileX, tileY);
+
+    // タイルが階段でなければreturn
+   if(tileX != m_map.stairsX || tileY != m_map.stairsY)     return;
+
+	// 最終階層をクリアしたらタイトルに戻る
+    if (m_run.IsLastFloor())
+    {
+        SceneManager::Instance().RequestChange(SceneType::Title);
+        return;
+    }
+
+    StartFloor(m_run.floor + 1);
 }

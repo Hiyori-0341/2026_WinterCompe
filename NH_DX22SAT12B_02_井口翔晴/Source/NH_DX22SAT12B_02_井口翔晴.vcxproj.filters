@@ -76,6 +76,9 @@
     <Filter Include="GamePlay\Dungeon">
       <UniqueIdentifier>{1776d382-5938-4dc9-9c3d-afe9e7b03a9f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\State">
+      <UniqueIdentifier>{b6294e85-968a-4f35-8f66-738b189d3c71}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -364,6 +367,9 @@
     </ClInclude>
     <ClInclude Include="DungeonCollision.h">
       <Filter>GamePlay\Dungeon</Filter>
+    </ClInclude>
+    <ClInclude Include="RunState.h">
+      <Filter>GamePlay\State</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

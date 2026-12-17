@@ -17,6 +17,7 @@ public:
 private:
 	void DrawFloorTile(int x, int y) const;
 	void DrawWallTile(int x, int y) const;
+	void DrawStairsTile(int x, int y) const;
 
 	// 箱を中心位置と大きさを指定して設置する
 	static void SetBoxWorld(float centerX, float centerY, float centerZ,
