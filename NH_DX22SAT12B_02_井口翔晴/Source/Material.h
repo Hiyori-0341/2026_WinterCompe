@@ -7,6 +7,7 @@
 enum class MaterialID
 {
 	Jelly,
+	MagicShard,
 	Count
 };
 

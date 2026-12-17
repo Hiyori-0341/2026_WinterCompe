@@ -79,6 +79,12 @@
     <Filter Include="GamePlay\State">
       <UniqueIdentifier>{b6294e85-968a-4f35-8f66-738b189d3c71}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Enemy">
+      <UniqueIdentifier>{8507b2de-e214-4342-8bad-9a1c0bc77e2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GamePlay\Item">
+      <UniqueIdentifier>{e4c6e511-0f1d-4c6e-aab3-41393566bd64}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -231,6 +237,24 @@
     <ClCompile Include="DungeonCollision.cpp">
       <Filter>GamePlay\Dungeon</Filter>
     </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyChaser.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyManager.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="DropManager.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Inventory.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Material.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -370,6 +394,27 @@
     </ClInclude>
     <ClInclude Include="RunState.h">
       <Filter>GamePlay\State</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyChaser.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyManager.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="DropItem.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="DropManager.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Material.h">
+      <Filter>GamePlay\Item</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
