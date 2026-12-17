@@ -155,6 +155,22 @@ int EnemyManager::GetAliveCount() const
 
 void EnemyManager::RemoveDead()
 {
+	// 死んだ敵を削除する前にドロップの抽選を行う
+	std::uniform_real_distribution<float>  distribution(0.0f, 1.0f);
+
+	for (const auto& enemy : m_enemies)
+	{
+		if (!enemy->IsAlive())
+		{
+			if (distribution(m_dropRng) < enemy->GetDropRate())
+			{
+				m_pendingDrops.push_back({
+					enemy->GetPos(),
+					enemy->GetDropMaterial()
+					});
+			}
+		}
+	}
 
 	// 死んだ敵を配列から消す
 	m_enemies.erase(std::remove_if(m_enemies.begin(), m_enemies.end(),
