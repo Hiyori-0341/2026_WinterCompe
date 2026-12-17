@@ -17,6 +17,11 @@ public:
 	UINT GetWidth() const;
 	UINT GetHeight() const;
 	ID3D11ShaderResourceView* GetResource() const;
+	void UpdateRegion(
+		UINT x, UINT y,
+		UINT width, UINT height,
+		const void* pData,
+		UINT rowPitch);
 
 protected:
 	D3D11_TEXTURE2D_DESC MakeTexDesc(DXGI_FORMAT format, UINT width, UINT height);
@@ -45,6 +50,7 @@ public:
 
 protected:
 	virtual HRESULT CreateResource(D3D11_TEXTURE2D_DESC& desc, const void* pData = nullptr);
+
 
 private:
 	ID3D11RenderTargetView* m_pRTV;

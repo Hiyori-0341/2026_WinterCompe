@@ -85,6 +85,9 @@
     <Filter Include="GamePlay\Item">
       <UniqueIdentifier>{e4c6e511-0f1d-4c6e-aab3-41393566bd64}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Graphics\Font">
+      <UniqueIdentifier>{7997ab1b-ccf8-4190-b916-ccb1c4db2f10}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -255,6 +258,12 @@
     <ClCompile Include="Material.cpp">
       <Filter>GamePlay\Item</Filter>
     </ClCompile>
+    <ClCompile Include="FontManager.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="GlyphCache.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -415,6 +424,12 @@
     </ClInclude>
     <ClInclude Include="Material.h">
       <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="FontManager.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="GlyphCache.h">
+      <Filter>Graphics\Font</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

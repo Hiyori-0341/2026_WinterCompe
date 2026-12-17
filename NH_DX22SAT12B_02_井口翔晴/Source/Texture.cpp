@@ -63,6 +63,31 @@ ID3D11ShaderResourceView* Texture::GetResource() const
 	return m_pSRV;
 }
 
+void Texture::UpdateRegion(
+	UINT x, UINT y,
+	UINT width, UINT height, 
+	const void* pData,
+	UINT rowPitch)
+{
+	if (!m_pTex || !pData)  return;
+
+	D3D11_BOX box = {};
+	box.left = x;
+	box.top = y;
+	box.front = 0;
+	box.right = x + width;
+	box.bottom = y + height;
+	box.back = 1;
+
+	GetContext()->UpdateSubresource(
+		m_pTex, 
+		0,
+		&box,
+		pData, 
+		rowPitch,
+		0);
+}
+
 D3D11_TEXTURE2D_DESC Texture::MakeTexDesc(DXGI_FORMAT format, UINT width, UINT height)
 {
 	D3D11_TEXTURE2D_DESC desc = {};
@@ -83,7 +108,17 @@ HRESULT Texture::CreateResource(D3D11_TEXTURE2D_DESC& desc, const void* pData)
 	// テクスチャ作成
 	D3D11_SUBRESOURCE_DATA data = {};
 	data.pSysMem = pData;
-	data.SysMemPitch = desc.Width * 4;
+	UINT bytesPerPixel = 4;
+	switch (desc.Format)
+	{
+	case DXGI_FORMAT_R8_UNORM:
+	case DXGI_FORMAT_A8_UNORM:
+		bytesPerPixel = 1; 
+		break;
+	default: break;
+	}
+	data.SysMemPitch = desc.Width * bytesPerPixel;
+
 	hr = GetDevice()->CreateTexture2D(&desc, pData ? &data : nullptr, &m_pTex);
 	if (FAILED(hr)) { return hr; }
 
