@@ -78,7 +78,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <Link>
-      <AdditionalLibraryDirectories>$(ProjectDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir);%(AdditionalLibraryDirectories);C:\vcpkg\installed\x64-windows\debug\lib;</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
       <Command>copy /Y "$(ProjectDir)assimp-vc143-mt*.dll" "$(OutDir)"</Command>
@@ -139,10 +139,12 @@
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>C:\vcpkg\installed\x64-windows\include\freetype2</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);freetyped.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -178,8 +180,10 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyChaser.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
+    <ClCompile Include="FontManager.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
+    <ClCompile Include="GlyphCache.cpp" />
     <ClCompile Include="Ground.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="InputManager.cpp" />
@@ -223,8 +227,10 @@
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyChaser.h" />
     <ClInclude Include="EnemyManager.h" />
+    <ClInclude Include="FontManager.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />
+    <ClInclude Include="GlyphCache.h" />
     <ClInclude Include="Ground.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="InputAction.h" />
