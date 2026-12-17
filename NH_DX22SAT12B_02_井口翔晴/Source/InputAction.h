@@ -18,5 +18,6 @@ enum class DebugKey
 { 
     ToggleDebugGui ,
     DamagePlayer,
-    HealPlayer
+    HealPlayer,
+    NextFloor
 };

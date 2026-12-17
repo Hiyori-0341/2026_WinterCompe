@@ -38,12 +38,19 @@ void DungeonRenderer::Draw(const Camera& camera, const DungeonMap& map, const Di
 	{
 		for (int x = minX; x <= maxX; ++x)
 		{
-			if (map.IsFloor(x, y))
+			if (x == map.stairsX && y == map.stairsY)
 			{
+				// 階段描画
+				DrawStairsTile(x, y);
+			}
+			else if (map.IsFloor(x, y))
+			{
+				// 床描画
 				DrawFloorTile(x, y);
 			}
 			else if (IsVisibleWall(map, x, y))
 			{
+				//壁描画
 				DrawWallTile(x, y);
 			}
 		}
@@ -94,6 +101,27 @@ void DungeonRenderer::DrawWallTile(int x, int y) const
 	// 壁：明るい茶色
 	Geometory::DrawBox({ 0.75f, 0.60f, 0.40f, 1.0f });
 
+}
+
+void DungeonRenderer::DrawStairsTile(int x, int y) const
+{
+	// タイルの中心座標を求める
+	const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(x, y);
+
+	// 階段のパラメータを設定(床と同じ)
+	float sizeX = 1.0f;
+	float sizeY = FLOOR_THICKNESS;
+	float sizeZ = 1.0f;
+
+	// 上面が y=0 になるように、中心のy座標を調整する
+	const float centerY = -sizeY * 0.5f;
+
+	SetBoxWorld(
+		pos.x, centerY, pos.z,
+		sizeX, sizeY, sizeZ);
+
+	//描画
+	Geometory::DrawBox({1.0f,1.0f,1.0f,1.0f});
 }
 
 void DungeonRenderer::SetBoxWorld(float centerX, float centerY, float centerZ, float sizeX, float sizeY, float sizeZ)

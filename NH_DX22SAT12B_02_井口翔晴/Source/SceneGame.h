@@ -9,6 +9,7 @@
 #include "GameHUD.h"
 #include "DungeonMap.h"
 #include "DungeonRenderer.h"
+#include "RunState.h"
 
 #ifdef _DEBUG
 #include "DebugWallTest.h"
@@ -58,5 +59,13 @@ private:
 private:
 	DungeonMap m_map;
 	DungeonRenderer m_dungeonRenderer;
+
+
+private:
+    RunState m_run;
+
+    void StartFloor(int floor);
+    void CheckStairs();
+
 
 };
