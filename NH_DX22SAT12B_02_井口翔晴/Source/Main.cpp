@@ -9,62 +9,12 @@
 #include "DebugGui.h"
 #include "Defines.h"
 #include "FontManager.h"
-#include "GlyphCache.h"
-#include "TextBuffer.h"
-#include "TextShader.h"
+#include "TextRenderer.h"
 #include <DirectXMath.h>
 #include <cstdio>
 #include <string>
 
 namespace { bool graphicsReady=false, resourcesReady=false, guiReady=false; }
-
-namespace
-{
-	GlyphCache g_glyphCache;
-	TextBuffer g_textBuffer;
-	TextShader g_textShader;
-}
-
-void DrawTextTest()
-{
-    g_textBuffer.Clear();
-
-    const std::wstring text = L"Hello World! \u3053\u3093\u306b\u3061\u306f";	// こんにちは
-    const int fontSize = 32;
-    float penX = 100.0f;
-    const float baseline = 150.0f;
-    const DirectX::XMFLOAT4 color(1.0f, 1.0f, 1.0f, 1.0f);
-
-    for (wchar_t ch : text)
-    {
-        GlyphData g;
-        if (!g_glyphCache.GetGlyph("Test", fontSize, static_cast<uint32_t>(ch), g)) continue;
-
-        if (g.page >= 0)	// 空白は画像がないので四角形を作らない
-        {
-            float x = penX + g.bearing.x;
-            float y = baseline - g.bearing.y;	// bearing.yは上向きが正
-            g_textBuffer.AddGlyph(g.page, x, y, g.size.x, g.size.y, g.uvMin, g.uvMax, color);
-        }
-        penX += g.advance;
-    }
-    g_textBuffer.Update();
-
-    // 文字描画用の状態に切り替える
-    SetDepthTest(false);
-    SetBlendMode(BLEND_ALPHA);
-
-    g_textShader.Bind();
-    for (int i = 0; i < g_textBuffer.GetBatchCount(); ++i)
-    {
-        g_textShader.SetTexture(g_glyphCache.GetPageTexture(g_textBuffer.GetBatchPage(i)));
-        g_textBuffer.Draw(i);
-    }
-
-    // 3D描画の状態へ戻す(Draw()の既定値に合わせる)
-    SetBlendMode(BLEND_NONE);
-    SetDepthTest(true);
-}
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
 {
@@ -76,14 +26,13 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
     ShaderList::Init();
     resourcesReady = true;
 
-	if (!FontManager::Instance().Init())    return E_FAIL;
+	FontManager& fontManager = FontManager::Instance();
+
+	if (!fontManager.Init())    return E_FAIL;
 
     // 動作確認用
-    FontManager::Instance().LoadFont("Test", "C:/Windows/Fonts/meiryo.ttc");
-    if (!g_textShader.Init()) return E_FAIL;
-    g_textShader.SetScreenSize(static_cast<float>(width), static_cast<float>(height));
-    if (!g_textBuffer.Init()) return E_FAIL;
-
+    if (!fontManager.LoadFont("Default", "C:/Windows/Fonts/meiryo.ttc"))  return E_FAIL;
+	if (!TextRenderer::Instance().Init(width, height)) return E_FAIL;
 
     InputManager::Instance().SetWindow(hWnd);
     hr = InputManager::Instance().Init();
@@ -102,11 +51,9 @@ void Uninit()
     Sound::Instance().UninitSound();
     InputManager::Instance().UnInit();
 
-    g_textBuffer.UnInit();
-    g_textShader.UnInit();
-    g_glyphCache.Clear();
-    FontManager::Instance().UnInit();
 
+    TextRenderer::Instance().UnInit();
+    FontManager::Instance().UnInit();
 
     if (resourcesReady) {
         ShaderList::Uninit();
@@ -131,7 +78,24 @@ void Draw()
     SetDepthTest(true);
     SetBlendMode(BLEND_NONE);
     SceneManager::Instance().Draw();
-    DrawTextTest();
+
+    // 確認用
+    TextRenderer& text = TextRenderer::Instance();
+    text.SetFontSize(32);
+    text.SetCharacterSpacing(0.0f);
+    text.SetLineSpacing(0.0f);
+    text.SetMaxWidth(0.0f);
+    text.DrawString(u8"Hello World!\n\u3053\u3093\u306b\u3061\u306f\u3001\u4e16\u754c", 100.0f, 100.0f);
+
+    text.SetFontSize(20);
+    text.SetCharacterSpacing(2.0f);
+    text.SetMaxWidth(300.0f);
+    text.DrawString(u8"This is a long sentence that should wrap at 300 pixels wide.",
+        100.0f, 250.0f, DirectX::XMFLOAT4(1.0f, 0.8f, 0.2f, 1.0f));
+
+    text.Flush();	// 恒久的に必要
+
+
     EndDebugGui();
     EndDrawDirectX();
 }
