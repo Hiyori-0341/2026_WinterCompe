@@ -103,7 +103,7 @@ bool TextLayout::Calculate(const std::string& text, GlyphCache& cache, const std
 		}
 
 		// Ü‚è•Ô‚µ”»’è
-		if (m_maxWidth > 0.0f && penX + g.advance > m_maxWidth)
+		if (m_maxWidth > 0.0f && penX > 0.0f && penX + g.advance > m_maxWidth)
 		{
 			maxWidth = (std::max)(maxWidth, penX);
 			penX = 0.0f;

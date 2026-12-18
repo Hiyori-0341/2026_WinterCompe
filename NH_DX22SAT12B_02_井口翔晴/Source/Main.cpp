@@ -85,7 +85,7 @@ void Draw()
     text.SetCharacterSpacing(0.0f);
     text.SetLineSpacing(0.0f);
     text.SetMaxWidth(0.0f);
-    text.DrawString(u8"Hello World!\n\u3053\u3093\u306b\u3061\u306f\u3001\u4e16\u754c", 100.0f, 100.0f);
+    text.DrawString(u8"Ç≠ÇüÇóÇπÇÑÇíÇÜÇîÇáÇôÇ”Ç∂Ç±ÇåÇê", 100.0f, 100.0f);
 
     text.SetFontSize(20);
     text.SetCharacterSpacing(2.0f);
