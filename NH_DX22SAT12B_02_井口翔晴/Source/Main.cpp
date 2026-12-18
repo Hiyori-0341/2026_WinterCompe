@@ -10,52 +10,60 @@
 #include "Defines.h"
 #include "FontManager.h"
 #include "GlyphCache.h"
+#include "TextBuffer.h"
+#include "TextShader.h"
+#include <DirectXMath.h>
 #include <cstdio>
 #include <string>
 
 namespace { bool graphicsReady=false, resourcesReady=false, guiReady=false; }
 
-
-void TestGlyphCache()
+namespace
 {
-    FontManager& fm = FontManager::Instance();
-    if (!fm.LoadFont("Test", "C:/Windows/Fonts/meiryo.ttc"))
-    {
-        OutputDebugStringA("Test: font load failed.\n");
-        return;
-    }
+	GlyphCache g_glyphCache;
+	TextBuffer g_textBuffer;
+	TextShader g_textShader;
+}
 
-    GlyphCache cache;
+void DrawTextTest()
+{
+    g_textBuffer.Clear();
 
-    // 「あ」「A」「空白」「漢」
-    const uint32_t tests[] = { 0x3042, 0x0041, 0x0020, 0x6F22 };
-    for (uint32_t cp : tests)
+    const std::wstring text = L"Hello World! \u3053\u3093\u306b\u3061\u306f";	// こんにちは
+    const int fontSize = 32;
+    float penX = 100.0f;
+    const float baseline = 150.0f;
+    const DirectX::XMFLOAT4 color(1.0f, 1.0f, 1.0f, 1.0f);
+
+    for (wchar_t ch : text)
     {
         GlyphData g;
-        if (!cache.GetGlyph("Test", 32, cp, g))
+        if (!g_glyphCache.GetGlyph("Test", fontSize, static_cast<uint32_t>(ch), g)) continue;
+
+        if (g.page >= 0)	// 空白は画像がないので四角形を作らない
         {
-            OutputDebugStringA("Test: GetGlyph failed.\n");
-            continue;
+            float x = penX + g.bearing.x;
+            float y = baseline - g.bearing.y;	// bearing.yは上向きが正
+            g_textBuffer.AddGlyph(g.page, x, y, g.size.x, g.size.y, g.uvMin, g.uvMax, color);
         }
-        char buf[256];
-        sprintf_s(buf,
-            "Glyph U+%04X: size=(%.0f,%.0f) bearing=(%.0f,%.0f) adv=%.1f uv=(%.4f,%.4f)-(%.4f,%.4f) page=%d\n",
-            cp, g.size.x, g.size.y, g.bearing.x, g.bearing.y, g.advance,
-            g.uvMin.x, g.uvMin.y, g.uvMax.x, g.uvMax.y, g.page);
-        OutputDebugStringA(buf);
+        penX += g.advance;
+    }
+    g_textBuffer.Update();
+
+    // 文字描画用の状態に切り替える
+    SetDepthTest(false);
+    SetBlendMode(BLEND_ALPHA);
+
+    g_textShader.Bind();
+    for (int i = 0; i < g_textBuffer.GetBatchCount(); ++i)
+    {
+        g_textShader.SetTexture(g_glyphCache.GetPageTexture(g_textBuffer.GetBatchPage(i)));
+        g_textBuffer.Draw(i);
     }
 
-    // キャッシュが効いているかの確認
-    GlyphData g;
-    size_t c0 = cache.GetCachedCount();
-    cache.GetGlyph("Test", 32, 0x3042, g); // 同じ文字・同じサイズ
-    size_t c1 = cache.GetCachedCount();
-    cache.GetGlyph("Test", 16, 0x3042, g); // 同じ文字・別サイズ
-    size_t c2 = cache.GetCachedCount();
-
-    char buf[128];
-    sprintf_s(buf, "Cache count: %zu -> %zu -> %zu (pages=%d)\n", c0, c1, c2, cache.GetPageCount());
-    OutputDebugStringA(buf);
+    // 3D描画の状態へ戻す(Draw()の既定値に合わせる)
+    SetBlendMode(BLEND_NONE);
+    SetDepthTest(true);
 }
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
@@ -71,7 +79,11 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
 	if (!FontManager::Instance().Init())    return E_FAIL;
 
     // 動作確認用
-	TestGlyphCache();
+    FontManager::Instance().LoadFont("Test", "C:/Windows/Fonts/meiryo.ttc");
+    if (!g_textShader.Init()) return E_FAIL;
+    g_textShader.SetScreenSize(static_cast<float>(width), static_cast<float>(height));
+    if (!g_textBuffer.Init()) return E_FAIL;
+
 
     InputManager::Instance().SetWindow(hWnd);
     hr = InputManager::Instance().Init();
@@ -89,7 +101,12 @@ void Uninit()
     if (guiReady) { UninitDebugGui(); guiReady=false; }
     Sound::Instance().UninitSound();
     InputManager::Instance().UnInit();
-	FontManager::Instance().UnInit();
+
+    g_textBuffer.UnInit();
+    g_textShader.UnInit();
+    g_glyphCache.Clear();
+    FontManager::Instance().UnInit();
+
 
     if (resourcesReady) {
         ShaderList::Uninit();
@@ -114,6 +131,7 @@ void Draw()
     SetDepthTest(true);
     SetBlendMode(BLEND_NONE);
     SceneManager::Instance().Draw();
+    DrawTextTest();
     EndDebugGui();
     EndDrawDirectX();
 }
