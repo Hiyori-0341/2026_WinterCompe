@@ -162,3 +162,14 @@ size_t GlyphCache::GetCachedCount() const
 {
 	return m_glyphMap.size();
 }
+
+bool GlyphCache::GetLineMertics(const std::string& fontName, int pixelSize, float& ascent, float& lineHeight)
+{
+	FT_Face face = FontManager::Instance().GetFace(fontName);
+	if (!face) return false;
+	if (FT_Set_Pixel_Sizes(face, 0, pixelSize) != 0) return false;
+
+	ascent = static_cast<float>(face->size->metrics.ascender) / 64.0f;
+	lineHeight = static_cast<float>(face->size->metrics.height) / 64.0f;
+	return true;
+}

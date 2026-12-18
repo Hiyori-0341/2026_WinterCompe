@@ -49,6 +49,13 @@ public:
 	int GetPageCount() const;
 	size_t GetCachedCount() const;
 
+	// 行の高さとベースライン位置を取得する
+	bool GetLineMertics(
+		const std::string& fontName,
+		int pixelSize, 
+		float& ascent, 
+		float& lineHeight);
+
 	// すべて破棄する
 	void Clear();
 
