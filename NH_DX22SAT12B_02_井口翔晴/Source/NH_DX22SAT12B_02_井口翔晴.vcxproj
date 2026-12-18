@@ -144,7 +144,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);freetyped.lib;</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);freetype.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -207,6 +207,8 @@
     <ClCompile Include="Startup.cpp" />
     <ClCompile Include="Target.cpp" />
     <ClCompile Include="TextBuffer.cpp" />
+    <ClCompile Include="TextLayout.cpp" />
+    <ClCompile Include="TextRenderer.cpp" />
     <ClCompile Include="TextShader.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Transform.cpp" />
@@ -258,6 +260,8 @@
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="Target.h" />
     <ClInclude Include="TextBuffer.h" />
+    <ClInclude Include="TextLayout.h" />
+    <ClInclude Include="TextRenderer.h" />
     <ClInclude Include="TextShader.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="UIGauge.h" />
