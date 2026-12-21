@@ -90,10 +90,11 @@ void Draw()
     text.SetFontSize(20);
     text.SetCharacterSpacing(2.0f);
     text.SetMaxWidth(300.0f);
-    text.DrawString(u8"This is a long sentence that should wrap at 300 pixels wide.",
+    text.DrawString("This is a long sentence that should wrap at 300 pixels wide.",
         100.0f, 250.0f, DirectX::XMFLOAT4(1.0f, 0.8f, 0.2f, 1.0f));
 
-    text.Flush();	// çPãvìIÇ…ïKóv
+    // çPãvìIÇ…ïKóv
+    text.Flush();	
 
 
     EndDebugGui();

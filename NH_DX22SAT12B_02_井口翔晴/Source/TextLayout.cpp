@@ -135,3 +135,13 @@ DirectX::XMFLOAT2 TextLayout::GetSize() const
 {
 	return m_size;
 }
+
+size_t TextLayout::GetCountGlyphs(const std::string& text)
+{
+	size_t count = 0;
+	for(uint32_t cp : DecodeUTF8(text))
+	{
+		if (cp != '\r') ++count;
+	}
+	return count;
+}

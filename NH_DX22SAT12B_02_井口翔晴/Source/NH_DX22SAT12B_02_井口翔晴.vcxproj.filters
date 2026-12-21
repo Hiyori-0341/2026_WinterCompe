@@ -264,6 +264,18 @@
     <ClCompile Include="GlyphCache.cpp">
       <Filter>Graphics\Font</Filter>
     </ClCompile>
+    <ClCompile Include="TextBuffer.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="TextLayout.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="TextRenderer.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="TextShader.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -429,6 +441,18 @@
       <Filter>Graphics\Font</Filter>
     </ClInclude>
     <ClInclude Include="GlyphCache.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TextBuffer.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TextLayout.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TextRenderer.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TextShader.h">
       <Filter>Graphics\Font</Filter>
     </ClInclude>
   </ItemGroup>

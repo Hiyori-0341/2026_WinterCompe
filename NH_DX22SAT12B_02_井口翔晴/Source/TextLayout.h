@@ -34,6 +34,7 @@ public:
 
 	const std::vector<LayoutGlyph>& GetGlyphs() const;
 	DirectX::XMFLOAT2 GetSize() const;
+	static size_t GetCountGlyphs(const std::string& text);
 
 private:
 	float m_characterSpacing;

@@ -1,5 +1,6 @@
 #include "TextRenderer.h"
 #include <cmath>
+#include <algorithm>
 
 TextRenderer& TextRenderer::Instance()
 {
@@ -44,7 +45,8 @@ void TextRenderer::UnInit()
 
 void TextRenderer::DrawString(
 	const std::string& text, float x, float y,
-	const DirectX::XMFLOAT4& color)
+	const DirectX::XMFLOAT4& color,
+	size_t visibleCount)
 {
 	if (!m_initialized) return;
 	if (!m_textLayout.Calculate(
@@ -54,8 +56,12 @@ void TextRenderer::DrawString(
 			m_fontSize))
 		return;
 
-	for(const LayoutGlyph& lg : m_textLayout.GetGlyphs())
+	const std::vector<LayoutGlyph>& glyphs = m_textLayout.GetGlyphs();
+	const size_t count = (std::min)(glyphs.size(), visibleCount);
+
+	for(size_t i = 0; i < count; ++i)
 	{
+		const LayoutGlyph& lg = glyphs[i];
 		if (lg.glyph.page < 0) continue;	// ‹ó”’‚È‚Ç‰æ‘œ‚ª‚È‚¢•¶Žš‚Í•`‰æ‚µ‚È‚¢
 		
 		const float px = std::floor(x + lg.position.x + 0.5f);

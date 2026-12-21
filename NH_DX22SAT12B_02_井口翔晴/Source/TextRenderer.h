@@ -25,7 +25,8 @@ public:
 
 	void DrawString(
 		const std::string& text, float x, float y,
-		const DirectX::XMFLOAT4& color = DirectX::XMFLOAT4(1.0f,1.0f,1.0f,1.0f));
+		const DirectX::XMFLOAT4& color = DirectX::XMFLOAT4(1.0f,1.0f,1.0f,1.0f),
+		size_t visibleCount = static_cast<size_t>(-1));
 
 	DirectX::XMFLOAT2 Measure(const std::string& text);
 
