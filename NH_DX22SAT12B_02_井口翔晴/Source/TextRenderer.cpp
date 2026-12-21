@@ -15,6 +15,34 @@ TextRenderer::TextRenderer()
 {
 }
 
+void TextRenderer::AddGlyphs(size_t count, float x, float y, TextAlign allign, const DirectX::XMFLOAT4& color)
+{
+	const std::vector<LayoutGlyph>& glyphs = m_textLayout.GetGlyphs();
+
+	for (size_t i = 0; i < count; ++i)
+	{
+		const LayoutGlyph& lg = glyphs[i];
+		if (lg.glyph.page < 0) continue;
+
+		const float lineWidth = m_textLayout.GetLineWIdth(lg.line);
+		float allignOffset = 0.0f;
+
+		// •¶Žš‘µ‚¦‚ÌŒvŽZ
+		if (allign == TextAlign::Center)		allignOffset = (lineWidth * -0.5f);
+		else if (allign == TextAlign::Right)	allignOffset = -lineWidth;
+
+		const float pX = std::floor(x + lg.position.x + allignOffset + 0.5f);
+		const float pY = std::floor(y + lg.position.y + 0.5f);
+
+		m_textBuffer.AddGlyph(
+			lg.glyph.page,
+			pX, pY,
+			lg.glyph.size.x, lg.glyph.size.y,
+			lg.glyph.uvMin, lg.glyph.uvMax,
+			color);
+	}
+}
+
 bool TextRenderer::Init(UINT screenWidth, UINT screenHeight)
 {
 	if (m_initialized)			return true;
@@ -48,6 +76,13 @@ void TextRenderer::DrawString(
 	const DirectX::XMFLOAT4& color,
 	size_t visibleCount)
 {
+	TextStyle style;
+	style.color = color;
+	DrawString(text, x, y, style, visibleCount);
+}
+
+void TextRenderer::DrawString(const std::string& text, float x, float y, const TextStyle& style, size_t visibleCount)
+{
 	if (!m_initialized) return;
 	if (!m_textLayout.Calculate(
 			text, 
@@ -56,24 +91,28 @@ void TextRenderer::DrawString(
 			m_fontSize))
 		return;
 
-	const std::vector<LayoutGlyph>& glyphs = m_textLayout.GetGlyphs();
-	const size_t count = (std::min)(glyphs.size(), visibleCount);
+	const size_t count = (std::min)(visibleCount, m_textLayout.GetGlyphs().size());
 
-	for(size_t i = 0; i < count; ++i)
+
+	if (style.enableShadow)
 	{
-		const LayoutGlyph& lg = glyphs[i];
-		if (lg.glyph.page < 0) continue;	// ‹ó”’‚È‚Ç‰æ‘œ‚ª‚È‚¢•¶Žš‚Í•`‰æ‚µ‚È‚¢
-		
-		const float px = std::floor(x + lg.position.x + 0.5f);
-		const float py = std::floor(y + lg.position.y + 0.5f);
-
-		m_textBuffer.AddGlyph(
-			lg.glyph.page,
-			px, py,
-			lg.glyph.size.x, lg.glyph.size.y,
-			lg.glyph.uvMin, lg.glyph.uvMax,
-			color);
+		DirectX::XMFLOAT4 shadowColor = style.shadowColor;
+		shadowColor.w *= style.shadowColor.w; // ‰e‚ÌƒAƒ‹ƒtƒ@‚ð’²®‚·‚é
+		AddGlyphs(
+			count,
+			x + style.shadowOffset.x,
+			y + style.shadowOffset.y,
+			style.align,
+			shadowColor);
 	}
+
+	AddGlyphs(
+		count,
+		x,
+		y,
+		style.align,
+		style.color);
+
 }
 
 DirectX::XMFLOAT2 TextRenderer::Measure(const std::string& text)

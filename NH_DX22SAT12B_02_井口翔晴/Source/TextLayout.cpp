@@ -62,35 +62,36 @@ void TextLayout::SetMaxWidth(float width)
 bool TextLayout::Calculate(const std::string& text, GlyphCache& cache, const std::string& fontName, int pixelSize)
 {
 	m_glyphs.clear();
+	m_lineWidths.clear();
 	m_size = DirectX::XMFLOAT2(0.0f, 0.0f);
 
 	float ascent = 0.0f;
 	float lineHeight = 0.0f;
-	if(!cache.GetLineMertics(fontName, pixelSize, ascent, lineHeight))
-		return false;
+	if(!cache.GetLineMertics(fontName, pixelSize, ascent, lineHeight))	return false;
 
 	const std::vector<uint32_t> codePoints = DecodeUTF8(text);
 
 	float penX = 0.0f;
 	float lineTop = 0.0f;
 	float maxWidth = 0.0f;
+	int line = 0;
+	const float lineAdvance = lineHeight + m_lineSpacing;
 
 	for (uint32_t cp : codePoints)
 	{
-		if (cp == '\r')	continue; // CRは無視する
+		if (cp == '\r') continue;
 
 		LayoutGlyph lg = {};
 		lg.codePoint = cp;
 		lg.glyph.page = -1;
 
+		// 改行
 		if (cp == '\n')
 		{
+			lg.line = line;
 			lg.position = DirectX::XMFLOAT2(penX, lineTop);
-			m_glyphs.push_back(lg);
-
-			maxWidth = (std::max)(maxWidth, penX);
-			penX = 0.0f;
-			lineTop += lineHeight + m_lineSpacing;
+			m_glyphs.push_back(lg);	// 表示文字数の数え方をそろえるため、改行も1文字として残す
+			EndLine(penX, lineTop, maxWidth, line, lineAdvance);
 			continue;
 		}
 
@@ -98,30 +99,31 @@ bool TextLayout::Calculate(const std::string& text, GlyphCache& cache, const std
 		g.page = -1;
 		if (!cache.GetGlyph(fontName, pixelSize, cp, g))
 		{
-			g = GlyphData(); // 空白のような扱いにする
-			g.page = -1;
+			g = GlyphData();
+			g.page = -1;	// 取得に失敗した文字は空白として扱う
 		}
 
-		// 折り返し判定
+		// 折り返し(行頭の1文字目は折り返さない)
 		if (m_maxWidth > 0.0f && penX > 0.0f && penX + g.advance > m_maxWidth)
 		{
-			maxWidth = (std::max)(maxWidth, penX);
-			penX = 0.0f;
-			lineTop += lineHeight + m_lineSpacing;
+			EndLine(penX, lineTop, maxWidth, line, lineAdvance);
 		}
 
-		const float baseLine = lineTop + ascent;
+		const float baseline = lineTop + ascent;
+		lg.line = line;
 		lg.glyph = g;
-		lg.position = 
-			DirectX::XMFLOAT2(
-				penX + g.bearing.x ,
-				baseLine - g.bearing.y);
+		lg.position = DirectX::XMFLOAT2(penX + g.bearing.x, baseline - g.bearing.y);
 		m_glyphs.push_back(lg);
 
 		penX += g.advance + m_characterSpacing;
 	}
 
-	maxWidth = (std::max)(maxWidth, penX);
+	// 最後の行を確定する
+	float lastWidth = penX;
+	if (lastWidth > 0.0f) lastWidth -= m_characterSpacing;
+	m_lineWidths.push_back(lastWidth);
+	maxWidth = (std::max)(maxWidth, lastWidth);
+
 	m_size = DirectX::XMFLOAT2(maxWidth, lineTop + lineHeight);
 	return true;
 }
@@ -144,4 +146,25 @@ size_t TextLayout::GetCountGlyphs(const std::string& text)
 		if (cp != '\r') ++count;
 	}
 	return count;
+}
+
+void TextLayout::EndLine(float& penX, float& lineTop, float& maxWidth, int& line, float lineAdvance)
+{
+	float w = penX;
+	if (w > 0.0f) w -= m_characterSpacing; // 最後の文字の後のスペースを除く
+
+	m_lineWidths.push_back(w);
+	maxWidth = (std::max)(maxWidth, w);
+
+	penX = 0.0f;
+	lineTop += lineAdvance;
+	++line;
+}
+
+float TextLayout::GetLineWIdth(int line) const
+{
+	if(line < 0 || line >= static_cast<int>(m_glyphs.size()))
+		return 0.0f;
+
+	return m_lineWidths[line];
 }

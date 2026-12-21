@@ -77,3 +77,9 @@ void ConversationText::Draw(float x, float y, const DirectX::XMFLOAT4& color) co
 	TextRenderer& renderer = TextRenderer::Instance();
 	renderer.DrawString(m_text, x, y, color, m_visibleCount);
 }
+
+void ConversationText::Draw(float x, float y, const TextStyle& style) const
+{
+	TextRenderer& renderer = TextRenderer::Instance();
+	renderer.DrawString(m_text, x, y, style, m_visibleCount);
+}
