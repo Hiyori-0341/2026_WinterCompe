@@ -2,6 +2,14 @@
 #include "Inventory.h"
 #include "RunResult.h"
 
+// ŠK‘w‚ÌŽí—Þ
+enum class FloorType
+{
+	Normal,
+	Boss,
+	Rest,
+};
+
 // ˆê‰ñ‚Ì’Tõ‚ÌŠÔAŠK‘w‚ðŒ×‚¢‚Åˆø‚«Œp‚®ó‘Ô
 // Ž‚¿•¨‚â‰Šúƒrƒ‹ƒh‚ð‚±‚±‚É’Ç‰Á‚·‚é
 struct RunState
@@ -11,7 +19,15 @@ struct RunState
 	int floor = 1;
 	unsigned int baseSeed = 12345u;
 
-	static constexpr int MAX_FLOOR = 15;
+	static constexpr int MAX_FLOOR = 6;
+	static constexpr int BOSS_INTERVAL = 2;
+
+	static FloorType GetFloorType(int floor)
+	{
+		if (floor % BOSS_INTERVAL == 0)											return FloorType::Boss;
+		if (floor > 1 && floor < MAX_FLOOR && (floor - 1) % BOSS_INTERVAL == 0) return FloorType::Rest;
+		return FloorType::Normal;
+	}
 
 	unsigned int GetSeed(int forFloor) const
 	{

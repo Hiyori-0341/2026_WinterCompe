@@ -4,11 +4,23 @@
 #include "Collision.h"
 #include "DungeonGenerator.h"
 #include "DungeonCollision.h"
+#include "TextRenderer.h"
+#include "TextStyle.h"
 
 #ifdef _DEBUG
 #include "imgui.h"
 #include "Material.h"
 #endif
+
+namespace
+{
+    const char* TXT_BOSS = u8"ボスを倒すと階段が解放されます。";
+    const char* TXT_UNLOCKED = u8"階段が解放されました。";
+    const char* TXT_REST = u8"休憩エリア：帰還するか階段で先に進むか選択してください。";
+	const char* TXT_LOCKED = u8"階段はまだ解放されていません。";
+    const char* TXT_ADVANCE = u8"[決定]　先へ進む(力尽きるとアイテムを失います)";
+	const char* TXT_RETURN = u8"[決定]　帰還する(アイテムを持ち帰れます)";
+}
 
 DemoCamera::DemoCamera()
 {
@@ -125,7 +137,14 @@ void SceneGame::Update()
     ImGui::End();
 #endif
 
+#ifdef _DEBUG
+    if (m_floorType == FloorType::Boss && input.IsKeyTrigger('B')) m_stairsUnlocked = true;
+
+#endif
+
     m_hud.Update(dt, m_player.GetHealth(),m_run.floor,m_run.inventory.GetMaterialCount(MaterialID::Jelly));
+
+
 
     CheckStairs();
 }
@@ -168,10 +187,12 @@ void SceneGame::Draw()
 
 
     m_hud.Draw();
+	DrawGuideText();
 }
 
 void SceneGame::CheckBulletHits()
 {
+	if (m_floorType == FloorType::Rest) return;
 	if (!m_target.IsAlive()) return;
 
     for (Bullet& bullets : m_bullets.GetBullets())
@@ -218,6 +239,10 @@ void SceneGame::CheckBulletWallHits()
 void SceneGame::StartFloor(int floor)
 {
     m_run.floor = floor;
+	m_floorType = RunState::GetFloorType(floor);
+	m_stairsUnlocked = (m_floorType != FloorType::Boss);
+
+	m_guidePrompt = GuidePrompt::None;
 
     // ダンジョンの生成
     DungeonParams params;
@@ -234,11 +259,17 @@ void SceneGame::StartFloor(int floor)
 
     // 前の階層の敵を消し、新しい階層の敵を生成
     m_enemies.Clear();
-    m_enemies.SpawnForFloor(m_map, floor, m_run.GetSeed(floor));
+
+	if (m_floorType != FloorType::Rest)
+    {
+        m_enemies.SpawnForFloor(m_map, floor, m_run.GetSeed(floor));
+    }
 
     // 標的の初期位置を設定する
     const Room& room = m_map.rooms[1];
-    const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
+	m_gateX = room.CenterX();
+	m_gateY = room.CenterY();
+    const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(m_gateX,m_gateY);
     m_target.SetPos({ pos.x,0.5f,pos.z });
 
     // カメラをプレイヤーの位置に合わせる
@@ -252,21 +283,85 @@ void SceneGame::StartFloor(int floor)
 
 void SceneGame::CheckStairs()
 {
-    // プレイヤー座標を求める
-	const auto playerPos = m_player.GetTransform().GetPos();
+    m_guidePrompt = GuidePrompt::None;
+
+    const auto playerPos = m_player.GetTransform().GetPos();
     int tileX, tileY;
     DungeonMap::WorldToTile(playerPos, tileX, tileY);
 
-    // タイルが階段でなければreturn
-   if(tileX != m_map.stairsX || tileY != m_map.stairsY)     return;
+    auto& input = InputManager::Instance();
 
-   // 最終階層を攻略したらリザルトへ
-   if (m_run.IsLastFloor())
-   {
-       SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Cleared));
-       SceneManager::Instance().RequestChange(SceneType::Result);
-       return;
-   }
+    // 帰還ゲート(休憩階層のみ)
+    if (m_floorType == FloorType::Rest && tileX == m_gateX && tileY == m_gateY)
+    {
+        m_guidePrompt = GuidePrompt::Return;
+        if (input.IsTrigger(InputAction::Decide))
+        {
+            SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Returned));
+            SceneManager::Instance().RequestChange(SceneType::Result);
+        }
+        return;
+    }
+
+    // 階段
+    if (tileX != m_map.stairsX || tileY != m_map.stairsY) return;
+
+    if (!m_stairsUnlocked)
+    {
+        m_guidePrompt = GuidePrompt::Locked;
+        return;
+    }
+
+    // 最終階層を攻略したらリザルトへ
+    if (m_run.IsLastFloor())
+    {
+        SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Cleared));
+        SceneManager::Instance().RequestChange(SceneType::Result);
+        return;
+    }
+
+    // 休憩階層は、誤って乗っても進まないよう確認を入れる
+    if (m_floorType == FloorType::Rest)
+    {
+        m_guidePrompt = GuidePrompt::Advance;
+        if (!input.IsTrigger(InputAction::Decide)) return;
+    }
 
     StartFloor(m_run.floor + 1);
+}
+
+void SceneGame::DrawGuideText()
+{
+    TextRenderer& text = TextRenderer::Instance();
+    const float cx = static_cast<float>(SCREEN_WIDTH) * 0.5f;
+    const float screenH = static_cast<float>(SCREEN_HEIGHT);
+
+    const int prevSize = text.GetFontSize();
+    text.SetFontSize(22);
+    text.SetCharacterSpacing(0.0f);
+    text.SetLineSpacing(0.0f);
+    text.SetMaxWidth(0.0f);
+
+    TextStyle style;
+    style.enableShadow = true;
+    style.align = TextAlign::Center;
+
+    // 画面上部：階層の案内
+    const char* top = nullptr;
+    if (m_floorType == FloorType::Boss) top = m_stairsUnlocked ? TXT_UNLOCKED : TXT_BOSS;
+    else if (m_floorType == FloorType::Rest) top = TXT_REST;
+    if (top) text.DrawString(top, cx, 24.0f, style);
+
+    // 画面下部：ゲートや階段の上に立っているときの操作案内
+    const char* bottom = nullptr;
+    if (m_guidePrompt == GuidePrompt::Locked)  bottom = TXT_LOCKED;
+    if (m_guidePrompt == GuidePrompt::Advance) bottom = TXT_ADVANCE;
+    if (m_guidePrompt == GuidePrompt::Return)  bottom = TXT_RETURN;
+    if (bottom)
+    {
+        style.color = DirectX::XMFLOAT4(1.0f, 0.9f, 0.3f, 1.0f);
+        text.DrawString(bottom, cx, screenH - 90.0f, style);
+    }
+
+    text.SetFontSize(prevSize);
 }

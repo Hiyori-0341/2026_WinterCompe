@@ -71,4 +71,21 @@ private:
     void StartFloor(int floor);
     void CheckStairs();
 
+private:
+    enum class GuidePrompt
+    {
+        None,
+        Locked,
+        Advance,
+        Return,
+    };
+
+    void DrawGuideText();
+
+	FloorType m_floorType = FloorType::Normal;
+	bool m_stairsUnlocked = true;
+    int m_gateX = 0;
+	int m_gateY = 0;
+	GuidePrompt m_guidePrompt = GuidePrompt::None;
+
 };
