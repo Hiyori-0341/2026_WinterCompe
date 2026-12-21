@@ -58,6 +58,7 @@ void SceneGame::Update()
 
         if (m_deadTimer >= GAMEOVER_DELAY)
         {
+            SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Died));
             SceneManager::Instance().RequestChange(SceneType::GameOver);
         }
 
@@ -259,12 +260,13 @@ void SceneGame::CheckStairs()
     // タイルが階段でなければreturn
    if(tileX != m_map.stairsX || tileY != m_map.stairsY)     return;
 
-	// 最終階層をクリアしたらタイトルに戻る
-    if (m_run.IsLastFloor())
-    {
-        SceneManager::Instance().RequestChange(SceneType::Title);
-        return;
-    }
+   // 最終階層を攻略したらリザルトへ
+   if (m_run.IsLastFloor())
+   {
+       SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Cleared));
+       SceneManager::Instance().RequestChange(SceneType::Result);
+       return;
+   }
 
     StartFloor(m_run.floor + 1);
 }

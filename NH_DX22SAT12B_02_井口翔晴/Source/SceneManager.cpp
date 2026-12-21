@@ -2,6 +2,7 @@
 #include "SceneGame.h"
 #include "SceneTitle.h"
 #include "SceneGameOver.h"
+#include "SceneResult.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
 
@@ -16,6 +17,7 @@ std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 {
     if (type == SceneType::Game)     return std::make_unique<SceneGame>();
     if (type == SceneType::GameOver) return std::make_unique<SceneGameOver>();
+	if (type == SceneType::Result)   return std::make_unique<SceneResult>();
     return std::make_unique<SceneTitle>();
 }
 void SceneManager::Shutdown()
@@ -50,4 +52,14 @@ void SceneManager::Draw()
 {
     if (m_scene) m_scene->RootDraw();
     if (m_transition != Transition::None) m_fade.Draw();
+}
+
+void SceneManager::SetRunResult(const RunResult& result)
+{
+	m_runResult = result;
+}
+
+const RunResult& SceneManager::GetRunResult() const
+{
+	return m_runResult;
 }

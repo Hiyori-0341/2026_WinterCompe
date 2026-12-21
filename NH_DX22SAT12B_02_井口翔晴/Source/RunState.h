@@ -1,5 +1,6 @@
 #pragma once
 #include "Inventory.h"
+#include "RunResult.h"
 
 // ˆê‰ñ‚Ì’Tõ‚ÌŠÔAŠK‘w‚ðŒ×‚¢‚Åˆø‚«Œp‚®ó‘Ô
 // Ž‚¿•¨‚â‰Šúƒrƒ‹ƒh‚ð‚±‚±‚É’Ç‰Á‚·‚é
@@ -10,7 +11,7 @@ struct RunState
 	int floor = 1;
 	unsigned int baseSeed = 12345u;
 
-	static constexpr int MAX_FLOOR = 3;
+	static constexpr int MAX_FLOOR = 15;
 
 	unsigned int GetSeed(int forFloor) const
 	{
@@ -22,4 +23,14 @@ struct RunState
 		return floor >= MAX_FLOOR;
 	}
 
+	RunResult MakeResult(RunEnd end) const
+	{
+		RunResult result;
+		result.end = end;
+		result.reachedFloor = floor;
+		if (end == RunEnd::Died)	result.lost = inventory;
+		else						result.carried = inventory;
+
+		return result;
+	}
 };
