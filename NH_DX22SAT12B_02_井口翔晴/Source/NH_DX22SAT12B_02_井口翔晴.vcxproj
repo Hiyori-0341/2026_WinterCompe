@@ -170,6 +170,7 @@
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="ConversationText.cpp" />
     <ClCompile Include="DebugWallTest.cpp" />
     <ClCompile Include="DropManager.cpp" />
     <ClCompile Include="DungeonCollision.cpp" />
@@ -220,6 +221,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="ConversationText.h" />
     <ClInclude Include="DebugWallTest.h" />
     <ClInclude Include="DropItem.h" />
     <ClInclude Include="DropManager.h" />
