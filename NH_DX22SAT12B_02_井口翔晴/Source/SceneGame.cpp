@@ -53,7 +53,8 @@ void SceneGame::Update()
 
         m_deadTimer += dt;
         m_bullets.Update(dt);
-        m_hud.Update(dt, m_player.GetHealth());
+        m_hud.Update(dt, m_player.GetHealth(),
+            m_run.floor, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
 
         if (m_deadTimer >= GAMEOVER_DELAY)
         {
@@ -123,7 +124,7 @@ void SceneGame::Update()
     ImGui::End();
 #endif
 
-    m_hud.Update(dt, m_player.GetHealth());
+    m_hud.Update(dt, m_player.GetHealth(),m_run.floor,m_run.inventory.GetMaterialCount(MaterialID::Jelly));
 
     CheckStairs();
 }

@@ -32,7 +32,7 @@ bool Player::Init()
 	m_transform.Reset();
 
 	return m_renderer.Load(
-		(ASSET("Model/heart_teamRed.fbx")));
+		(ASSET("Model/Player.fbx")));
 }
 
 void Player::Update(float deltaTime)
