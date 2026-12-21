@@ -276,6 +276,9 @@
     <ClCompile Include="TextShader.cpp">
       <Filter>Graphics\Font</Filter>
     </ClCompile>
+    <ClCompile Include="ConversationText.cpp">
+      <Filter>Graphics\Font</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -453,6 +456,9 @@
       <Filter>Graphics\Font</Filter>
     </ClInclude>
     <ClInclude Include="TextShader.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="ConversationText.h">
       <Filter>Graphics\Font</Filter>
     </ClInclude>
   </ItemGroup>

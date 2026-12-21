@@ -14,6 +14,16 @@
 #include <cstdio>
 #include <string>
 
+// 確認用
+#include "ConversationText.h"
+
+namespace
+{
+	ConversationText conversation;
+    const char* TEST_MESSAGE = u8"TypeWriter Test. \n" u8"これは会話テストです。";
+}
+
+
 namespace { bool graphicsReady=false, resourcesReady=false, guiReady=false; }
 
 HRESULT Init(HWND hWnd, UINT width, UINT height)
@@ -31,8 +41,11 @@ HRESULT Init(HWND hWnd, UINT width, UINT height)
 	if (!fontManager.Init())    return E_FAIL;
 
     // 動作確認用
-    if (!fontManager.LoadFont("Default", "C:/Windows/Fonts/meiryo.ttc"))  return E_FAIL;
+    if (!fontManager.LoadFont("Default", "Font/ContiNeue2P-1.0.1.otf"))  return E_FAIL;
 	if (!TextRenderer::Instance().Init(width, height)) return E_FAIL;
+	conversation.SetText(TEST_MESSAGE);
+	conversation.SetSpeed(0.08f);
+
 
     InputManager::Instance().SetWindow(hWnd);
     hr = InputManager::Instance().Init();
@@ -66,6 +79,16 @@ void Uninit()
 void Update()
 {
     InputManager::Instance().Update(1.0f / fFPS);
+
+    if (InputManager::Instance().IsTrigger(InputAction::Fire))
+    {
+        if(!conversation.IsFinished())
+			conversation.ShowAll();
+        else
+			conversation.SetText(TEST_MESSAGE);
+    }
+	conversation.Update(1.0f / fFPS);
+
     UpdateDebugGui();
     Sound::Instance().Update(1.0f / 60.0f);
     BeginDebugGui();
@@ -81,17 +104,11 @@ void Draw()
 
     // 確認用
     TextRenderer& text = TextRenderer::Instance();
-    text.SetFontSize(32);
-    text.SetCharacterSpacing(0.0f);
-    text.SetLineSpacing(0.0f);
-    text.SetMaxWidth(0.0f);
-    text.DrawString(u8"くぁｗせｄｒｆｔｇｙふじこｌｐ", 100.0f, 100.0f);
+    text.SetFontSize(28);
+	text.SetMaxWidth(800);
+    conversation.Draw(100, 100, {1.0f,0.0f,1.0f,1.0f});
+	text.SetMaxWidth(0);
 
-    text.SetFontSize(20);
-    text.SetCharacterSpacing(2.0f);
-    text.SetMaxWidth(300.0f);
-    text.DrawString("This is a long sentence that should wrap at 300 pixels wide.",
-        100.0f, 250.0f, DirectX::XMFLOAT4(1.0f, 0.8f, 0.2f, 1.0f));
 
     // 恒久的に必要
     text.Flush();	
