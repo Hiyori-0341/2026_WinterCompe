@@ -12,6 +12,7 @@ struct LayoutGlyph
 	uint32_t codePoint;
 	DirectX::XMFLOAT2 position;
 	GlyphData glyph;
+	int line;
 };
 
 // •¶Žš‚Ì”z’uŒvŽZ
@@ -34,7 +35,16 @@ public:
 
 	const std::vector<LayoutGlyph>& GetGlyphs() const;
 	DirectX::XMFLOAT2 GetSize() const;
+	float GetLineWIdth(int line) const;
 	static size_t GetCountGlyphs(const std::string& text);
+
+private:
+	void EndLine(
+		float& penX, 
+		float& lineTop, 
+		float& maxWidth,
+		int& line,
+		float lineAdvance);
 
 private:
 	float m_characterSpacing;
@@ -43,6 +53,8 @@ private:
 
 	std::vector<LayoutGlyph> m_glyphs;
 	DirectX::XMFLOAT2 m_size;
+
+	std::vector<float> m_lineWidths;
 };
 
 #endif

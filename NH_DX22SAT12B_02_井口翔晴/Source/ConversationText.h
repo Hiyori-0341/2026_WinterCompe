@@ -1,6 +1,7 @@
 #ifndef __CONVERSATION_TEXT_H__
 #define __CONVERSATION_TEXT_H__
 
+#include "TextStyle.h"
 #include <cstddef>
 #include <string>
 #include <DirectXMath.h>
@@ -32,6 +33,7 @@ public:
 	void Draw(float x, float y,
 		const DirectX::XMFLOAT4& color = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f)) const;
 
+	void Draw(float x, float y, const TextStyle& style) const;
 private:
 	std::string m_text;
 	size_t m_visibleCount;

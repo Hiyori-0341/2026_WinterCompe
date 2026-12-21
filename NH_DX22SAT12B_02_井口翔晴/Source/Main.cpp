@@ -105,10 +105,35 @@ void Draw()
     // 確認用
     TextRenderer& text = TextRenderer::Instance();
     text.SetFontSize(28);
-	text.SetMaxWidth(800);
-    conversation.Draw(100, 100, {1.0f,0.0f,1.0f,1.0f});
-	text.SetMaxWidth(0);
+    text.SetMaxWidth(0.0f);
 
+    const float cx = 640.0f;	// 画面の中央付近のX座標(ウィンドウの幅に合わせて変更)
+
+    // 中央に縦線を引く代わりに、3行を同じxで並べて整列の違いを見る
+    TextStyle left;
+    left.enableShadow = true;
+    text.DrawString(u8"Left\nLeft line two", cx, 100.0f, left);
+
+    TextStyle center = left;
+    center.align = TextAlign::Center;
+    center.color = DirectX::XMFLOAT4(1.0f, 0.9f, 0.3f, 1.0f);
+    text.DrawString(u8"Center\nCenter line two", cx, 200.0f, center);
+
+    TextStyle right = left;
+    right.align = TextAlign::Right;
+    right.color = DirectX::XMFLOAT4(0.5f, 0.9f, 1.0f, 1.0f);
+    text.DrawString(u8"Right\nRight line two", cx, 300.0f, right);
+
+    // 影なしと影ありの比較
+    TextStyle plain;
+    text.DrawString(u8"Plain", 100.0f, 500.0f, plain);
+    TextStyle shadowed;
+    shadowed.enableShadow = true;
+    text.DrawString(u8"Shadow", 100.0f, 540.0f, shadowed);
+
+
+    text.SetFontSize(50);
+	conversation.Draw(0.0f,50.0f,shadowed);
 
     // 恒久的に必要
     text.Flush();	
