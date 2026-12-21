@@ -24,6 +24,8 @@ public:
 	void SetLineSpacing(float spacing);
 	void SetMaxWidth(float width);
 
+	int GetFontSize() const;
+
 	void DrawString(
 		const std::string& text, float x, float y,
 		const DirectX::XMFLOAT4& color = DirectX::XMFLOAT4(1.0f,1.0f,1.0f,1.0f),

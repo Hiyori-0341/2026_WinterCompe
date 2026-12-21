@@ -184,3 +184,8 @@ void TextRenderer::SetMaxWidth(float width)
 {
 	m_textLayout.SetMaxWidth(width);
 }
+
+int TextRenderer::GetFontSize() const
+{
+	return m_fontSize;
+}
