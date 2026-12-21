@@ -279,6 +279,7 @@
     <ClCompile Include="ConversationText.cpp">
       <Filter>Graphics\Font</Filter>
     </ClCompile>
+    <ClCompile Include="SceneResult.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -460,6 +461,15 @@
     </ClInclude>
     <ClInclude Include="ConversationText.h">
       <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TextStyle.h">
+      <Filter>Graphics\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="RunResult.h">
+      <Filter>GamePlay\State</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneResult.h">
+      <Filter>Scene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
