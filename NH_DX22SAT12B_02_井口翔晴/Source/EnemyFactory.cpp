@@ -1,0 +1,21 @@
+﻿#include "EnemyFactory.h"
+#include "EnemyChaser.h"
+
+// 新しい敵を作ったら、ここに #include を足す
+
+std::unique_ptr<Enemy> EnemyFactory::Create(EnemyType type, const DirectX::XMFLOAT3& pos)
+{
+	switch (type)
+	{
+	case EnemyType::Chaser:
+		std::make_unique<EnemyChaser>(pos);
+		break;
+
+	// TODO(敵を作るたびに): case EnemyType::Shooter / Charger / Boss をここに足す
+	default:
+		break;
+	}
+
+	// まだ作っていない種類は仮に Chaser にする(テーブルに先に書いても、落ちないようにする)
+	return std::make_unique<EnemyChaser>(pos);
+}
