@@ -13,7 +13,7 @@ protected:
 
 private:
 	float  m_moveSpeed;
-	float  m_noticeSteps;
+	int  m_noticeSteps;
 	bool   m_noticed;
 
 };

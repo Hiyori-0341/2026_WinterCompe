@@ -121,15 +121,13 @@ void SceneGame::Update()
     m_drops.Update(dt, m_player.GetTransform().GetPos(), m_player.GetRadius(), m_run.inventory);
 
     // “G‚ÆƒvƒŒƒCƒ„[‚ÌÚG”»’è
-    m_enemies.ApplyContactDamage(
-        m_player.GetTransform().GetPos(),
-        m_player.GetRadius(),
-        m_player.GetHealth());
+    float damage = m_enemies.ApplyContactDamage(m_player.GetTransform().GetPos(), m_player.GetRadius(), m_player.IsInvincible());
+    if (damage <= 0.0f)
+    {
+        damage = m_enemies.ApplyBulletDamage(m_player.GetTransform().GetPos(), m_player.GetRadius(), m_player.IsInvincible());
+    }
 
-    m_enemies.ApplyBulletDamage(
-        m_player.GetTransform().GetPos(),
-        m_player.GetRadius(), 
-        m_player.GetHealth());
+    if (m_player.TakeDamage(damage)) m_hud.OnPlayerHit();
 
 #ifdef _DEBUG
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);

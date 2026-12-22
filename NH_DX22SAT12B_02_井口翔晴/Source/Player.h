@@ -47,4 +47,13 @@ public:
 
 private:
 	Health m_health;
+
+public:
+	// ƒ_ƒ[ƒW‚ğó‚¯‚é
+	bool TakeDamage(float damage);
+	bool IsInvincible() const;
+
+private:
+	float m_invincibleTimer;
+	
 };

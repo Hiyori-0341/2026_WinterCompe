@@ -57,6 +57,7 @@ void EnemyCharger::UpdateAI(const EnemyContext& ctx)
 			if (canDash)	ChangeState(State::Approaching);
 			break;
 		}
+		break;
 	}
 	case EnemyCharger::State::Approaching:	UpdateApproaching(ctx); break;
 	case EnemyCharger::State::Windup:		UpdateWindup(ctx);		break;

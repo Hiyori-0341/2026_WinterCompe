@@ -10,7 +10,7 @@
 #endif
 
 constexpr float PLAYER_MOVE_SPEED = 3.0f;
-
+constexpr float PLAYER_INVINCIBLE_TIME = 0.5f;	// ”í’eŒã‚Ì–³“GŽžŠÔ
 
 Player::Player()
 	: m_transform()
@@ -37,6 +37,12 @@ bool Player::Init()
 
 void Player::Update(float deltaTime)
 {
+	if (m_invincibleTimer > 0.0f)
+	{
+		m_invincibleTimer -= deltaTime;
+		if (m_invincibleTimer < 0.0f) m_invincibleTimer = 0.0f;
+	}
+
 	InputManager &input = InputManager::Instance();
 
 	const Float2 axis = input.GetMoveAxis();
@@ -102,6 +108,13 @@ void Player::UpdateFire(float deltaTime, BulletManager& bullets)
 
 void Player::Draw(const Camera& camera)
 {
+	// –³“G’†‚Í“_–Å‚³‚¹‚é
+	if (m_invincibleTimer > 0.0f &&
+			static_cast<int>(m_invincibleTimer /0.08f) % 2 == 0)
+	{
+		return;
+	}
+
 	m_renderer.Draw(m_transform, camera);
 }
 
@@ -149,6 +162,20 @@ Health& Player::GetHealth()
 const Health& Player::GetHealth() const
 {
 	return m_health;
+}
+
+bool Player::TakeDamage(float damage)
+{
+	if (IsInvincible() || damage <= 0.0f || m_health.IsDead()) return false;
+
+	m_health.TakeDamage(damage);
+	m_invincibleTimer = PLAYER_INVINCIBLE_TIME;
+	return true;
+}
+
+bool Player::IsInvincible() const
+{
+	return m_invincibleTimer > 0.0f;
 }
 
 float Player::GetRadius() const

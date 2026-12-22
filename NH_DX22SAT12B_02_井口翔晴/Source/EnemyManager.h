@@ -39,10 +39,10 @@ public:
 	void HitBullets(BulletManager& bullets);
 
 	// 敵がプレイヤーに触れていたらプレイヤーにダメージを与える
-	void ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth);
+	float ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible);
 
 	// 敵の弾がプレイヤーに当たっていたらダメージを与える
-	void ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth);
+	float ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible);
 
 	int GetAliveCount() const;
 
@@ -63,6 +63,6 @@ private:
 	std::mt19937 m_dropRng;
 
 private:
-	const Enemy* m_boss;
+	const Enemy* m_boss = nullptr;
 	bool m_bossSpawned = false;
 };

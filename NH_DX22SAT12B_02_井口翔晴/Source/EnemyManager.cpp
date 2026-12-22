@@ -233,36 +233,34 @@ void EnemyManager::HitBullets(BulletManager & bullets)
 	}
 }
 
-void EnemyManager::ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth)
+float EnemyManager::ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible)
 {
-	// “G‚ğ1‘Ì‚¸‚Â’²‚×‚é
-	for (const auto& enemies : m_enemies)
+	// –³“G’†‚ÍUŒ‚‚Ìƒ^ƒCƒ}[‚ài‚ß‚È‚¢(–³“G‚ªØ‚ê‚½‚ç‚·‚®UŒ‚‚Å‚«‚é)
+	if (invincible) return 0.0f;
+
+	for (const auto& enemy : m_enemies)
 	{
-		// €‚ñ‚Å‚¢‚é“GAUŒ‚‚Å‚«‚È‚¢“G‚Í”ò‚Î‚·
-		if (!enemies->IsAlive() || !enemies->CanAttack())	continue;
+		if (!enemy->IsAlive() || !enemy->CanAttack()) continue;
 
-		// ƒvƒŒƒC‚â[‚Æ“G‚Ì‰~‚ªd‚È‚Á‚Ä‚¢‚©‚Ç‚¤‚©
-		const auto& enemyPos = enemies->GetPos();
+		const auto& enemyPos = enemy->GetPos();
+		const float dx = enemyPos.x - playerPos.x;
+		const float dz = enemyPos.z - playerPos.z;
+		const float radiusSum = enemy->GetRadius() + playerRadius;
 
-		float dx = enemyPos.x - playerPos.x;
-		float dz = enemyPos.z - playerPos.z;
-
-		// ’†SŠÔ‚Ì‹——£‚Ì2æ
-		float distance = dx * dx + dz * dz;
-		// (“G‚Ì”¼Œa + playerRadius)‚Ì2æ
-		float radiusSum = enemies->GetRadius() + playerRadius;
-		float radius = radiusSum * radiusSum;
-
-		if ( distance <= radius)
+		if (dx * dx + dz * dz <= radiusSum * radiusSum)
 		{
-			playerHealth.TakeDamage(enemies->GetContactDamage());
-			enemies->OnAttacked();
+			enemy->OnAttacked();
+			return enemy->GetContactDamage();
 		}
 	}
+	return 0.0f;
 }
 
-void EnemyManager::ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth)
+float EnemyManager::ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible)
 {
+	// –³“G’†‚ÍA’e‚ÍƒvƒŒƒCƒ„[‚ğ‚·‚è”²‚¯‚é
+	if (invincible) return 0.0f;
+
 	for (auto& bullet : m_enemyBullets.GetBullets())
 	{
 		if (!bullet.IsAlive()) continue;
@@ -274,9 +272,10 @@ void EnemyManager::ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float p
 			playerRadius + bullet.GetRadius()))
 		{
 			bullet.Kill();
-			playerHealth.TakeDamage(ENEMY_BULLET_DAMAGE);
+			return ENEMY_BULLET_DAMAGE;
 		}
 	}
+	return 0.0f;
 }
 int EnemyManager::GetAliveCount() const
 {

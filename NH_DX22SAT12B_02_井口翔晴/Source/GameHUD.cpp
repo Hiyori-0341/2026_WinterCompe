@@ -12,6 +12,9 @@ namespace
 	constexpr float HP_WIDTH = 320.0f;
 	constexpr float HP_HEIGHT = 26.0f;
 
+	constexpr float HIT_FLASH_TIME = 0.3f;
+	constexpr float HIT_FLASH_ALPHA = 0.35f;
+
 	UIGaugeStyle MakeHPStyle()
 	{
 		UIGaugeStyle style;
@@ -52,6 +55,9 @@ GameHUD::GameHUD()
 
 void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor,int jellyCount)
 {
+	m_hitFlash -= deltaTime;
+	if (m_hitFlash < 0.0f) m_hitFlash = 0.0f;
+
 	m_floor = floor;
 	m_jellyCount = jellyCount;
 
@@ -63,6 +69,17 @@ void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor,int 
 
 void GameHUD::Draw()
 {
+	// ”í’eŽž‚Ìƒtƒ‰ƒbƒVƒ…
+	if (m_hitFlash > 0.0f)
+	{
+		const float alpha = HIT_FLASH_ALPHA * (m_hitFlash / HIT_FLASH_TIME);
+		m_panel.DrawSprite(
+			m_white,
+			{ 0.0f, 0.0f },
+			{ static_cast<float>(SCREEN_WIDTH), static_cast<float>(SCREEN_HEIGHT) },
+			DirectX::XMFLOAT4(0.9f, 0.05f, 0.05f, alpha));
+	}
+
 	m_hpGauge.Draw();
 	DrawTexts();
 }
@@ -102,4 +119,9 @@ void GameHUD::DrawTexts()
 
 	text.SetFontSize(prevSize);
 
+}
+
+void GameHUD::OnPlayerHit()
+{
+	m_hitFlash = HIT_FLASH_TIME;
 }
