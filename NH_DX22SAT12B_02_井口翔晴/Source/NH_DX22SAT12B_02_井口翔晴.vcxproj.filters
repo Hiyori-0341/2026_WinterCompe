@@ -291,6 +291,7 @@
     <ClCompile Include="EnemyPathing.cpp">
       <Filter>GamePlay\Enemy</Filter>
     </ClCompile>
+    <ClCompile Include="EnemyCharger.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -492,6 +493,9 @@
       <Filter>GamePlay\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="EnemyPathing.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyCharger.h">
       <Filter>GamePlay\Enemy</Filter>
     </ClInclude>
   </ItemGroup>

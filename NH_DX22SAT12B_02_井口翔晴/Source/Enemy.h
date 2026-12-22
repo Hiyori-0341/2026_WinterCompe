@@ -3,6 +3,9 @@
 #include "Health.h"
 #include "Material.h"
 
+#include "EnemyContext.h"
+#include "EnemyData.h"
+
 class Camera;
 class DungeonMap;
 
@@ -15,12 +18,10 @@ class DungeonMap;
 class Enemy
 {
 public:
-	Enemy(const DirectX::XMFLOAT3& pos, float radius, float maxHealth);
+	Enemy(const DirectX::XMFLOAT3& pos, const EnemyData& data);
 	virtual ~Enemy() = default;
 
-	void Update(float deltaTime,
-				const DirectX::XMFLOAT3& playerPos,
-				const DungeonMap& map);
+	void Update(const EnemyContext& ctx);
 	
 	virtual void Draw(const Camera& camera) const;
 
@@ -38,16 +39,16 @@ public:
 
 	MaterialID GetDropMaterial() const;
 	float GetDropRate() const;
+	virtual bool IsBoss() const { return false; }
 
 protected:
 
-	virtual void UpdateAI(
-		float deltaTime,
-		const DirectX::XMFLOAT3& playerPos,
-		const DungeonMap& map) = 0;
+	virtual void UpdateAI(const EnemyContext& ctx) = 0;
 
 protected:
 	DirectX::XMFLOAT3 m_pos;
+	DirectX::XMFLOAT4 m_color;
+
 	float m_radius;
 	Health m_health;
 

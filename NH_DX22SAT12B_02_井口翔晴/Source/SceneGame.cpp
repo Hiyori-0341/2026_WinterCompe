@@ -132,15 +132,20 @@ void SceneGame::Update()
     if (input.IsTrigger(DebugKey::NextFloor))    StartFloor(m_run.floor + 1);
 
     // 持ち物の確認
-    ImGui::Begin("Inventory");
-    ImGui::Text("%s: %d", GetMaterialInfo(MaterialID::Jelly).name, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
-    ImGui::End();
+    //ImGui::Begin("Inventory");
+    //ImGui::Text("%s: %d", GetMaterialInfo(MaterialID::Jelly).name, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
+    //ImGui::End();
 #endif
 
 #ifdef _DEBUG
     if (m_floorType == FloorType::Boss && input.IsKeyTrigger('B')) m_stairsUnlocked = true;
 
 #endif
+
+    if (m_floorType == FloorType::Boss && m_enemies.IsBossDefeated())
+    {
+        m_stairsUnlocked = true;
+	}
 
     m_hud.Update(dt, m_player.GetHealth(),m_run.floor,m_run.inventory.GetMaterialCount(MaterialID::Jelly));
 
@@ -264,6 +269,11 @@ void SceneGame::StartFloor(int floor)
     {
         m_enemies.SpawnForFloor(m_map, floor, m_run.GetSeed(floor));
     }
+
+    if ( m_floorType == FloorType::Boss)
+    {
+        m_enemies.SpawnBoss(m_map);
+	}
 
     // 標的の初期位置を設定する
     const Room& room = m_map.rooms[1];

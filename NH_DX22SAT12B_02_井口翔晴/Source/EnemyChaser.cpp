@@ -1,51 +1,43 @@
 #include "EnemyChaser.h"
+#include "EnemyPathing.h"
 #include <cmath>
 
 EnemyChaser::EnemyChaser(const DirectX::XMFLOAT3& pos)
-	:  Enemy(pos, 0.4f, 3.0f)
-	, m_noticeRadius(7.0f)
+	: Enemy(pos, GetEnemyData(EnemyType::Chaser))
+	, m_moveSpeed(GetEnemyData(EnemyType::Chaser).moveSpeed)
+	, m_noticeSteps(GetEnemyData(EnemyType::Chaser).noticeSteps)
 	, m_noticed(false)
-	, m_moveSpeed(2.5f)
-{ }
-
-void EnemyChaser::UpdateAI(
-	float deltaTime, 
-	const DirectX::XMFLOAT3& playerPos, 
-	const DungeonMap& map)
 {
-	// プレイヤーまでの差を求めて
-	// 距離を求める
-	float distanceX = playerPos.x - m_pos.x;
-	float distanceZ = playerPos.z - m_pos.z;
-	
-	float distance = 
-		std::sqrt(
-			(distanceX * distanceX) + 
-			(distanceZ * distanceZ));
+}
 
-	// 未発見で、プレイヤーとの距離が発覚距離に入っていればtrueにする
-	if (!m_noticed && distance < m_noticeRadius)	m_noticed = true;
-	
-	// 気づいていなければ何もしない
+
+
+void EnemyChaser::UpdateAI(const EnemyContext& ctx)
+{
+	// 気づく: プレイヤーまで、歩いて m_noticeSteps 歩以内
+	// (直線距離ではないので、壁の向こうにいる敵は、近くても気づかない)
+	const int steps = EnemyPathing::GetSteps(ctx.map, ctx.distanceField, m_pos);
+	if (!m_noticed && steps >= 0 && steps <= m_noticeSteps)	m_noticed = true;
+
 	if (!m_noticed)	return;
 
-	//プレイヤーに向かって移動する
+	// プレイヤーの目の前では止まる(重なって震えないように)
+	const float distanceX = ctx.playerPos.x - m_pos.x;
+	const float distanceZ = ctx.playerPos.z - m_pos.z;
+	const float distance = std::sqrt(distanceX * distanceX + distanceZ * distanceZ);
+	if (distance < m_radius + 0.4f)	return;
 
-	// distanceがほぼ0の時に、0で割らないようにする
-	if (distance < 0.0001f)	return;
+	// 次に向かう地点(直進できればプレイヤー、できなければ、歩数が減る隣のタイル)
+	const DirectX::XMFLOAT3 target =
+		EnemyPathing::NextWaypoint(ctx.map, ctx.distanceField, m_pos, ctx.playerPos, m_radius);
 
-	float moveDistanceX = distanceX / distance;
-	float moveDistanceZ = distanceZ / distance;
+	const float toX = target.x - m_pos.x;
+	const float toZ = target.z - m_pos.z;
+	const float toDistance = std::sqrt(toX * toX + toZ * toZ);
+	if (toDistance < 0.0001f)	return;
 
-	// m_moveSpeedをdeltaTimeに掛けてそれぞれに掛ける
-	moveDistanceX *= m_moveSpeed * deltaTime;
-	moveDistanceZ *= m_moveSpeed * deltaTime;
-
-	//プレイヤーに重なった状態で震えないようにする
-	if (distance < (m_radius + 0.4f))
-		return;
-
-	// m_posに追加する
-	m_pos.x += moveDistanceX;
-	m_pos.z += moveDistanceZ;
+	// 目標を行き過ぎないよう、「速さ×時間」と「目標までの距離」の小さい方だけ進む
+	const float step = std::fmin(m_moveSpeed * ctx.deltaTime, toDistance);
+	m_pos.x += toX / toDistance * step;
+	m_pos.z += toZ / toDistance * step;
 }

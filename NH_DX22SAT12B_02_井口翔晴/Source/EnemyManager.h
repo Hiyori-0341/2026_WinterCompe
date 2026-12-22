@@ -24,6 +24,10 @@ public:
 	// seed‚ð“¯‚¶‚É‚·‚é‚±‚Æ‚Å“¯‚¶”z’u‚É‚È‚é
 	void SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed);
 
+	void SpawnBoss(const DungeonMap& map);
+	bool IsBossDefeated() const;
+
+
 	void Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, const DungeonMap& map);
 
 	void Draw(const Camera& camera) const;
@@ -48,4 +52,8 @@ public:
 private:
 	std::vector<DropRequest> m_pendingDrops;
 	std::mt19937 m_dropRng;
+
+private:
+	const Enemy* m_boss;
+	bool m_bossSpawned = false;
 };

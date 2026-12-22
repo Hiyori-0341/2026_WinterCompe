@@ -179,6 +179,7 @@
     <ClCompile Include="DungeonMap.cpp" />
     <ClCompile Include="DungeonRenderer.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="EnemyCharger.cpp" />
     <ClCompile Include="EnemyChaser.cpp" />
     <ClCompile Include="EnemyData.cpp" />
     <ClCompile Include="EnemyFactory.cpp" />
@@ -235,6 +236,7 @@
     <ClInclude Include="DungeonMap.h" />
     <ClInclude Include="DungeonRenderer.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="EnemyCharger.h" />
     <ClInclude Include="EnemyChaser.h" />
     <ClInclude Include="EnemyContext.h" />
     <ClInclude Include="EnemyData.h" />
