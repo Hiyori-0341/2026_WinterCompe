@@ -43,7 +43,7 @@ bool EnemyPathing::HasClearPath(const DungeonMap& map,
 
 	constexpr float STEP = 0.2f;
 
-	for (float d = 0.0f; d += STEP)
+	for (float d = 0.0f; ;d += STEP)
 	{
 		const float t = (d < len) 
 			? d 

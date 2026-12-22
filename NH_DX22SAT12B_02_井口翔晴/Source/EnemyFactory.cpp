@@ -8,7 +8,7 @@ std::unique_ptr<Enemy> EnemyFactory::Create(EnemyType type, const DirectX::XMFLO
 	switch (type)
 	{
 	case EnemyType::Chaser:
-		std::make_unique<EnemyChaser>(pos);
+		return std::make_unique<EnemyChaser>(pos);
 		break;
 
 	// TODO(敵を作るたびに): case EnemyType::Shooter / Charger / Boss をここに足す

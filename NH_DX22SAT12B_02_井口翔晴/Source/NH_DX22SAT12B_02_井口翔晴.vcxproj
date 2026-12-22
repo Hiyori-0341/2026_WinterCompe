@@ -180,7 +180,10 @@
     <ClCompile Include="DungeonRenderer.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyChaser.cpp" />
+    <ClCompile Include="EnemyData.cpp" />
+    <ClCompile Include="EnemyFactory.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
+    <ClCompile Include="EnemyPathing.cpp" />
     <ClCompile Include="FontManager.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
@@ -233,7 +236,11 @@
     <ClInclude Include="DungeonRenderer.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyChaser.h" />
+    <ClInclude Include="EnemyContext.h" />
+    <ClInclude Include="EnemyData.h" />
+    <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="EnemyManager.h" />
+    <ClInclude Include="EnemyPathing.h" />
     <ClInclude Include="FontManager.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />

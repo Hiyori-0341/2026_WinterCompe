@@ -279,7 +279,18 @@
     <ClCompile Include="ConversationText.cpp">
       <Filter>Graphics\Font</Filter>
     </ClCompile>
-    <ClCompile Include="SceneResult.cpp" />
+    <ClCompile Include="SceneResult.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyData.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyFactory.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyPathing.cpp">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -470,6 +481,18 @@
     </ClInclude>
     <ClInclude Include="SceneResult.h">
       <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyContext.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyData.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyFactory.h">
+      <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyPathing.h">
+      <Filter>GamePlay\Enemy</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

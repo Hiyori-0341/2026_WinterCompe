@@ -4,8 +4,45 @@
 #include "Collision.h"
 #include "DungeonMap.h"
 #include "Health.h"
+#include "EnemyData.h"
 #include <algorithm>
 #include <random>
+
+namespace
+{
+	struct SpawnRule { EnemyType type; int minFloor; int maxFloor; int weight; };
+
+	// テスト用の階層設定(ボス間隔2)に合わせた値。完成時は 3 / 5 に戻す
+	const SpawnRule SPAWN_RULES[] =
+	{
+		{ EnemyType::Chaser,  1, 99, 10 },
+		{ EnemyType::Shooter, 2, 99,  5 },
+		{ EnemyType::Charger, 4, 99,  5 },
+	};
+
+	bool IsActive(const SpawnRule& r, int floor)
+	{
+		return floor >= r.minFloor && floor <= r.maxFloor;
+	}
+
+	// その階層で有効なルールの重みで、種類を1つ選ぶ
+	EnemyType PickType(int floor, std::mt19937& rng)
+	{
+		int total = 0;
+		for (const SpawnRule& r : SPAWN_RULES)
+			if (IsActive(r, floor)) total += r.weight;
+		if (total <= 0) return EnemyType::Chaser;
+
+		int roll = std::uniform_int_distribution<int>(0, total - 1)(rng);
+		for (const SpawnRule& r : SPAWN_RULES)
+		{
+			if (!IsActive(r, floor)) continue;
+			if (roll < r.weight) return r.type;
+			roll -= r.weight;
+		}
+		return EnemyType::Chaser;
+	}
+}
 
 namespace
 {
