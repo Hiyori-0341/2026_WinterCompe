@@ -116,7 +116,7 @@ void SceneGame::Update()
     m_enemies.HitBullets(m_bullets);
 	CheckBulletHits();
 
-    // ドロップアイテムの
+    // ドロップアイテムの更新
     m_drops.Spawn(m_enemies.ConsumeDrops());
     m_drops.Update(dt, m_player.GetTransform().GetPos(), m_player.GetRadius(), m_run.inventory);
 
@@ -124,6 +124,11 @@ void SceneGame::Update()
     m_enemies.ApplyContactDamage(
         m_player.GetTransform().GetPos(),
         m_player.GetRadius(),
+        m_player.GetHealth());
+
+    m_enemies.ApplyBulletDamage(
+        m_player.GetTransform().GetPos(),
+        m_player.GetRadius(), 
         m_player.GetHealth());
 
 #ifdef _DEBUG

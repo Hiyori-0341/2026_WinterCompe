@@ -21,7 +21,7 @@ void BulletManager::Update(float deltaTime)
 		m_bullets.end());
 }
 
-void BulletManager::Draw(const Camera& camera)
+void BulletManager::Draw(const Camera& camera) const
 {
 	if (m_bullets.empty()) return;
 
@@ -45,6 +45,9 @@ void BulletManager::Draw(const Camera& camera)
 				DirectX::XMMatrixTranslation(pos.x, pos.y, pos.z)));
 
 		Geometory::SetWorld(world);
+		if (m_useColor)
+		Geometory::DrawSphere(m_color);
+		else
 		Geometory::DrawSphere();
 	}
 }
@@ -57,4 +60,10 @@ void BulletManager::Clear()
 std::vector<Bullet>& BulletManager::GetBullets()
 {
 	return m_bullets;
+}
+
+void BulletManager::SetColor(const DirectX::XMFLOAT4& color)
+{
+	m_color = color;
+	m_useColor = true;
 }

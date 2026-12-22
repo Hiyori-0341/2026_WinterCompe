@@ -4,6 +4,7 @@
 #include <random>
 #include <DirectXMath.h>
 #include "Enemy.h"
+#include "BulletManager.h"
 #include "DropItem.h"
 
 class Camera;
@@ -16,6 +17,8 @@ class Health;
 class EnemyManager
 {
 public:
+	EnemyManager();
+
 	//全員消す
 	void Clear();
 
@@ -38,10 +41,16 @@ public:
 	// 敵がプレイヤーに触れていたらプレイヤーにダメージを与える
 	void ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth);
 
+	// 敵の弾がプレイヤーに当たっていたらダメージを与える
+	void ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth);
+
 	int GetAliveCount() const;
 
 private:
 	void RemoveDead();
+
+private:
+	BulletManager m_enemyBullets;
 
 private:
 	std::vector<std::unique_ptr<Enemy>> m_enemies;

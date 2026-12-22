@@ -185,6 +185,7 @@
     <ClCompile Include="EnemyFactory.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
     <ClCompile Include="EnemyPathing.cpp" />
+    <ClCompile Include="EnemyShooter.cpp" />
     <ClCompile Include="FontManager.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameHUD.cpp" />
@@ -243,6 +244,8 @@
     <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="EnemyManager.h" />
     <ClInclude Include="EnemyPathing.h" />
+    <ClInclude Include="EnemyShooter.h" />
+    <ClInclude Include="EnemyShot.h" />
     <ClInclude Include="FontManager.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameHUD.h" />

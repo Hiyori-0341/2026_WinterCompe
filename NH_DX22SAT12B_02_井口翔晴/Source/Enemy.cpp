@@ -98,3 +98,15 @@ float Enemy::GetDropRate() const
 {
 	return m_dropRate;
 }
+
+std::vector<ShotRequest> Enemy::TakeShots()
+{
+	std::vector<ShotRequest> shots;
+	m_pendingShots.swap(shots);
+	return shots;
+}
+
+void Enemy::RequestShot(const ShotRequest& shot)
+{
+	m_pendingShots.push_back(shot);
+}

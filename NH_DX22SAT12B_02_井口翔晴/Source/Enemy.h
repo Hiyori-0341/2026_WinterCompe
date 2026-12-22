@@ -1,10 +1,12 @@
 #pragma once
 #include <DirectXMath.h>
+#include <vector>
 #include "Health.h"
 #include "Material.h"
 
 #include "EnemyContext.h"
 #include "EnemyData.h"
+#include "EnemyShot.h"
 
 class Camera;
 class DungeonMap;
@@ -40,10 +42,12 @@ public:
 	MaterialID GetDropMaterial() const;
 	float GetDropRate() const;
 	virtual bool IsBoss() const { return false; }
+	std::vector <ShotRequest> TakeShots();
 
 protected:
 
 	virtual void UpdateAI(const EnemyContext& ctx) = 0;
+	void RequestShot(const ShotRequest& shot);
 
 protected:
 	DirectX::XMFLOAT3 m_pos;
@@ -58,4 +62,6 @@ protected:
 
 	MaterialID m_dropMaterial;
 	float m_dropRate;
+
+	std::vector<ShotRequest> m_pendingShots;
 };
