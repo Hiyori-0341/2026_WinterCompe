@@ -5,36 +5,33 @@
 #include "Geometory.h"
 #include "DirectX.h"
 
-Enemy::Enemy(const DirectX::XMFLOAT3& pos, float radius, float maxHealth)
+Enemy::Enemy(const DirectX::XMFLOAT3& pos, const EnemyData& data)
 	: m_pos(pos)
-	, m_radius(radius)
-	, m_health(maxHealth)
-	, m_contactDamage(5.0f)
-	, m_attackInterval(1.0f)
+	, m_radius(data.radius)
+	, m_health(data.maxHealth)
+	, m_contactDamage(data.contactDamage)
+	, m_attackInterval(data.attackInterval)
 	, m_attackTimer(0.0f)
-	, m_dropMaterial(MaterialID::Jelly)
-	, m_dropRate(1.0f)
+	, m_dropMaterial(data.dropMaterial)
+	, m_dropRate(data.dropRate)
+	, m_color({ 1.0f, 0.2f, 0.2f, 1.0f })
 {
 }
 
-void Enemy::Update(float deltaTime,
-	const DirectX::XMFLOAT3& playerPos,
-	const DungeonMap& map)
+void Enemy::Update(const EnemyContext& ctx)
 {
-	// 攻撃タイマーをdeltaTime分減らす
-	m_attackTimer -= deltaTime;
-	// 0より小さくしない 
-	if (m_attackTimer < 0)
-	{
-		m_attackTimer = 0.0f;
-	}
-	
-	//UpdateAIで敵ごとの動作を呼ぶ
-	UpdateAI(deltaTime, playerPos, map);
+	// 攻撃タイマーを、ctx.deltaTime 分減らす(0より小さくしない)
+	m_attackTimer -= ctx.deltaTime;
+	if (m_attackTimer < 0.0f) m_attackTimer = 0.0f;
 
-	//壁からの押し出し
-	m_pos = DungeonCollision::PushOutCircle(map, m_pos, m_radius);
+	// 敵ごとの動作
+	UpdateAI(ctx);
+
+	// 壁からの押し出し
+	m_pos = DungeonCollision::PushOutCircle(ctx.map, m_pos, m_radius);
 }
+
+
 
 void Enemy::Draw(const Camera& camera) const
 {
@@ -54,7 +51,7 @@ void Enemy::Draw(const Camera& camera) const
 	SetBlendMode(BLEND_NONE);
 
 	Geometory::SetWorld(world);
-	Geometory::DrawSphere({1.0f, 0.2f, 0.2f, 1.0f});
+	Geometory::DrawSphere(m_color);
 }
 
 void Enemy::TakeDamage(float damage)

@@ -1,10 +1,12 @@
 #include "EnemyManager.h"
-#include "EnemyChaser.h"
 #include "BulletManager.h"
 #include "Collision.h"
 #include "DungeonMap.h"
 #include "Health.h"
 #include "EnemyData.h"
+#include "EnemyFactory.h"
+#include "EnemyContext.h"
+#include "EnemyPathing.h"
 #include <algorithm>
 #include <random>
 
@@ -17,7 +19,7 @@ namespace
 	{
 		{ EnemyType::Chaser,  1, 99, 10 },
 		{ EnemyType::Shooter, 2, 99,  5 },
-		{ EnemyType::Charger, 4, 99,  5 },
+		{ EnemyType::Charger, 1, 99,  10 },
 	};
 
 	bool IsActive(const SpawnRule& r, int floor)
@@ -63,6 +65,8 @@ void EnemyManager::Clear()
 {
 	m_enemies.clear();
 	m_pendingDrops.clear();
+	m_boss = nullptr;
+	m_bossSpawned = false;
 }
 
 void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed)
@@ -91,21 +95,66 @@ void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int 
 			auto pos = DungeonMap::TileToWorld(x, y);
 			pos.y = ENEMY_HEIGHT;
 
-			m_enemies.push_back(std::make_unique<EnemyChaser>(pos));
+			const EnemyType type = PickType(floor, rng);
+			m_enemies.push_back(EnemyFactory::Create(type, pos));
 		}
 	}
 }
 
-void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, const DungeonMap& map)
+void EnemyManager::SpawnBoss(const DungeonMap& map)
 {
-
-	// 全ての敵の更新処理を呼ぶ
-	for (const auto& enemies : m_enemies)
+	for (const auto& room : map.rooms)
 	{
-		enemies->Update(deltaTime, playerPos, map);
+		// 階段のタイルを含む部屋を探す
+		if (map.stairsX < room.x || map.stairsX >= room.x + room.width ||
+			map.stairsY < room.y || map.stairsY >= room.y + room.height) continue;
+
+		const int cx[4] = { room.x, room.x + room.width - 1, room.x, room.x + room.width - 1 };
+		const int cy[4] = { room.y, room.y, room.y + room.height - 1, room.y + room.height - 1 };
+
+		int best = 0;
+		int bestDist = -1;
+		for (int i = 0; i < 4; ++i)
+		{
+			const int dx = cx[i] - map.stairsX;
+			const int dy = cy[i] - map.stairsY;
+			const int dist = dx * dx + dy * dy;
+			if (dist > bestDist) { bestDist = dist; best = i; }
+		}
+
+		auto pos = DungeonMap::TileToWorld(cx[best], cy[best]);
+		pos.y = ENEMY_HEIGHT;
+
+		auto boss = EnemyFactory::Create(EnemyType::Boss, pos);
+		m_boss = boss.get();
+		m_enemies.push_back(std::move(boss));
+		m_bossSpawned = true;
+		return;
 	}
 
-	// 死んだ敵を消す
+	// 階段の部屋が見つからない場合は、階段が開かないままにならないよう倒した扱いにする
+	m_boss = nullptr;
+	m_bossSpawned = true;
+}
+
+bool EnemyManager::IsBossDefeated() const
+{
+	return m_bossSpawned && m_boss == nullptr;
+}
+
+void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, const DungeonMap& map)
+{
+	// プレイヤーからの歩数の地図を、1フレームに1回だけ作って、全員で使い回す
+	const std::vector<int> distanceField =
+		EnemyPathing::BuildDistanceField(map, playerPos);
+
+	const EnemyContext ctx{ deltaTime, playerPos, map, distanceField };
+
+	for (const auto& enemy : m_enemies)
+	{
+		enemy->Update(ctx);
+	}
+
 	RemoveDead();
 }
 
@@ -199,6 +248,11 @@ void EnemyManager::RemoveDead()
 	{
 		if (!enemy->IsAlive())
 		{
+			if ( enemy.get() == m_boss)
+			{
+				m_boss = nullptr;
+			}
+
 			if (distribution(m_dropRng) < enemy->GetDropRate())
 			{
 				m_pendingDrops.push_back({

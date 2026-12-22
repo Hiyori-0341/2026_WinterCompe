@@ -9,14 +9,11 @@ public:
 	explicit EnemyChaser(const DirectX::XMFLOAT3& pos);
 
 protected:
-	void UpdateAI(
-		float deltaTime,
-		const DirectX::XMFLOAT3& playerPos,
-		const DungeonMap& map) override;
+	void UpdateAI(const EnemyContext& ctx) override;
 
 private:
 	float  m_moveSpeed;
-	float  m_noticeRadius;
+	float  m_noticeSteps;
 	bool   m_noticed;
 
 };
