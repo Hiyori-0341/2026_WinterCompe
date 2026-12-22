@@ -7,6 +7,7 @@
 #include "EnemyFactory.h"
 #include "EnemyContext.h"
 #include "EnemyPathing.h"
+#include "DungeonCollision.h"
 #include <algorithm>
 #include <random>
 
@@ -17,8 +18,8 @@ namespace
 	// ƒeƒXƒg—p‚ÌŠK‘wİ’è(ƒ{ƒXŠÔŠu2)‚É‡‚í‚¹‚½’lBŠ®¬‚Í 3 / 5 ‚É–ß‚·
 	const SpawnRule SPAWN_RULES[] =
 	{
-		{ EnemyType::Chaser,  1, 99, 10 },
-		{ EnemyType::Shooter, 2, 99,  5 },
+		{ EnemyType::Chaser,  1, 99,  10 },
+		{ EnemyType::Shooter, 1, 99,  10 },
 		{ EnemyType::Charger, 1, 99,  10 },
 	};
 
@@ -59,6 +60,13 @@ namespace
 	{
 		return std::uniform_int_distribution<int>(lo, hi)(rng);
 	}
+
+	constexpr float ENEMY_BULLET_DAMAGE = 3.0f;
+}
+
+EnemyManager::EnemyManager()
+{
+	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
 }
 
 void EnemyManager::Clear()
@@ -67,6 +75,7 @@ void EnemyManager::Clear()
 	m_pendingDrops.clear();
 	m_boss = nullptr;
 	m_bossSpawned = false;
+	m_enemyBullets.Clear();
 }
 
 void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed)
@@ -155,6 +164,31 @@ void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, c
 		enemy->Update(ctx);
 	}
 
+	// “G‚ªo‚µ‚½’e‚ÌˆË—Š‚ğó‚¯æ‚Á‚Ä’e‚ğ¶¬‚·‚é
+	for (const auto& enemy : m_enemies)
+	{
+		for (const auto& shot : enemy->TakeShots())
+		{
+			m_enemyBullets.Spawn(
+				shot.pos,
+				shot.dir,
+				shot.speed,
+				shot.lifeTime,
+				shot.radius);
+		}
+	}
+
+	// ’e‚ğ“®‚©‚µ‚Ä•Ç‚É“–‚½‚Á‚½’e‚ğÁ‚·
+	m_enemyBullets.Update(deltaTime);
+	for(auto& bullet : m_enemyBullets.GetBullets())
+	{
+		if (!bullet.IsAlive()) continue;
+		if (DungeonCollision::IsWallAt(map, bullet.GetPos()))
+		{
+			bullet.Kill();
+		}
+	}
+
 	RemoveDead();
 }
 
@@ -165,6 +199,8 @@ void EnemyManager::Draw(const Camera& camera) const
 	{
 		enemies->Draw(camera);
 	}
+
+	m_enemyBullets.Draw(camera);
 }
 
 void EnemyManager::HitBullets(BulletManager & bullets)
@@ -225,6 +261,23 @@ void EnemyManager::ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float 
 	}
 }
 
+void EnemyManager::ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, Health& playerHealth)
+{
+	for (auto& bullet : m_enemyBullets.GetBullets())
+	{
+		if (!bullet.IsAlive()) continue;
+
+		if (Collision::SegmentCircleXZ(
+			bullet.GetPreviousPos(),
+			bullet.GetPos(),
+			playerPos,
+			playerRadius + bullet.GetRadius()))
+		{
+			bullet.Kill();
+			playerHealth.TakeDamage(ENEMY_BULLET_DAMAGE);
+		}
+	}
+}
 int EnemyManager::GetAliveCount() const
 {
 	// ¶‚«‚Ä‚¢‚é“G‚Ì”‚ğ”‚¦‚Ä•Ô‚·
