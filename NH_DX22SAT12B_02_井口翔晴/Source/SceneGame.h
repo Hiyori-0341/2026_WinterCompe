@@ -13,6 +13,9 @@
 #include "EnemyManager.h"
 #include "DropManager.h"
 
+#include "FloorRule.h"
+#include "FloorWorld.h"
+
 #ifdef _DEBUG
 #include "DebugWallTest.h"
 #include "DungeonDebugView.h"
@@ -61,9 +64,8 @@ private:
 #endif
 
 private:
-	DungeonMap m_map;
-	DungeonRenderer m_dungeonRenderer;
-
+	FloorRule m_floorRule;
+    FloorWorld m_floorWorld;
 
 private:
     RunState m_run;
@@ -81,11 +83,7 @@ private:
     };
 
     void DrawGuideText();
-
-	FloorType m_floorType = FloorType::Normal;
 	bool m_stairsUnlocked = true;
-    int m_gateX = 0;
-	int m_gateY = 0;
 	GuidePrompt m_guidePrompt = GuidePrompt::None;
 
 };
