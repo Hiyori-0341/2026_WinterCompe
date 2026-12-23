@@ -82,13 +82,13 @@ void SceneGame::Update()
 
     if (input.IsTrigger(InputAction::Reset))
     {
-        m_player.SetPosition(DungeonMap::TileToWorld(m_map.startX, m_map.startY));
+        m_player.SetPosition(m_floorWorld.GetStartPosition());
     }
 
     // 壁の外に押し出す
     m_player.SetPosition(
         DungeonCollision::PushOutCircle(
-            m_map, m_player.GetTransform().GetPos(), m_player.GetRadius()));
+            m_floorWorld.GetMap(), m_player.GetTransform().GetPos(), m_player.GetRadius()));
 
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
@@ -109,7 +109,7 @@ void SceneGame::Update()
     m_enemies.Update(
         dt,
         m_player.GetTransform().GetPos(),
-        m_map);
+        m_floorWorld.GetMap());
 
 	// 弾の当たり判定
 	CheckBulletWallHits();
@@ -141,11 +141,15 @@ void SceneGame::Update()
 #endif
 
 #ifdef _DEBUG
-    if (m_floorType == FloorType::Boss && input.IsKeyTrigger('B')) m_stairsUnlocked = true;
+	// デバッグ用に、Bでボスを倒したことにする
+    if (m_floorRule.unlockStairsOnBossDefeat &&
+        input.IsKeyTrigger('B'))
+        m_stairsUnlocked = true;
 
 #endif
 
-    if (m_floorType == FloorType::Boss && m_enemies.IsBossDefeated())
+    if (m_floorRule.unlockStairsOnBossDefeat &&
+        m_enemies.IsBossDefeated())
     {
         m_stairsUnlocked = true;
 	}
@@ -159,11 +163,7 @@ void SceneGame::Update()
 
 void SceneGame::Draw()
 {
-    m_dungeonRenderer.Draw(
-        m_camera,
-        m_map,
-        m_player.GetTransform().GetPos());
-
+	m_floorWorld.Draw(m_camera, m_player.GetTransform().GetPos());
 
     // 地面の描画処理
    // m_ground.Draw(m_camera);
@@ -200,7 +200,7 @@ void SceneGame::Draw()
 
 void SceneGame::CheckBulletHits()
 {
-	if (m_floorType == FloorType::Rest) return;
+	if (m_floorRule.type == FloorType::Rest) return;
 	if (!m_target.IsAlive()) return;
 
     for (Bullet& bullets : m_bullets.GetBullets())
@@ -208,7 +208,7 @@ void SceneGame::CheckBulletHits()
 		if (!bullets.IsAlive()) continue;
 
         // 弾の太さを標的の半径に足す
-        const float hitRadius = 
+        const float hitRadius =
 			m_target.GetRadius() + bullets.GetRadius();
 
         const bool hit = Collision::SegmentCircleXZ(
@@ -236,7 +236,7 @@ void SceneGame::CheckBulletWallHits()
     {
 		if (!bullet.IsAlive()) continue;
 
-        if(DungeonCollision::IsWallAt(m_map, bullet.GetPos()))
+        if(DungeonCollision::IsWallAt(m_floorWorld.GetMap(), bullet.GetPos()))
         {
             bullet.Kill();
 		}
@@ -247,51 +247,60 @@ void SceneGame::CheckBulletWallHits()
 void SceneGame::StartFloor(int floor)
 {
     m_run.floor = floor;
-	m_floorType = RunState::GetFloorType(floor);
-	m_stairsUnlocked = (m_floorType != FloorType::Boss);
+
+	m_floorRule = MakeFloorRule(floor);
+	m_stairsUnlocked =
+        !m_floorRule.unlockStairsOnBossDefeat;
 
 	m_guidePrompt = GuidePrompt::None;
 
     // ダンジョンの生成
-    DungeonParams params;
-    m_map = DungeonGenerator::Generate(params, m_run.GetSeed(floor));
+	const unsigned int seed = m_run.GetSeed(floor);
+	m_floorWorld.Build(m_floorRule, seed);
 
-    // 生成された開始タイルにプレイヤーを配置する
-    const auto startPos =
-        DungeonMap::TileToWorld(m_map.startX, m_map.startY);
-
-    m_player.SetPosition(startPos);
-
-    // 飛んでいる弾を消去する
+    // ダンジョン内のオブジェクトをクリア
     m_bullets.Clear();
-
-    // 前の階層の敵を消し、新しい階層の敵を生成
+	m_drops.Clear();
     m_enemies.Clear();
 
-	if (m_floorType != FloorType::Rest)
+	m_player.SetPosition(
+        m_floorWorld.GetStartPosition());
+
+    // マップの取得
+	const auto& map = m_floorWorld.GetMap();
+
+
+    // 敵の生成
+    if (m_floorRule.spawnNormalEnemies)
     {
-        m_enemies.SpawnForFloor(m_map, floor, m_run.GetSeed(floor));
+		m_enemies.SpawnForFloor(map, floor, seed);
     }
 
-    if ( m_floorType == FloorType::Boss)
+    if (m_floorRule.spawnBoss)
     {
-        m_enemies.SpawnBoss(m_map);
+        m_enemies.SpawnBoss(map);
 	}
 
-    // 標的の初期位置を設定する
-    const Room& room = m_map.rooms[1];
-	m_gateX = room.CenterX();
-	m_gateY = room.CenterY();
-    const DirectX::XMFLOAT3 pos = DungeonMap::TileToWorld(m_gateX,m_gateY);
-    m_target.SetPos({ pos.x,0.5f,pos.z });
+    // Reset the temporary target; on rest floors it marks the return gate.
+    m_target = Target{};
+    auto targetPos = m_floorWorld.GetStartPosition();
+    if (m_floorRule.canReturn)
+    {
+        targetPos = m_floorWorld.GetReturnGatePosition();
+    }
+    else if (map.rooms.size() >= 2)
+    {
+        const Room& room = map.rooms[1];
+        targetPos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
+    }
+    targetPos.y = 0.5f;
+    m_target.SetPos(targetPos);
 
     // カメラをプレイヤーの位置に合わせる
     m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
     m_camera.Update();
 
-    // 
-    m_drops.Clear();
 }
 
 void SceneGame::CheckStairs()
@@ -299,13 +308,12 @@ void SceneGame::CheckStairs()
     m_guidePrompt = GuidePrompt::None;
 
     const auto playerPos = m_player.GetTransform().GetPos();
-    int tileX, tileY;
-    DungeonMap::WorldToTile(playerPos, tileX, tileY);
 
     auto& input = InputManager::Instance();
 
     // 帰還ゲート(休憩階層のみ)
-    if (m_floorType == FloorType::Rest && tileX == m_gateX && tileY == m_gateY)
+    if (m_floorRule.canReturn &&
+        m_floorWorld.IsOnReturnGate(playerPos))
     {
         m_guidePrompt = GuidePrompt::Return;
         if (input.IsTrigger(InputAction::Decide))
@@ -317,7 +325,7 @@ void SceneGame::CheckStairs()
     }
 
     // 階段
-    if (tileX != m_map.stairsX || tileY != m_map.stairsY) return;
+    if (!m_floorWorld.IsOnStairs(playerPos)) return;
 
     if (!m_stairsUnlocked)
     {
@@ -334,7 +342,7 @@ void SceneGame::CheckStairs()
     }
 
     // 休憩階層は、誤って乗っても進まないよう確認を入れる
-    if (m_floorType == FloorType::Rest)
+    if (m_floorRule.requiredAdvanceConfirm)
     {
         m_guidePrompt = GuidePrompt::Advance;
         if (!input.IsTrigger(InputAction::Decide)) return;
@@ -361,8 +369,8 @@ void SceneGame::DrawGuideText()
 
     // 画面上部：階層の案内
     const char* top = nullptr;
-    if (m_floorType == FloorType::Boss) top = m_stairsUnlocked ? TXT_UNLOCKED : TXT_BOSS;
-    else if (m_floorType == FloorType::Rest) top = TXT_REST;
+    if (m_floorRule.type == FloorType::Boss) top = m_stairsUnlocked ? TXT_UNLOCKED : TXT_BOSS;
+    else if (m_floorRule.type == FloorType::Rest) top = TXT_REST;
     if (top) text.DrawString(top, cx, 24.0f, style);
 
     // 画面下部：ゲートや階段の上に立っているときの操作案内

@@ -88,6 +88,9 @@
     <Filter Include="Graphics\Font">
       <UniqueIdentifier>{7997ab1b-ccf8-4190-b916-ccb1c4db2f10}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Floor">
+      <UniqueIdentifier>{82a2a15f-bbef-45af-aebb-7390194800ad}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -297,6 +300,8 @@
     <ClCompile Include="EnemyShooter.cpp">
       <Filter>GamePlay\Enemy</Filter>
     </ClCompile>
+    <ClCompile Include="FloorRule.cpp" />
+    <ClCompile Include="FloorWorld.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -508,6 +513,12 @@
     </ClInclude>
     <ClInclude Include="EnemyShot.h">
       <Filter>GamePlay\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="FloorWorld.h">
+      <Filter>GamePlay\Floor</Filter>
+    </ClInclude>
+    <ClInclude Include="FloorRule.h">
+      <Filter>GamePlay\Floor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

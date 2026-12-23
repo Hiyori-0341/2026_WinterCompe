@@ -22,6 +22,7 @@ Player::Player()
 	, m_moveSpeed(PLAYER_MOVE_SPEED)
 	, m_health(100.0f)
 	, m_radius(0.4f)
+	, m_invincibleTimer(0.0f)
 {}
 
 Player::~Player()
