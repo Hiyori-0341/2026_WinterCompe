@@ -1,9 +1,9 @@
 #include "FloorRule.h"
 
-FloorRule MakeFloorRule(int floor)
+FloorRule MakeFloorRule(FloorType type)
 {
 	FloorRule rule;
-	rule.type = RunState::GetFloorType(floor);
+	rule.type = type;
 
 	switch (rule.type)
 	{

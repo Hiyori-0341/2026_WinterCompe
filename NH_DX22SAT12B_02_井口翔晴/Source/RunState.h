@@ -24,9 +24,9 @@ struct RunState
 
 	static FloorType GetFloorType(int floor)
 	{
-		if (floor % BOSS_INTERVAL == 0)											return FloorType::Boss;
-		if (floor > 1 && floor < MAX_FLOOR && (floor - 1) % BOSS_INTERVAL == 0) return FloorType::Rest;
-		return FloorType::Normal;
+		return floor % BOSS_INTERVAL == 0
+			? FloorType::Boss
+			: FloorType::Normal;
 	}
 
 	unsigned int GetSeed(int forFloor) const

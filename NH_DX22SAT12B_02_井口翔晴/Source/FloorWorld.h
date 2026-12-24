@@ -5,6 +5,7 @@
 #include "DungeonMap.h"
 #include "DungeonRenderer.h"
 #include "FloorRule.h"
+#include "ReturnGate.h"
 
 class Camera;
 
@@ -26,10 +27,10 @@ public:
 	bool IsOnReturnGate(const DirectX::XMFLOAT3& pos) const;
 
 private:
+	void BuildRest();
+
 	DungeonMap m_map;
 	DungeonRenderer m_renderer;
 
-	bool m_hasReturnGate = false;
-	int m_returnGateX = 0;
-	int m_returnGateY = 0;
+	ReturnGate m_returnGate;
 };

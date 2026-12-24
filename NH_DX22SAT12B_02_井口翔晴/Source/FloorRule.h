@@ -14,4 +14,4 @@ struct FloorRule
 	bool requiredAdvanceConfirm = false;
 };
 
-FloorRule MakeFloorRule(int floor);
+FloorRule MakeFloorRule(FloorType type);

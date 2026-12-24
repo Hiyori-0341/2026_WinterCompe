@@ -1,7 +1,6 @@
 #include "SceneGame.h"
 #include "SceneManager.h"
 #include "InputManager.h"
-#include "Collision.h"
 #include "DungeonGenerator.h"
 #include "DungeonCollision.h"
 #include "TextRenderer.h"
@@ -114,7 +113,6 @@ void SceneGame::Update()
 	// 弾の当たり判定
 	CheckBulletWallHits();
     m_enemies.HitBullets(m_bullets);
-	CheckBulletHits();
 
     // ドロップアイテムの更新
     m_drops.Spawn(m_enemies.ConsumeDrops());
@@ -173,8 +171,6 @@ void SceneGame::Draw()
 	//m_wallTest.Draw(m_camera);
 #endif
 
-	// 標的の描画処理
-	m_target.Draw(m_camera);
 
     // プレイヤーの描画処理
     m_player.Draw(m_camera);
@@ -198,38 +194,6 @@ void SceneGame::Draw()
 	DrawGuideText();
 }
 
-void SceneGame::CheckBulletHits()
-{
-	if (m_floorRule.type == FloorType::Rest) return;
-	if (!m_target.IsAlive()) return;
-
-    for (Bullet& bullets : m_bullets.GetBullets())
-    {
-		if (!bullets.IsAlive()) continue;
-
-        // 弾の太さを標的の半径に足す
-        const float hitRadius =
-			m_target.GetRadius() + bullets.GetRadius();
-
-        const bool hit = Collision::SegmentCircleXZ(
-            bullets.GetPreviousPos(),
-            bullets.GetPos(),
-            m_target.GetPos(),
-			hitRadius);
-
-		if (!hit) continue;
-
-        // 弾を消す
-        bullets.Kill();
-        // 標的にダメージを与える
-        m_target.TakeDamage(1.0f);
-
-
-        // 標的を倒した後は標的への判定を終了する
-		if (!m_target.IsAlive()) break;
-    }
-}
-
 void SceneGame::CheckBulletWallHits()
 {
     for (auto& bullet : m_bullets.GetBullets())
@@ -248,59 +212,61 @@ void SceneGame::StartFloor(int floor)
 {
     m_run.floor = floor;
 
-	m_floorRule = MakeFloorRule(floor);
+	const FloorType type =
+        RunState::GetFloorType(floor);
+
+	EnterArea(MakeFloorRule(type));
+}
+
+void SceneGame::StartRestFloor()
+{
+	// 階層番号を増やさずに、休憩階層を開始する
+	EnterArea(MakeFloorRule(FloorType::Rest));
+}
+
+void SceneGame::EnterArea(const FloorRule& rule)
+{
+    m_floorRule = rule;
+
 	m_stairsUnlocked =
-        !m_floorRule.unlockStairsOnBossDefeat;
+        !rule.unlockStairsOnBossDefeat;
 
 	m_guidePrompt = GuidePrompt::None;
 
-    // ダンジョンの生成
-	const unsigned int seed = m_run.GetSeed(floor);
+    // 現在の階層番号から生成用シードを取得
+	const unsigned int seed =
+        m_run.GetSeed(m_run.floor);
+
+    // 前エリアに存在するオブジェクトをクリア
+	m_bullets.Clear();
+	m_enemies.Clear();
+	m_drops.Clear();
+
+	// 新しい階層を生成
 	m_floorWorld.Build(m_floorRule, seed);
 
-    // ダンジョン内のオブジェクトをクリア
-    m_bullets.Clear();
-	m_drops.Clear();
-    m_enemies.Clear();
+	// プレイヤーをスタート位置に移動
+	m_player.SetPosition(m_floorWorld.GetStartPosition());
 
-	m_player.SetPosition(
-        m_floorWorld.GetStartPosition());
-
-    // マップの取得
 	const auto& map = m_floorWorld.GetMap();
 
-
-    // 敵の生成
+    // 通常敵の生成
     if (m_floorRule.spawnNormalEnemies)
     {
-		m_enemies.SpawnForFloor(map, floor, seed);
-    }
+        m_enemies.SpawnForFloor(map, m_run.floor,seed);
+	}
 
+    // ボスの生成
     if (m_floorRule.spawnBoss)
     {
         m_enemies.SpawnBoss(map);
 	}
 
-    // Reset the temporary target; on rest floors it marks the return gate.
-    m_target = Target{};
-    auto targetPos = m_floorWorld.GetStartPosition();
-    if (m_floorRule.canReturn)
-    {
-        targetPos = m_floorWorld.GetReturnGatePosition();
-    }
-    else if (map.rooms.size() >= 2)
-    {
-        const Room& room = map.rooms[1];
-        targetPos = DungeonMap::TileToWorld(room.CenterX(), room.CenterY());
-    }
-    targetPos.y = 0.5f;
-    m_target.SetPos(targetPos);
-
-    // カメラをプレイヤーの位置に合わせる
-    m_camera.SetTargetPos(
+    // カメラの配置
+	m_camera.SetTargetPos(
         m_player.GetTransform().GetPos());
-    m_camera.Update();
 
+	m_camera.Update();
 }
 
 void SceneGame::CheckStairs()
@@ -311,43 +277,75 @@ void SceneGame::CheckStairs()
 
     auto& input = InputManager::Instance();
 
-    // 帰還ゲート(休憩階層のみ)
+    // 帰還ゲート
     if (m_floorRule.canReturn &&
         m_floorWorld.IsOnReturnGate(playerPos))
     {
         m_guidePrompt = GuidePrompt::Return;
+
         if (input.IsTrigger(InputAction::Decide))
         {
-            SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Returned));
-            SceneManager::Instance().RequestChange(SceneType::Result);
+            SceneManager::Instance().SetRunResult(
+                m_run.MakeResult(RunEnd::Returned));
+
+            SceneManager::Instance().RequestChange(
+                SceneType::Result);
         }
+
         return;
     }
 
-    // 階段
-    if (!m_floorWorld.IsOnStairs(playerPos)) return;
+    // 階段の上にいなければ何もしない
+    if (!m_floorWorld.IsOnStairs(playerPos))
+    {
+        return;
+    }
 
+    // ロック中
     if (!m_stairsUnlocked)
     {
         m_guidePrompt = GuidePrompt::Locked;
         return;
     }
 
-    // 最終階層を攻略したらリザルトへ
-    if (m_run.IsLastFloor())
-    {
-        SceneManager::Instance().SetRunResult(m_run.MakeResult(RunEnd::Cleared));
-        SceneManager::Instance().RequestChange(SceneType::Result);
-        return;
-    }
-
-    // 休憩階層は、誤って乗っても進まないよう確認を入れる
+    // 確認が必要なエリアでは決定入力を待つ
     if (m_floorRule.requiredAdvanceConfirm)
     {
         m_guidePrompt = GuidePrompt::Advance;
-        if (!input.IsTrigger(InputAction::Decide)) return;
+
+        if (!input.IsTrigger(InputAction::Decide))
+        {
+            return;
+        }
     }
 
+    // 休憩エリアから次の階層へ
+    if (m_floorRule.type == FloorType::Rest)
+    {
+        StartFloor(m_run.floor + 1);
+        return;
+    }
+
+    // 最終階からはクリアへ
+    if (m_run.IsLastFloor())
+    {
+        SceneManager::Instance().SetRunResult(
+            m_run.MakeResult(RunEnd::Cleared));
+
+        SceneManager::Instance().RequestChange(
+            SceneType::Result);
+
+        return;
+    }
+
+    // ボス階からは休憩エリアへ
+    if (m_floorRule.type == FloorType::Boss)
+    {
+        StartRestFloor();
+        return;
+    }
+
+    // 通常階からは次の階層へ
     StartFloor(m_run.floor + 1);
 }
 

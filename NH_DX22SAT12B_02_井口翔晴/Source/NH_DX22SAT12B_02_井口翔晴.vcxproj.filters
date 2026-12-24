@@ -300,8 +300,15 @@
     <ClCompile Include="EnemyShooter.cpp">
       <Filter>GamePlay\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="FloorRule.cpp" />
-    <ClCompile Include="FloorWorld.cpp" />
+    <ClCompile Include="ReturnGate.cpp">
+      <Filter>GamePlay\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="FloorRule.cpp">
+      <Filter>GamePlay\Floor</Filter>
+    </ClCompile>
+    <ClCompile Include="FloorWorld.cpp">
+      <Filter>GamePlay\Floor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -519,6 +526,9 @@
     </ClInclude>
     <ClInclude Include="FloorRule.h">
       <Filter>GamePlay\Floor</Filter>
+    </ClInclude>
+    <ClInclude Include="ReturnGate.h">
+      <Filter>GamePlay\Stage</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

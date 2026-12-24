@@ -206,6 +206,7 @@
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="ModelRenderer.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="ReturnGate.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneGame.cpp" />
     <ClCompile Include="SceneGameOver.cpp" />
@@ -270,6 +271,7 @@
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="ReturnGate.h" />
     <ClInclude Include="RunResult.h" />
     <ClInclude Include="RunState.h" />
     <ClInclude Include="Scene.h" />

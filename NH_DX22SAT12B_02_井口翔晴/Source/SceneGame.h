@@ -5,7 +5,6 @@
 #include "Ground.h"
 #include "Player.h"
 #include "BulletManager.h"
-#include "Target.h"
 #include "GameHUD.h"
 #include "DungeonMap.h"
 #include "DungeonRenderer.h"
@@ -36,7 +35,6 @@ public:
     void Update() override;
     void Draw() override;
 private:
-    void CheckBulletHits();
     void CheckBulletWallHits();
 
 private:
@@ -54,7 +52,6 @@ private:
     EnemyManager m_enemies;
     DropManager m_drops;
 
-    Target m_target;
 
     GameHUD m_hud;
 
@@ -71,6 +68,8 @@ private:
     RunState m_run;
 
     void StartFloor(int floor);
+	void StartRestFloor();
+    void EnterArea(const FloorRule& rule);
     void CheckStairs();
 
 private:
