@@ -110,39 +110,17 @@ void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int 
 	}
 }
 
-void EnemyManager::SpawnBoss(const DungeonMap& map)
+
+void EnemyManager::SpawnBoss(const DirectX::XMFLOAT3& position)
 {
-	for (const auto& room : map.rooms)
-	{
-		// ŠK’i‚Ìƒ^ƒCƒ‹‚ğŠÜ‚Ş•”‰®‚ğ’T‚·
-		if (map.stairsX < room.x || map.stairsX >= room.x + room.width ||
-			map.stairsY < room.y || map.stairsY >= room.y + room.height) continue;
+	auto pos = position;
+	pos.y = ENEMY_HEIGHT;
 
-		const int cx[4] = { room.x, room.x + room.width - 1, room.x, room.x + room.width - 1 };
-		const int cy[4] = { room.y, room.y, room.y + room.height - 1, room.y + room.height - 1 };
+	auto boss = EnemyFactory::Create(EnemyType::Boss, pos);
 
-		int best = 0;
-		int bestDist = -1;
-		for (int i = 0; i < 4; ++i)
-		{
-			const int dx = cx[i] - map.stairsX;
-			const int dy = cy[i] - map.stairsY;
-			const int dist = dx * dx + dy * dy;
-			if (dist > bestDist) { bestDist = dist; best = i; }
-		}
+	m_boss = boss.get();
+	m_enemies.push_back(std::move(boss));
 
-		auto pos = DungeonMap::TileToWorld(cx[best], cy[best]);
-		pos.y = ENEMY_HEIGHT;
-
-		auto boss = EnemyFactory::Create(EnemyType::Boss, pos);
-		m_boss = boss.get();
-		m_enemies.push_back(std::move(boss));
-		m_bossSpawned = true;
-		return;
-	}
-
-	// ŠK’i‚Ì•”‰®‚ªŒ©‚Â‚©‚ç‚È‚¢ê‡‚ÍAŠK’i‚ªŠJ‚©‚È‚¢‚Ü‚Ü‚É‚È‚ç‚È‚¢‚æ‚¤“|‚µ‚½ˆµ‚¢‚É‚·‚é
-	m_boss = nullptr;
 	m_bossSpawned = true;
 }
 
