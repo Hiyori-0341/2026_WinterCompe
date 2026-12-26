@@ -5,11 +5,12 @@
 struct SlimeFanAttackData
 {
 	BossActionTiming timing;
-	int count;	// ”­Ë‚·‚é’e‚Ì”
-	float stepAngleDegrees; // ’e‚ÌŠÔŠuŠp“x
-	float speed; // ’e‚Ì‘¬“x
-	float lifeTime; // ’e‚Ìõ–½
-	float radius; // ’e‚Ì”¼Œa
+	int count;				 // ”­Ë‚·‚é’e‚Ì”
+	float stepAngleDegrees;  // ’e‚ÌŠÔŠuŠp“x
+	float speed;			 // ’e‚Ì‘¬“x
+	float lifeTime;			 // ’e‚Ìõ–½
+	float radius;			 // ’e‚Ì”¼Œa
+	float damage;			 // ’e‚Ìƒ_ƒ[ƒW
 };
 
 struct BossSlimeData

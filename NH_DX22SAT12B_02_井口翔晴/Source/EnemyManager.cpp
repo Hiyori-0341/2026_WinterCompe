@@ -143,12 +143,7 @@ void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, c
 	{
 		for (const auto& shot : enemy->TakeShots())
 		{
-			m_enemyBullets.Spawn(
-				shot.pos,
-				shot.dir,
-				shot.speed,
-				shot.lifeTime,
-				shot.radius);
+			m_enemyBullets.Spawn(shot);
 		}
 	}
 

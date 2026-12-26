@@ -8,20 +8,13 @@
 
 std::unique_ptr<Enemy> EnemyFactory::Create(EnemyType type, const DirectX::XMFLOAT3& pos)
 {
+	// 敵の種類ごとに生成するクラスを変える
 	switch (type)
 	{
-	case EnemyType::Chaser:
-		return std::make_unique<EnemyChaser>(pos);
-		break;
-	case EnemyType::Charger:
-		return std::make_unique<EnemyCharger>(pos);
-		break;
-	case EnemyType::Shooter:
-		return std::make_unique<EnemyShooter>(pos);
-		break;
-	case EnemyType::Boss:
-		return std::make_unique<BossSlime>(pos);
-		break;
+	case EnemyType::Chaser:		return std::make_unique<EnemyChaser>(pos);		break;
+	case EnemyType::Charger:	return std::make_unique<EnemyCharger>(pos);		break;
+	case EnemyType::Shooter:	return std::make_unique<EnemyShooter>(pos);		break;
+	case EnemyType::Boss:		return std::make_unique<BossSlime>(pos);		break;
 
 	// TODO(敵を作るたびに): case EnemyType::Shooter / Charger / Boss をここに足す
 	default:

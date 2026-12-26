@@ -1,17 +1,17 @@
 #include "Bullet.h"
 
-Bullet::Bullet(
-	const DirectX::XMFLOAT3& pos,
-	const DirectX::XMFLOAT3& dir,
-	float speed, 
-	float lifeTime, 
-	float radius)
-	: m_pos(pos)
-	, m_previousPos(pos)
-	, m_velocity{ dir.x * speed, dir.y * speed, dir.z * speed }
-	, m_life(lifeTime)
-	, m_radius(radius)
-{}
+Bullet::Bullet(const ShotRequest& shot)
+	: m_pos(shot.pos)
+	, m_previousPos(shot.pos)
+	, m_velocity{ 
+		shot.dir.x * shot.speed,
+		shot.dir.y * shot.speed, 
+		shot.dir.z * shot.speed }
+	, m_life(shot.lifeTime)
+	, m_radius(shot.radius)
+	, m_damage(shot.damage)
+{
+}
 
 void Bullet::Update(float deltaTime)
 {
@@ -41,4 +41,9 @@ const DirectX::XMFLOAT3& Bullet::GetPreviousPos() const
 float Bullet::GetRadius() const
 {
 	return m_radius;
+}
+
+float Bullet::GetDamage() const
+{
+	return m_damage;
 }

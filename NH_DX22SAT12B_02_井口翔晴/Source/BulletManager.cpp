@@ -4,9 +4,9 @@
 #include "DirectX.h"
 #include <algorithm>
 
-void BulletManager::Spawn(const DirectX::XMFLOAT3& pos, const DirectX::XMFLOAT3& dir, float speed, float lifeTime, float radius)
+void BulletManager::Spawn(const ShotRequest& shot)
 {
-	m_bullets.emplace_back(pos, dir, speed, lifeTime, radius);
+	m_bullets.emplace_back(shot);
 }
 
 void BulletManager::Update(float deltaTime)

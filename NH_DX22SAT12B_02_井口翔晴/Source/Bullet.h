@@ -1,5 +1,6 @@
 #pragma once
 #include <DirectXMath.h>
+#include "EnemyShot.h"
 
 /// <summary>
 /// ’eˆê”­•ª‚Ìó‘Ô‚ÆˆÚ“®‚ğŠÇ—‚·‚éƒNƒ‰ƒX
@@ -7,12 +8,7 @@
 class Bullet
 {
 public:
-	Bullet(
-		const DirectX::XMFLOAT3& pos,
-		const DirectX::XMFLOAT3& dir,
-		float speed,
-		float lifeTime,
-		float radius);
+	Bullet(const ShotRequest& shot);
 
 	void Update(float deltaTime);
 
@@ -23,11 +19,15 @@ public:
 	const DirectX::XMFLOAT3& GetPreviousPos() const;
 	float GetRadius() const;
 
+	float GetDamage() const;
+
 private:
 	DirectX::XMFLOAT3 m_pos;
 	DirectX::XMFLOAT3 m_previousPos;
 	DirectX::XMFLOAT3 m_velocity;
 	float m_life;
 	float m_radius;
+
+	float m_damage;
 
 };
