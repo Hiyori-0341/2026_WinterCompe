@@ -168,6 +168,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BossEnemy.cpp" />
+    <ClCompile Include="BossSlime.cpp" />
+    <ClCompile Include="BossSlimeData.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
@@ -229,6 +231,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BossEnemy.h" />
+    <ClInclude Include="BossSlime.h" />
+    <ClInclude Include="BossSlimeData.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />

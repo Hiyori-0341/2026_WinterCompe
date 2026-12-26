@@ -2,6 +2,7 @@
 #include "EnemyChaser.h"
 #include "EnemyCharger.h"
 #include "EnemyShooter.h"
+#include "BossSlime.h"
 
 // 新しい敵を作ったら、ここに #include を足す
 
@@ -17,6 +18,9 @@ std::unique_ptr<Enemy> EnemyFactory::Create(EnemyType type, const DirectX::XMFLO
 		break;
 	case EnemyType::Shooter:
 		return std::make_unique<EnemyShooter>(pos);
+		break;
+	case EnemyType::Boss:
+		return std::make_unique<BossSlime>(pos);
 		break;
 
 	// TODO(敵を作るたびに): case EnemyType::Shooter / Charger / Boss をここに足す
