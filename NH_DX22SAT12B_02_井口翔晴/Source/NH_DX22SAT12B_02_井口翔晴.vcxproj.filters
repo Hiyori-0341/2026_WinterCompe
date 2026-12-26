@@ -249,6 +249,9 @@
     <ClCompile Include="DungeonCollision.cpp">
       <Filter>GamePlay\Dungeon</Filter>
     </ClCompile>
+    <ClCompile Include="PCH.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
     <ClCompile Include="Enemy.cpp">
       <Filter>GamePlay\Enemy</Filter>
     </ClCompile>
@@ -457,6 +460,9 @@
     </ClInclude>
     <ClInclude Include="RunState.h">
       <Filter>GamePlay\State</Filter>
+    </ClInclude>
+    <ClInclude Include="PCH.h">
+      <Filter>Application</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
       <Filter>GamePlay\Enemy</Filter>

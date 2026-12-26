@@ -35,16 +35,12 @@ public:
 
 	void Draw(const Camera& camera) const;
 
-	// 弾との判定、当たった弾を削除し、敵はダメージを受ける
-	void HitBullets(BulletManager& bullets);
-
-	// 敵がプレイヤーに触れていたらプレイヤーにダメージを与える
-	float ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible);
-
-	// 敵の弾がプレイヤーに当たっていたらダメージを与える
-	float ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible);
-
 	int GetAliveCount() const;
+
+	const std::vector<std::unique_ptr<Enemy>>&
+		GetEnemies() const;
+
+	std::vector<Bullet>& GetEnemyBullets();
 
 private:
 	void RemoveDead();

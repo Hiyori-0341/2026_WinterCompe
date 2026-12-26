@@ -104,28 +104,30 @@ void SceneGame::Update()
     m_player.UpdateFire(dt,m_bullets);
 	m_bullets.Update(dt);
 
-    // 敵の移動と攻撃タイマーの更新
+    // 敵の更新
     m_enemies.Update(
         dt,
         m_player.GetTransform().GetPos(),
         m_floorWorld.GetMap());
 
-	// 弾の当たり判定
-	CheckBulletWallHits();
-    m_enemies.HitBullets(m_bullets);
+    // 戦闘処理
+    const CombatResult combatResult =
+        m_combat.Resolve(
+            m_player,
+            m_floorWorld.GetMap(),
+            m_enemies.GetEnemies(),
+            m_bullets.GetBullets(),
+            m_enemies.GetEnemyBullets());
+
+    if (combatResult.playerDamaged)
+    {
+        m_hud.OnPlayerHit();
+    }
 
     // ドロップアイテムの更新
     m_drops.Spawn(m_enemies.ConsumeDrops());
     m_drops.Update(dt, m_player.GetTransform().GetPos(), m_player.GetRadius(), m_run.inventory);
 
-    // 敵とプレイヤーの接触判定
-    float damage = m_enemies.ApplyContactDamage(m_player.GetTransform().GetPos(), m_player.GetRadius(), m_player.IsInvincible());
-    if (damage <= 0.0f)
-    {
-        damage = m_enemies.ApplyBulletDamage(m_player.GetTransform().GetPos(), m_player.GetRadius(), m_player.IsInvincible());
-    }
-
-    if (m_player.TakeDamage(damage)) m_hud.OnPlayerHit();
 
 #ifdef _DEBUG
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
@@ -192,20 +194,6 @@ void SceneGame::Draw()
 
     m_hud.Draw();
 	DrawGuideText();
-}
-
-void SceneGame::CheckBulletWallHits()
-{
-    for (auto& bullet : m_bullets.GetBullets())
-    {
-		if (!bullet.IsAlive()) continue;
-
-        if(DungeonCollision::IsWallAt(m_floorWorld.GetMap(), bullet.GetPos()))
-        {
-            bullet.Kill();
-		}
-    }
-
 }
 
 void SceneGame::StartFloor(int floor)

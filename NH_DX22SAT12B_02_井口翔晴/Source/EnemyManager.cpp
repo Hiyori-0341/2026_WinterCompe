@@ -49,9 +49,6 @@ namespace
 
 namespace
 {
-	// ’e1”­•ª‚Ìƒ_ƒ[ƒW
-	// •Ší‚ğì¬‚µ‚½‚ç•Ší‚©‚ç“n‚·‚æ‚¤‚É‚·‚é
-	constexpr float BULLET_DAMAGE = 1.0f;
 
 	// “G‚Ì’†S‚Ì‚‚³
 	constexpr float ENEMY_HEIGHT = 0.5f;
@@ -61,7 +58,6 @@ namespace
 		return std::uniform_int_distribution<int>(lo, hi)(rng);
 	}
 
-	constexpr float ENEMY_BULLET_DAMAGE = 3.0f;
 }
 
 EnemyManager::EnemyManager()
@@ -158,14 +154,6 @@ void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, c
 
 	// ’e‚ğ“®‚©‚µ‚Ä•Ç‚É“–‚½‚Á‚½’e‚ğÁ‚·
 	m_enemyBullets.Update(deltaTime);
-	for(auto& bullet : m_enemyBullets.GetBullets())
-	{
-		if (!bullet.IsAlive()) continue;
-		if (DungeonCollision::IsWallAt(map, bullet.GetPos()))
-		{
-			bullet.Kill();
-		}
-	}
 
 	RemoveDead();
 }
@@ -181,80 +169,6 @@ void EnemyManager::Draw(const Camera& camera) const
 	m_enemyBullets.Draw(camera);
 }
 
-void EnemyManager::HitBullets(BulletManager & bullets)
-{
-	// ’e‚ğ1”­‚¸‚Â’²‚×‚é
-	for (auto& bullet: bullets.GetBullets())
-	{
-		// €‚ñ‚Å‚¢‚é’e‚ğ”ò‚Î‚·
-		if (!bullet.IsAlive())	continue;
-
-		for (const auto& enemies : m_enemies)
-		{
-			// €‚ñ‚Å‚¢‚é“G‚ğ”ò‚Î‚·
-			if (!enemies->IsAlive())	continue;
-
-			// “–‚½‚Á‚Ä‚¢‚é‚©‚ğŠm”F‚·‚é
-			if (Collision::SegmentCircleXZ(
-				bullet.GetPreviousPos(),
-				bullet.GetPos(),
-				enemies->GetPos(),
-				enemies->GetRadius() + bullet.GetRadius()))
-			{
-				// ’e‚ğÁ‚µ‚Ä“G‚Éƒ_ƒ[ƒW‚ğ—^‚¦‚é
-				bullet.Kill();
-				enemies->TakeDamage(BULLET_DAMAGE);
-
-				break;
-			}
-		}
-	}
-}
-
-float EnemyManager::ApplyContactDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible)
-{
-	// –³“G’†‚ÍUŒ‚‚Ìƒ^ƒCƒ}[‚ài‚ß‚È‚¢(–³“G‚ªØ‚ê‚½‚ç‚·‚®UŒ‚‚Å‚«‚é)
-	if (invincible) return 0.0f;
-
-	for (const auto& enemy : m_enemies)
-	{
-		if (!enemy->IsAlive() || !enemy->CanAttack()) continue;
-
-		const auto& enemyPos = enemy->GetPos();
-		const float dx = enemyPos.x - playerPos.x;
-		const float dz = enemyPos.z - playerPos.z;
-		const float radiusSum = enemy->GetRadius() + playerRadius;
-
-		if (dx * dx + dz * dz <= radiusSum * radiusSum)
-		{
-			enemy->OnAttacked();
-			return enemy->GetContactDamage();
-		}
-	}
-	return 0.0f;
-}
-
-float EnemyManager::ApplyBulletDamage(const DirectX::XMFLOAT3& playerPos, float playerRadius, bool invincible)
-{
-	// –³“G’†‚ÍA’e‚ÍƒvƒŒƒCƒ„[‚ğ‚·‚è”²‚¯‚é
-	if (invincible) return 0.0f;
-
-	for (auto& bullet : m_enemyBullets.GetBullets())
-	{
-		if (!bullet.IsAlive()) continue;
-
-		if (Collision::SegmentCircleXZ(
-			bullet.GetPreviousPos(),
-			bullet.GetPos(),
-			playerPos,
-			playerRadius + bullet.GetRadius()))
-		{
-			bullet.Kill();
-			return ENEMY_BULLET_DAMAGE;
-		}
-	}
-	return 0.0f;
-}
 int EnemyManager::GetAliveCount() const
 {
 	// ¶‚«‚Ä‚¢‚é“G‚Ì”‚ğ”‚¦‚Ä•Ô‚·
@@ -267,6 +181,16 @@ int EnemyManager::GetAliveCount() const
 	}
 
 	return AliveEnemyCount;
+}
+
+const std::vector<std::unique_ptr<Enemy>>& EnemyManager::GetEnemies() const
+{
+	return m_enemies;
+}
+
+std::vector<Bullet>& EnemyManager::GetEnemyBullets()
+{
+	return m_enemyBullets.GetBullets();
 }
 
 void EnemyManager::RemoveDead()

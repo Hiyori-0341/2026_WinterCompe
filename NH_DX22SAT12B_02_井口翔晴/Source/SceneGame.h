@@ -15,6 +15,8 @@
 #include "FloorRule.h"
 #include "FloorWorld.h"
 
+#include "CombatSystem.h"
+
 #ifdef _DEBUG
 #include "DebugWallTest.h"
 #include "DungeonDebugView.h"
@@ -34,8 +36,6 @@ public:
     ~SceneGame() override;
     void Update() override;
     void Draw() override;
-private:
-    void CheckBulletWallHits();
 
 private:
     GameCamera m_camera;
@@ -52,12 +52,15 @@ private:
     EnemyManager m_enemies;
     DropManager m_drops;
 
+	CombatSystem m_combat;
 
     GameHUD m_hud;
 
 #ifdef _DEBUG
+
 	DebugWallTest m_wallTest;
 	DungeonDebugView m_dungeonView;
+
 #endif
 
 private:

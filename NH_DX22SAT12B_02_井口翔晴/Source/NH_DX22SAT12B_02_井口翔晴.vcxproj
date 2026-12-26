@@ -77,6 +77,12 @@
     <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
   </PropertyGroup>
   <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>PCH.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <ForcedIncludeFiles>PCH.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(ProjectDir);%(AdditionalLibraryDirectories);C:\vcpkg\installed\x64-windows\debug\lib;</AdditionalLibraryDirectories>
     </Link>
@@ -167,12 +173,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="PCH.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="BossEnemy.cpp" />
     <ClCompile Include="BossSlime.cpp" />
     <ClCompile Include="BossSlimeData.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="CombatSystem.cpp" />
     <ClCompile Include="ConversationText.cpp" />
     <ClCompile Include="DebugWallTest.cpp" />
     <ClCompile Include="DropManager.cpp" />
@@ -230,12 +240,14 @@
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="PCH.h" />
     <ClInclude Include="BossEnemy.h" />
     <ClInclude Include="BossSlime.h" />
     <ClInclude Include="BossSlimeData.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="CombatSystem.h" />
     <ClInclude Include="ConversationText.h" />
     <ClInclude Include="DebugWallTest.h" />
     <ClInclude Include="DropItem.h" />
@@ -302,6 +314,8 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Sound.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClInclude Include="Easing.h" />
     <ClInclude Include="InputKeyboard.h" />
@@ -322,21 +336,33 @@
     </ClCompile>
     <ClCompile Include="ImGui\imgui.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClCompile Include="ImGui\imgui_draw.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClCompile Include="ImGui\imgui_tables.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClCompile Include="ImGui\imgui_widgets.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClCompile Include="ImGui\backends\imgui_impl_dx11.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClCompile Include="ImGui\backends\imgui_impl_win32.cpp">
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
     </ClCompile>
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SceneTitle.h" />
