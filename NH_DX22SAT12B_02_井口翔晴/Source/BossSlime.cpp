@@ -108,6 +108,7 @@ void BossSlime::FireFanShot(const EnemyContext& ctx)
         shot.speed = m_attack.speed;
         shot.lifeTime = m_attack.lifeTime;
         shot.radius = m_attack.radius;
+		shot.damage = m_attack.damage;
         RequestShot(shot);
     }
 }

@@ -16,6 +16,8 @@ namespace
 	constexpr float BULLET_SPEED = 6.0f;
 	constexpr float BULLET_LIFE = 2.5f;
 	constexpr float BULLET_RADIUS = 0.15f;
+	constexpr float BULLET_DAMAGE = 3.0f;
+
 
 	const DirectX::XMFLOAT4 COLOR_BASE = { 0.70f, 0.30f, 1.00f, 1.0f };
 	const DirectX::XMFLOAT4 COLOR_AIM = { 1.00f, 0.95f, 0.30f, 1.0f };
@@ -127,6 +129,7 @@ void EnemyShooter::MoveAwayFrom(const EnemyContext& ctx,float awayX,float awayZ)
 
 void EnemyShooter::Fire(const EnemyContext& ctx)
 {
+
 	// 撃つ瞬間のプレイヤーの位置へ向ける
 	const float dx = ctx.playerPos.x - m_pos.x;
 	const float dz = ctx.playerPos.z - m_pos.z;
@@ -142,6 +145,7 @@ void EnemyShooter::Fire(const EnemyContext& ctx)
 	shot.speed = BULLET_SPEED;
 	shot.lifeTime = BULLET_LIFE;
 	shot.radius = BULLET_RADIUS;
+	shot.damage = BULLET_DAMAGE;
 	RequestShot(shot);
 }
 

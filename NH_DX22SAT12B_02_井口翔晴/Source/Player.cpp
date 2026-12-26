@@ -98,11 +98,19 @@ void Player::UpdateFire(float deltaTime, BulletManager& bullets)
 	const auto pos = m_transform.GetPos();
 	const auto forward = GetForward();
 
-	bullets.Spawn(
-		{ pos.x + forward.x * kMuzzleDistance,
-		  pos.y + kMuzzleHeight,
-		  pos.z + forward.z * kMuzzleDistance },
-		forward);
+	constexpr float BULLET_DAMAGE = 1.0f;
+
+	ShotRequest shot{};
+	shot.pos = {
+		pos.x + forward.x * kMuzzleDistance,
+		pos.y + kMuzzleHeight,
+		pos.z + forward.z * kMuzzleDistance
+	};
+
+	shot.dir = forward;
+	shot.damage = BULLET_DAMAGE;
+
+	bullets.Spawn(shot);
 
 	m_fireTimer = m_fireInterval;
 }

@@ -10,10 +10,6 @@ namespace
 
     using BulletList = std::vector<Bullet>;
 
-    // 今回は既存の固定ダメージを維持する
-    constexpr float PLAYER_BULLET_DAMAGE = 1.0f;
-    constexpr float ENEMY_BULLET_DAMAGE = 3.0f;
-
     // 弾と壁
     void CheckBulletWalls(
         BulletList& bullets,
@@ -56,7 +52,7 @@ namespace
 
                 bullet.Kill();
                 enemy->TakeDamage(
-                    PLAYER_BULLET_DAMAGE);
+                    bullet.GetDamage());
 
                 // 通常弾は1体に命中したら終了
                 break;
@@ -133,7 +129,7 @@ namespace
             if (!hit) continue;
 
             if (player.TakeDamage(
-                ENEMY_BULLET_DAMAGE))
+                bullet.GetDamage()))
             {
                 bullet.Kill();
                 return true;
