@@ -22,12 +22,19 @@ public:
 
 	DirectX::XMFLOAT3 GetStartPosition() const;
 	DirectX::XMFLOAT3 GetReturnGatePosition() const;
+	DirectX::XMFLOAT3 GetBossSpawnPosition() const;
+
 
 	bool IsOnStairs(const DirectX::XMFLOAT3& pos) const;
 	bool IsOnReturnGate(const DirectX::XMFLOAT3& pos) const;
 
 private:
 	void BuildRest();
+	void BuildBoss();
+
+	int m_bossSpawnX = 0;
+	int m_bossSpawnY = 0;
+
 
 	DungeonMap m_map;
 	DungeonRenderer m_renderer;

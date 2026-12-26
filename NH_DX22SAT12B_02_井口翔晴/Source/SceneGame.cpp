@@ -259,7 +259,8 @@ void SceneGame::EnterArea(const FloorRule& rule)
     // ボスの生成
     if (m_floorRule.spawnBoss)
     {
-        m_enemies.SpawnBoss(map);
+        m_enemies.SpawnBoss(
+            m_floorWorld.GetBossSpawnPosition());
 	}
 
     // カメラの配置

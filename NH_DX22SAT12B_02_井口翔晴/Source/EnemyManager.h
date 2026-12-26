@@ -27,7 +27,7 @@ public:
 	// seed‚ð“¯‚¶‚É‚·‚é‚±‚Æ‚Å“¯‚¶”z’u‚É‚È‚é
 	void SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed);
 
-	void SpawnBoss(const DungeonMap& map);
+	void SpawnBoss(const DirectX::XMFLOAT3& position);
 	bool IsBossDefeated() const;
 
 
