@@ -6,6 +6,7 @@
 #include "Enemy.h"
 #include "DropItem.h"
 #include "ShotRequest.h"
+#include "BossHealthInfo.h"
 
 class Camera;
 class DungeonMap;
@@ -41,6 +42,7 @@ public:
 
 	std::vector<ShotRequest> ConsumeShots();
 
+	BossHealthInfo GetBossHealthInfo() const;
 
 private:
 	void RemoveDead();

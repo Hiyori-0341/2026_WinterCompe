@@ -68,6 +68,7 @@ void SceneGame::Update()
         m_playerBullets.Update(dt);
         m_hud.Update(dt, m_player.GetHealth(),
             m_run.floor);
+		m_hud.UpdateBossHealth(dt, m_enemies.GetBossHealthInfo());
 
         if (m_deadTimer >= GAMEOVER_DELAY)
         {
@@ -181,6 +182,8 @@ void SceneGame::Update()
 
 
     CheckStairs();
+
+	m_hud.UpdateBossHealth(dt, m_enemies.GetBossHealthInfo());
 }
 
 void SceneGame::Draw()
@@ -276,6 +279,12 @@ void SceneGame::EnterArea(const FloorRule& rule)
         m_enemies.SpawnBoss(
             m_floorWorld.GetBossSpawnPosition());
 	}
+
+	// 前のボスのゲージ状態をリセットする
+	m_hud.ResetBossHealth();
+
+    // 新しいエリアの状態を反映させる
+	m_hud.UpdateBossHealth(0.0f, m_enemies.GetBossHealthInfo());
 
     // カメラの配置
 	m_camera.SetTargetPos(

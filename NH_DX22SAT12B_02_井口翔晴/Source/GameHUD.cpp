@@ -7,11 +7,18 @@
 
 namespace
 {
+	// HUDのマージンやゲージの大きさ
 	constexpr float MARGIN = 24.0f;
 	constexpr float HUD_FONT_SIZE = 24.0f;
 	constexpr float HP_WIDTH = 320.0f;
 	constexpr float HP_HEIGHT = 26.0f;
 
+	constexpr float BOSS_HP_WIDTH = 560.0f;
+	constexpr float BOSS_HP_HEIGHT = 32.0f;
+
+	constexpr float BOSS_HP_TOP = 72.0f;
+
+	// 被弾時のフラッシュの時間と透明度
 	constexpr float HIT_FLASH_TIME = 0.3f;
 	constexpr float HIT_FLASH_ALPHA = 0.35f;
 
@@ -24,6 +31,26 @@ namespace
 			HP_HEIGHT
 		};
 		
+		return style;
+	}
+
+	UIGaugeStyle MakeBossHPStyle()
+	{
+		UIGaugeStyle style;
+
+		style.size = {
+			BOSS_HP_WIDTH,
+			BOSS_HP_HEIGHT
+		};
+
+		style.frontColor = {
+			0.85f, 0.15f, 0.20f, 1.0f
+		};
+
+		style.lagColor = {
+			1.0f, 0.70f, 0.20f, 0.9f
+		};
+
 		return style;
 	}
 
@@ -40,14 +67,24 @@ namespace
 GameHUD::GameHUD()
 	: m_hpGauge(m_white, MakeHPStyle())
 	, m_floor(1)
+	, m_bossHPGauge(m_white, MakeBossHPStyle())
+	, m_showBossHP(false)
 {
 	const unsigned int white = 0xffffffff;
 	m_white.Create(DXGI_FORMAT_R8G8B8A8_UNORM, 1, 1, &white);
 
-	// Bottom-left, with the same 24px margin.
+	// 左下に配置
 	m_hpGauge.SetPos({
 		-SCREEN_WIDTH * 0.5f + MARGIN + HP_WIDTH * 0.5f,
 		-SCREEN_HEIGHT * 0.5f + MARGIN + HP_HEIGHT * 0.5f
+		});
+
+	// ボスHPゲージは上部中央に配置
+	m_bossHPGauge.SetPos({
+		0.0f,
+		SCREEN_HEIGHT * 0.5f 
+			- BOSS_HP_TOP 
+			- BOSS_HP_HEIGHT * 0.5f
 		});
 
 }
@@ -79,6 +116,13 @@ void GameHUD::Draw()
 	}
 
 	m_hpGauge.Draw();
+
+	// ボスHPゲージの描画
+	if (m_showBossHP)
+	{
+		m_bossHPGauge.Draw();
+	}
+
 	DrawTexts();
 }
 
@@ -111,4 +155,32 @@ void GameHUD::DrawTexts()
 void GameHUD::OnPlayerHit()
 {
 	m_hitFlash = HIT_FLASH_TIME;
+}
+
+void GameHUD::UpdateBossHealth(float deltaTime, const BossHealthInfo& info)
+{
+	const bool wasVisible = m_showBossHP;
+
+	m_showBossHP = 
+		info.visible && info.maximum > 0.0f;
+
+	if (!m_showBossHP)	return;
+
+	const float ratio = info.current / info.maximum;
+
+	m_bossHPGauge.SetRatio(ratio);
+
+	if (!wasVisible)
+	{
+		m_bossHPGauge.SnapLag();
+	}
+
+	m_bossHPGauge.Update(deltaTime);
+}
+
+void GameHUD::ResetBossHealth()
+{
+	m_showBossHP = false;
+	m_bossHPGauge.SetRatio(0.0f);
+	m_bossHPGauge.SnapLag();
 }

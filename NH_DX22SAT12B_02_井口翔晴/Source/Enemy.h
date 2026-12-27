@@ -41,6 +41,8 @@ public:
 
 	MaterialID GetDropMaterial() const;
 	float GetDropRate() const;
+	const Health& GetHealth() const;
+
 	virtual bool IsBoss() const { return false; }
 	std::vector <ShotRequest> TakeShots();
 
