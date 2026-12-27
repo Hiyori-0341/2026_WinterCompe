@@ -6,7 +6,7 @@
 
 #include "EnemyContext.h"
 #include "EnemyData.h"
-#include "EnemyShot.h"
+#include "ShotRequest.h"
 
 class Camera;
 class DungeonMap;

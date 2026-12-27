@@ -1,7 +1,6 @@
 #include "Player.h"
 #include "InputManager.h"
 #include "Camera.h"
-#include "BulletManager.h"
 #include "Defines.h"
 #include <cmath>
 
@@ -84,33 +83,37 @@ void Player::UpdateAim(const Camera& camera)
 		0.0f);
 }
 
-void Player::UpdateFire(float deltaTime, BulletManager& bullets)
+void Player::UpdateFire(float deltaTime)
 {
 	InputManager& input = InputManager::Instance();
 
-	if (m_fireTimer > 0.0f) m_fireTimer -= deltaTime;
-	if (m_fireTimer > 0.0f) return;
+	if (m_fireTimer > 0.0f)
+	{
+		m_fireTimer -= deltaTime;
+	}
+
+	if (m_fireTimer > 0.0f)	return;
 	if (!input.IsPress(InputAction::Fire)) return;
 
-	constexpr float kMuzzleDistance = 0.5f;
-	constexpr float kMuzzleHeight = 0.5f;
+	constexpr float MUZZLE_DISTANCE = 0.5f;
+	constexpr float MUZZLE_HEIGHT = 0.5f;
+	constexpr float BULLET_DAMAGE = 1.0f;
 
 	const auto pos = m_transform.GetPos();
 	const auto forward = GetForward();
 
-	constexpr float BULLET_DAMAGE = 1.0f;
-
 	ShotRequest shot{};
 	shot.pos = {
-		pos.x + forward.x * kMuzzleDistance,
-		pos.y + kMuzzleHeight,
-		pos.z + forward.z * kMuzzleDistance
+		pos.x + forward.x * MUZZLE_DISTANCE,
+		pos.y + MUZZLE_HEIGHT,
+		pos.z + forward.z * MUZZLE_DISTANCE
 	};
 
 	shot.dir = forward;
 	shot.damage = BULLET_DAMAGE;
 
-	bullets.Spawn(shot);
+	// î≠éÀèàóù
+	m_pendingShots.push_back(shot);
 
 	m_fireTimer = m_fireInterval;
 }
@@ -192,4 +195,15 @@ float Player::GetRadius() const
 	return m_radius;
 }
 
+std::vector<ShotRequest> Player::TakeShots()
+{
+	std::vector<ShotRequest> shots = std::move(m_pendingShots);
+	m_pendingShots.clear();
 
+	return shots;
+}
+
+void Player::ClearShotRequests()
+{
+	m_pendingShots.clear();
+}

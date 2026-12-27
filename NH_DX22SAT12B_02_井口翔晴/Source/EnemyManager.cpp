@@ -1,5 +1,4 @@
 #include "EnemyManager.h"
-#include "BulletManager.h"
 #include "Collision.h"
 #include "DungeonMap.h"
 #include "Health.h"
@@ -62,16 +61,18 @@ namespace
 
 EnemyManager::EnemyManager()
 {
-	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
+
 }
 
 void EnemyManager::Clear()
 {
 	m_enemies.clear();
 	m_pendingDrops.clear();
+	m_pendingShots.clear();
+
 	m_boss = nullptr;
 	m_bossSpawned = false;
-	m_enemyBullets.Clear();
+
 }
 
 void EnemyManager::SpawnForFloor(const DungeonMap& map, int floor, unsigned int seed)
@@ -125,14 +126,22 @@ bool EnemyManager::IsBossDefeated() const
 	return m_bossSpawned && m_boss == nullptr;
 }
 
-void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, const DungeonMap& map)
+void EnemyManager::Update(
+	float deltaTime, 
+	const DirectX::XMFLOAT3& playerPos, 
+	const DungeonMap& map)
 {
 	// ƒvƒŒƒCƒ„[‚©‚ç‚Ì•à”‚Ì’n}‚ğA1ƒtƒŒ[ƒ€‚É1‰ñ‚¾‚¯ì‚Á‚ÄA‘Sˆõ‚Åg‚¢‰ñ‚·
 	const std::vector<int> distanceField =
 		EnemyPathing::BuildDistanceField(map, playerPos);
 
-	const EnemyContext ctx{ deltaTime, playerPos, map, distanceField };
+	const EnemyContext ctx{ 
+		deltaTime, 
+		playerPos,
+		map,
+		distanceField };
 
+	// “G‚Ìs“®‚ğXV
 	for (const auto& enemy : m_enemies)
 	{
 		enemy->Update(ctx);
@@ -141,14 +150,20 @@ void EnemyManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, c
 	// “G‚ªo‚µ‚½’e‚ÌˆË—Š‚ğó‚¯æ‚Á‚Ä’e‚ğ¶¬‚·‚é
 	for (const auto& enemy : m_enemies)
 	{
-		for (const auto& shot : enemy->TakeShots())
+		auto shots = enemy->TakeShots();
+
+		// €–S‚µ‚Ä‚¢‚é“G‚ÌˆË—Š‚Í¶¬‚¹‚¸‚É”jŠü‚·‚é
+		if (!enemy->IsAlive())
 		{
-			m_enemyBullets.Spawn(shot);
+			continue;
 		}
+
+		m_pendingShots.insert(
+			m_pendingShots.end(),
+			shots.begin(),
+			shots.end());
 	}
 
-	// ’e‚ğ“®‚©‚µ‚Ä•Ç‚É“–‚½‚Á‚½’e‚ğÁ‚·
-	m_enemyBullets.Update(deltaTime);
 
 	RemoveDead();
 }
@@ -161,7 +176,6 @@ void EnemyManager::Draw(const Camera& camera) const
 		enemies->Draw(camera);
 	}
 
-	m_enemyBullets.Draw(camera);
 }
 
 int EnemyManager::GetAliveCount() const
@@ -183,9 +197,12 @@ const std::vector<std::unique_ptr<Enemy>>& EnemyManager::GetEnemies() const
 	return m_enemies;
 }
 
-std::vector<Bullet>& EnemyManager::GetEnemyBullets()
+std::vector<ShotRequest> EnemyManager::ConsumeShots()
 {
-	return m_enemyBullets.GetBullets();
+	std::vector<ShotRequest> shots;
+	m_pendingShots.swap(shots);
+
+	return shots;
 }
 
 void EnemyManager::RemoveDead()

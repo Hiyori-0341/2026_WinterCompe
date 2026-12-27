@@ -48,9 +48,11 @@ private:
 private:
     Player m_player;
     Ground m_ground;
-	BulletManager m_bullets;
     EnemyManager m_enemies;
     DropManager m_drops;
+	BulletManager m_playerBullets;
+	BulletManager m_enemyBullets;
+
 
 	CombatSystem m_combat;
 

@@ -4,12 +4,11 @@
 #include <random>
 #include <DirectXMath.h>
 #include "Enemy.h"
-#include "BulletManager.h"
 #include "DropItem.h"
+#include "ShotRequest.h"
 
 class Camera;
 class DungeonMap;
-class BulletManager;
 class Health;
 
 // 1ŠK‘w•ª‚Ì“G‚ğ‚Ü‚Æ‚ß‚ÄŠÇ—‚·‚é
@@ -40,13 +39,14 @@ public:
 	const std::vector<std::unique_ptr<Enemy>>&
 		GetEnemies() const;
 
-	std::vector<Bullet>& GetEnemyBullets();
+	std::vector<ShotRequest> ConsumeShots();
+
 
 private:
 	void RemoveDead();
 
 private:
-	BulletManager m_enemyBullets;
+	std::vector<ShotRequest> m_pendingShots;
 
 private:
 	std::vector<std::unique_ptr<Enemy>> m_enemies;

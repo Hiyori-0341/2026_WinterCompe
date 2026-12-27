@@ -1,6 +1,6 @@
 #pragma once
 #include <DirectXMath.h>
-#include "EnemyShot.h"
+#include "ShotRequest.h"
 
 /// <summary>
 /// ’eˆê”­•ª‚Ìó‘Ô‚ÆˆÚ“®‚ğŠÇ—‚·‚éƒNƒ‰ƒX
