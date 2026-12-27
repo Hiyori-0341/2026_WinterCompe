@@ -18,6 +18,7 @@ UIGauge::UIGauge(Texture& white, const UIGaugeStyle style)
 	, m_lagRatio(1.0f)
 	, m_lagTimer(0.0f)
 {
+
 }
 
 void UIGauge::SetPos(const DirectX::XMFLOAT2& center)

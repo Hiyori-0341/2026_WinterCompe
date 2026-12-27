@@ -40,26 +40,24 @@ namespace
 GameHUD::GameHUD()
 	: m_hpGauge(m_white, MakeHPStyle())
 	, m_floor(1)
-	, m_jellyCount(0)
 {
 	const unsigned int white = 0xffffffff;
 	m_white.Create(DXGI_FORMAT_R8G8B8A8_UNORM, 1, 1, &white);
 
-	// 左上に配置
+	// Bottom-left, with the same 24px margin.
 	m_hpGauge.SetPos({
 		-SCREEN_WIDTH * 0.5f + MARGIN + HP_WIDTH * 0.5f,
-		 SCREEN_HEIGHT * 0.5f - MARGIN - HP_HEIGHT * 0.5f
+		-SCREEN_HEIGHT * 0.5f + MARGIN + HP_HEIGHT * 0.5f
 		});
 
 }
 
-void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor,int jellyCount)
+void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor)
 {
 	m_hitFlash -= deltaTime;
 	if (m_hitFlash < 0.0f) m_hitFlash = 0.0f;
 
 	m_floor = floor;
-	m_jellyCount = jellyCount;
 
 	const float ratio = playerHealth.GetRatio();
 	m_hpGauge.SetFrontColor(HPColor(ratio));
@@ -88,7 +86,6 @@ void GameHUD::DrawTexts()
 {
 	TextRenderer& text = TextRenderer::Instance();
 	const float screenWidth = static_cast<float>(SCREEN_WIDTH);
-	const float screenHeight = static_cast<float>(SCREEN_HEIGHT);
 
 	// HUD用の設定にする
 	// 使用後に元に戻す
@@ -106,16 +103,6 @@ void GameHUD::DrawTexts()
 	text.DrawString(
 		u8"階層" + std::to_string(m_floor),
 		screenWidth - MARGIN ,MARGIN,style);
-
-	// 左下
-	style.align = TextAlign::Left;
-	const std::string material = 
-		u8"ゼリー " + std::to_string(m_jellyCount);
-
-	const float height = text.Measure(material).y;
-	text.DrawString(
-		material,
-		MARGIN, screenHeight - MARGIN - height, style);
 
 	text.SetFontSize(prevSize);
 

@@ -67,7 +67,7 @@ void SceneGame::Update()
         m_deadTimer += dt;
         m_playerBullets.Update(dt);
         m_hud.Update(dt, m_player.GetHealth(),
-            m_run.floor, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
+            m_run.floor);
 
         if (m_deadTimer >= GAMEOVER_DELAY)
         {
@@ -176,7 +176,7 @@ void SceneGame::Update()
         m_stairsUnlocked = true;
 	}
 
-    m_hud.Update(dt, m_player.GetHealth(),m_run.floor,m_run.inventory.GetMaterialCount(MaterialID::Jelly));
+    m_hud.Update(dt, m_player.GetHealth(),m_run.floor);
 
 
 

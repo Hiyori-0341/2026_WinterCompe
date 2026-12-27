@@ -13,7 +13,7 @@ class GameHUD
 public:
 	GameHUD();
 
-	void Update(float deltaTime, const Health& playerHealth, int floor, int jellyCount);
+	void Update(float deltaTime, const Health& playerHealth, int floor);
 	void Draw();
 
 private:
@@ -24,7 +24,6 @@ private:
 	UIGauge m_hpGauge;
 
 	int m_floor;
-	int m_jellyCount;
 
 public:
 	void OnPlayerHit();	// ”í’e‚µ‚½‚Æ‚«‚ÉŒÄ‚Ô

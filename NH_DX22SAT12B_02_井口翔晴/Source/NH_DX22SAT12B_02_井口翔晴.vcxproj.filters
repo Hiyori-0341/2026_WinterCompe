@@ -97,6 +97,9 @@
     <Filter Include="GamePlay\Enemy\NormalEnemy">
       <UniqueIdentifier>{7ff05d52-1c78-4e8e-96fe-8478d9a97b22}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Combat">
+      <UniqueIdentifier>{43d224b4-a730-4eb4-9123-d308a9d9d61f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -321,9 +324,15 @@
     <ClCompile Include="BossEnemy.cpp">
       <Filter>GamePlay\Enemy\BossEnemy</Filter>
     </ClCompile>
-    <ClCompile Include="BossSlime.cpp" />
-    <ClCompile Include="BossSlimeData.cpp" />
-    <ClCompile Include="CombatSystem.cpp" />
+    <ClCompile Include="BossSlime.cpp">
+      <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="BossSlimeData.cpp">
+      <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="CombatSystem.cpp">
+      <Filter>GamePlay\Combat</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -548,11 +557,17 @@
     <ClInclude Include="BossEnemy.h">
       <Filter>GamePlay\Enemy\BossEnemy</Filter>
     </ClInclude>
-    <ClInclude Include="BossSlime.h" />
-    <ClInclude Include="BossSlimeData.h" />
-    <ClInclude Include="CombatSystem.h" />
     <ClInclude Include="ShotRequest.h">
       <Filter>GamePlay\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="BossSlime.h">
+      <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="BossSlimeData.h">
+      <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatSystem.h">
+      <Filter>GamePlay\Combat</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
