@@ -17,6 +17,9 @@
 
 #include "CombatSystem.h"
 
+#include "GameMenu.h"
+#include "MenuRenderer.h"
+
 #ifdef _DEBUG
 #include "DebugWallTest.h"
 #include "DungeonDebugView.h"
@@ -64,6 +67,10 @@ private:
 	DungeonDebugView m_dungeonView;
 
 #endif
+
+private:
+    GameMenu m_menu;
+	MenuRenderer m_menuRenderer;
 
 private:
 	FloorRule m_floorRule;

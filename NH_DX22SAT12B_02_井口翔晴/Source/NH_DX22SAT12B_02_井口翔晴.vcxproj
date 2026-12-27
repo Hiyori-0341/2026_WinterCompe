@@ -173,6 +173,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="MenuRenderer.cpp" />
+    <ClCompile Include="MenuWindow.cpp" />
     <ClCompile Include="PCH.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
@@ -241,6 +244,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BossHealthInfo.h" />
+    <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="MenuRenderer.h" />
+    <ClInclude Include="MenuType.h" />
+    <ClInclude Include="MenuWindow.h" />
     <ClInclude Include="PCH.h" />
     <ClInclude Include="BossEnemy.h" />
     <ClInclude Include="BossSlime.h" />
