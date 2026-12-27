@@ -100,6 +100,11 @@ float Enemy::GetDropRate() const
 	return m_dropRate;
 }
 
+const Health& Enemy::GetHealth() const
+{
+	return m_health;
+}
+
 std::vector<ShotRequest> Enemy::TakeShots()
 {
 	std::vector<ShotRequest> shots;

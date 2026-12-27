@@ -205,6 +205,25 @@ std::vector<ShotRequest> EnemyManager::ConsumeShots()
 	return shots;
 }
 
+BossHealthInfo EnemyManager::GetBossHealthInfo() const
+{
+	BossHealthInfo info;
+
+	if (m_boss == nullptr || !m_boss->IsAlive())
+	{
+		return info;
+	}
+
+	const Health& health = m_boss->GetHealth();
+
+	info.visible = true;
+	info.current = health.Get();
+	info.maximum = health.GetMax();
+
+
+	return info;
+}
+
 void EnemyManager::RemoveDead()
 {
 	// 死んだ敵を削除する前にドロップの抽選を行う

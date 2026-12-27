@@ -569,6 +569,9 @@
     <ClInclude Include="CombatSystem.h">
       <Filter>GamePlay\Combat</Filter>
     </ClInclude>
+    <ClInclude Include="BossHealthInfo.h">
+      <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AimInput.cpp">
