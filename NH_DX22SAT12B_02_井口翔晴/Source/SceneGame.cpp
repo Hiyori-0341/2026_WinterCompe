@@ -42,6 +42,17 @@ SceneGame::SceneGame()
 
 	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
 
+
+    if (!m_menuRenderer.Init())
+    {
+        MessageBoxA(
+            nullptr,
+            "メニュー描画の初期化に失敗",
+            "Error",
+            MB_OK
+        );
+	}
+
     StartFloor(1);
 };
 
@@ -52,6 +63,28 @@ void SceneGame::Update()
 	const float dt = 1.0f / fFPS;
 
     auto& input = InputManager::Instance();
+
+
+	// メニューの更新処理
+    if (m_player.GetHealth().IsDead())
+    {
+        // 死亡時はメニューを開かない
+		m_menu.Close();
+	}
+    else if (m_menuRenderer.IsReady())
+    {
+		MenuInput menuInput;
+		menuInput.toggle    = input.IsTrigger(InputAction::Pause);
+		menuInput.up        = input.IsRepeat(InputAction::Up);
+		menuInput.down      = input.IsRepeat(InputAction::Down);
+		menuInput.cancel    = input.IsTrigger(InputAction::Cancel);
+
+        if (m_menu.Update(menuInput))
+        {
+            return;
+		}
+    }
+
 
     // タイトルに戻る処理
     if (input.IsTrigger(InputAction::Cancel)) {
@@ -220,6 +253,9 @@ void SceneGame::Draw()
 
     m_hud.Draw();
 	DrawGuideText();
+
+	// メニューの描画処理
+	m_menu.Draw(m_menuRenderer);
 }
 
 void SceneGame::StartFloor(int floor)
@@ -240,6 +276,8 @@ void SceneGame::StartRestFloor()
 
 void SceneGame::EnterArea(const FloorRule& rule)
 {
+	m_menu.Close();
+
     m_floorRule = rule;
 
 	m_stairsUnlocked =
