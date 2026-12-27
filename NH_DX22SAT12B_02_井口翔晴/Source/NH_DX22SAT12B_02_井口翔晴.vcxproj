@@ -266,7 +266,7 @@
     <ClInclude Include="EnemyManager.h" />
     <ClInclude Include="EnemyPathing.h" />
     <ClInclude Include="EnemyShooter.h" />
-    <ClInclude Include="EnemyShot.h" />
+    <ClInclude Include="ShotRequest.h" />
     <ClInclude Include="FloorRule.h" />
     <ClInclude Include="FloorWorld.h" />
     <ClInclude Include="FontManager.h" />

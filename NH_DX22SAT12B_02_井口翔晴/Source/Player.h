@@ -2,9 +2,10 @@
 #include "Transform.h"
 #include "ModelRenderer.h"
 #include  "Health.h"
+#include "ShotRequest.h"
+#include <vector>
 
 class Camera;
-class BulletManager;
 
 class Player
 {
@@ -15,7 +16,7 @@ public:
 	bool Init();
 	void Update(float deltaTime);
 	void UpdateAim(const Camera& camera);
-	void UpdateFire(float deltaTime, BulletManager& bullets);
+	void UpdateFire(float deltaTime);
 
 	void Draw(const Camera& camera);
 #ifdef _DEBUG
@@ -29,9 +30,14 @@ public:
 
 	void SetPosition(const DirectX::XMFLOAT3& pos);
 
+	std::vector<ShotRequest> TakeShots();
+	void ClearShotRequests();
+
 private:
 	Transform m_transform;
 	ModelRenderer m_renderer;
+
+	std::vector<ShotRequest> m_pendingShots;
 
 	float m_moveSpeed;
 

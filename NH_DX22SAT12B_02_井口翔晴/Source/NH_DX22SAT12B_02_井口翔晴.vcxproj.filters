@@ -321,6 +321,9 @@
     <ClCompile Include="BossEnemy.cpp">
       <Filter>GamePlay\Enemy\BossEnemy</Filter>
     </ClCompile>
+    <ClCompile Include="BossSlime.cpp" />
+    <ClCompile Include="BossSlimeData.cpp" />
+    <ClCompile Include="CombatSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -524,9 +527,6 @@
     <ClInclude Include="EnemyPathing.h">
       <Filter>GamePlay\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="EnemyShot.h">
-      <Filter>GamePlay\Enemy</Filter>
-    </ClInclude>
     <ClInclude Include="FloorWorld.h">
       <Filter>GamePlay\Floor</Filter>
     </ClInclude>
@@ -547,6 +547,12 @@
     </ClInclude>
     <ClInclude Include="BossEnemy.h">
       <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="BossSlime.h" />
+    <ClInclude Include="BossSlimeData.h" />
+    <ClInclude Include="CombatSystem.h" />
+    <ClInclude Include="ShotRequest.h">
+      <Filter>GamePlay\Bullet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

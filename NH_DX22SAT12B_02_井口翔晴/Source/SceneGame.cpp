@@ -40,6 +40,8 @@ SceneGame::SceneGame()
         );
     }
 
+	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
+
     StartFloor(1);
 };
 
@@ -63,7 +65,7 @@ void SceneGame::Update()
         constexpr float GAMEOVER_DELAY = 1.0f;
 
         m_deadTimer += dt;
-        m_bullets.Update(dt);
+        m_playerBullets.Update(dt);
         m_hud.Update(dt, m_player.GetHealth(),
             m_run.floor, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
 
@@ -76,13 +78,15 @@ void SceneGame::Update()
         return;
     }
 
-    // プレイヤーの更新処理
-    m_player.Update(dt);
-
+#ifdef _DEBUG
     if (input.IsTrigger(InputAction::Reset))
     {
         m_player.SetPosition(m_floorWorld.GetStartPosition());
     }
+#endif
+
+    // プレイヤーの更新処理
+    m_player.Update(dt);
 
     // 壁の外に押し出す
     m_player.SetPosition(
@@ -101,8 +105,7 @@ void SceneGame::Update()
 
 	// プレイヤーの照準更新
 	m_player.UpdateAim(m_camera);
-    m_player.UpdateFire(dt,m_bullets);
-	m_bullets.Update(dt);
+    m_player.UpdateFire(dt);
 
     // 敵の更新
     m_enemies.Update(
@@ -110,15 +113,34 @@ void SceneGame::Update()
         m_player.GetTransform().GetPos(),
         m_floorWorld.GetMap());
 
+
+    // プレイヤーの発射依頼を管理クラスにわたす
+    for (const auto& shot : m_player.TakeShots())
+    {
+        m_playerBullets.Spawn(shot);
+	}
+
+	// 敵の発射依頼を管理クラスにわたす
+    for (const auto& shot : m_enemies.ConsumeShots())
+    {
+        m_enemyBullets.Spawn(shot);
+    }
+
+    // 生成された弾の更新
+	m_playerBullets.Update(dt);
+	m_enemyBullets.Update(dt);
+
+
     // 戦闘処理
     const CombatResult combatResult =
         m_combat.Resolve(
             m_player,
             m_floorWorld.GetMap(),
             m_enemies.GetEnemies(),
-            m_bullets.GetBullets(),
-            m_enemies.GetEnemyBullets());
+            m_playerBullets.GetBullets(),
+            m_enemyBullets.GetBullets());
 
+	// プレイヤーがダメージを受けた場合、HUDに通知する
     if (combatResult.playerDamaged)
     {
         m_hud.OnPlayerHit();
@@ -184,7 +206,8 @@ void SceneGame::Draw()
     m_drops.Draw(m_camera);
 
 	// 弾の描画処理
-	m_bullets.Draw(m_camera);
+	m_playerBullets.Draw(m_camera);
+	m_enemyBullets.Draw(m_camera);
 
 #ifdef _DEBUG
     // デバッグ描画
@@ -226,7 +249,10 @@ void SceneGame::EnterArea(const FloorRule& rule)
         m_run.GetSeed(m_run.floor);
 
     // 前エリアに存在するオブジェクトをクリア
-	m_bullets.Clear();
+	m_player.ClearShotRequests();
+
+	m_playerBullets.Clear();
+	m_enemyBullets.Clear();
 	m_enemies.Clear();
 	m_drops.Clear();
 

@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include "Bullet.h"
-#include "EnemyShot.h"
+#include "ShotRequest.h"
 
 class Camera;
 

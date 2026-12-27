@@ -4,6 +4,7 @@
 #include "DungeonCollision.h"
 #include "Geometory.h"
 #include "DirectX.h"
+#include "Player.h"
 
 Enemy::Enemy(const DirectX::XMFLOAT3& pos, const EnemyData& data)
 	: m_pos(pos)
