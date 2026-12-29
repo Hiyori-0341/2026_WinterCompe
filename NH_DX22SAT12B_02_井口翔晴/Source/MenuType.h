@@ -5,6 +5,7 @@ enum class MenuPage
 	Main,
 	Inventory,
 	Options,
+	ItemAction,
 	Exit,
 };
 

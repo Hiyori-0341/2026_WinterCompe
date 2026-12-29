@@ -5,6 +5,7 @@
 #include "DungeonCollision.h"
 #include "TextRenderer.h"
 #include "TextStyle.h"
+#include "ConsumableFactory.h"
 
 #ifdef _DEBUG
 #include "imgui.h"
@@ -53,6 +54,11 @@ SceneGame::SceneGame()
         );
 	}
 
+#ifdef _DEBUG
+    m_run.inventory.AddConsumable(
+        ConsumableID::HealingPotion, 3);
+#endif
+
     StartFloor(1);
 };
 
@@ -83,10 +89,65 @@ void SceneGame::Update()
 		menuInput.right     = input.IsRepeat(InputAction::Right);
 
 
-        if (m_menu.Update(menuInput, m_run.inventory))
+        const bool menuHandled =
+            m_menu.Update(menuInput, m_run.inventory);
+
+        // returnする前に、操作依頼を処理する
+        if (const auto request = m_menu.ConsumeItemAction())
+        {
+            auto& inventory = m_run.inventory;
+
+            if (request->action == ItemAction::Discard)
+			{   // 捨てる場合は、持ち物から減らす
+                if (const auto* material =
+                    std::get_if<MaterialID>(&request->item))
+                {
+                    inventory.RemoveMaterial(*material, 1);
+                }
+                else if (const auto* consumable =
+                    std::get_if<ConsumableID>(&request->item))
+                {
+                    inventory.RemoveConsumable(*consumable, 1);
+                }
+            }
+            else if (request->action == ItemAction::Use)
+			{   // 使う場合は、消耗品を使用する
+                const auto* id =
+                    std::get_if<ConsumableID>(&request->item);
+
+                if (id && inventory.GetConsumableCount(*id) > 0)
+                {
+                    auto item = ConsumableFactory::Create(*id);
+
+                    if (item)
+                    {
+                        ConsumableUseContext context{
+                            m_player.GetHealth()
+                        };
+
+                        if (item->Use(context))
+                        {
+                            inventory.RemoveConsumable(*id, 1);
+                        }
+                    }
+                }
+            }
+
+            // 使用・破棄の結果を持ち物一覧に反映する
+            m_menu.FinishItemAction(inventory);
+
+            // メニュー中はゲーム更新が止まるため、
+            // HP表示もここで更新する
+            m_hud.Update(
+                0.0f,
+                m_player.GetHealth(),
+                m_run.floor);
+        }
+
+        if (menuHandled)
         {
             return;
-		}
+        }
     }
 
 

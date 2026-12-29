@@ -50,7 +50,7 @@ int MenuWindow::GetSelectedIndex() const
 	return m_selectedIndex;
 }
 
-void MenuWindow::Draw(MenuRenderer& renderer) const
+void MenuWindow::Draw(MenuRenderer& renderer, bool showCursor) const
 {
 	const int count = static_cast<int>(std::size(ENTRIES));
 	const float footerY = PANEL_Y + FIRST_ROW_Y + count * ROW_HEIGHT + 4.0f;
@@ -63,7 +63,7 @@ void MenuWindow::Draw(MenuRenderer& renderer) const
 	for (int i = 0; i < count; ++i)
 	{
 		const float y = PANEL_Y + FIRST_ROW_Y + i * ROW_HEIGHT;
-		if (i == m_selectedIndex)
+		if (i == m_selectedIndex && showCursor)
 		{
 			renderer.DrawCursor({ PANEL_X + 8.0f, y + 4.0f, 16.0f, 16.0f});
 		}

@@ -10,7 +10,7 @@ public:
 	void MoveSelection(int direction);
 	MenuPage GetSelectedPage() const;
 	int GetSelectedIndex() const;
-	void Draw(MenuRenderer& renderer) const;
+	void Draw(MenuRenderer& renderer, bool showCursor = true) const;
 
 private:
 	int m_selectedIndex = 0;

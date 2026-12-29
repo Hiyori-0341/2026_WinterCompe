@@ -173,8 +173,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ConsumableData.cpp" />
+    <ClCompile Include="ConsumableFactory.cpp" />
     <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="HealingPotion.cpp" />
     <ClCompile Include="InventoryWindow.cpp" />
+    <ClCompile Include="ItemActionWindow.cpp" />
     <ClCompile Include="MenuRenderer.cpp" />
     <ClCompile Include="MenuWindow.cpp" />
     <ClCompile Include="PCH.cpp">
@@ -245,8 +249,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BossHealthInfo.h" />
+    <ClInclude Include="ConsumableData.h" />
+    <ClInclude Include="ConsumableFactory.h" />
+    <ClInclude Include="ConsumableItem.h" />
     <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="HealingPotion.h" />
+    <ClInclude Include="InventoryItem.h" />
     <ClInclude Include="InventoryWindow.h" />
+    <ClInclude Include="ItemActionWindow.h" />
     <ClInclude Include="MenuRenderer.h" />
     <ClInclude Include="MenuType.h" />
     <ClInclude Include="MenuWindow.h" />

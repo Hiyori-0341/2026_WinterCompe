@@ -1,5 +1,6 @@
 #include "GameMenu.h"
 #include "MenuRenderer.h"
+#include "ConsumableFactory.h"
 
 bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 {
@@ -25,6 +26,12 @@ bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 	// キャンセルでは１つ前のページに戻る
 	if (input.cancel)
 	{
+		if (m_pages.back() == MenuPage::ItemAction)
+		{
+			m_actionTarget.reset();
+			m_pendingItemAction.reset();
+		}
+
 		if (m_pages.size() > 1)
 		{
 			m_pages.pop_back();
@@ -64,10 +71,70 @@ bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 	}
 	else if (current == MenuPage::Inventory)
 	{
+		if (input.decide)
+		{
+			const auto selected =
+				m_inventoryWindow.GetSelectedItem();
+
+			if (selected)
+			{
+				m_actionTarget = selected;
+
+				const bool canUse =
+					std::holds_alternative<ConsumableID>(*selected);
+
+				m_actionWindow.Open(canUse);
+				m_pages.push_back(MenuPage::ItemAction);
+			}
+
+			return true;
+		}
+
 		if (input.left != input.right)
 		{
 			m_inventoryWindow.ChangePage(
 				input.left ? -1 : 1);
+
+			// 同じフレームに上下移動も実行しない
+			return true;
+		}
+
+		if (input.up != input.down)
+		{
+			m_inventoryWindow.MoveSelection(
+				input.up ? -1 : 1);
+		}
+	}
+	else if (current == MenuPage::ItemAction)
+	{
+		if (input.decide)
+		{
+			const ItemAction action =
+				m_actionWindow.GetSelectedAction();
+
+			if (action == ItemAction::Back)
+			{
+				m_pages.pop_back();
+				m_actionTarget.reset();
+			}
+			else if (
+				m_actionTarget &&
+				(action == ItemAction::Use ||
+					action == ItemAction::Discard))
+			{
+				m_pendingItemAction = ItemActionRequest{
+					action,
+					*m_actionTarget
+				};
+			}
+
+			return true;
+		}
+
+		if (input.up != input.down)
+		{
+			m_actionWindow.MoveSelection(
+				input.up ? -1 : 1);
 		}
 	}
 
@@ -78,6 +145,8 @@ bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 void GameMenu::Close()
 {
 	m_pages.clear();
+	m_actionTarget.reset();
+	m_pendingItemAction.reset();
 }
 
 bool GameMenu::IsOpen() const
@@ -89,17 +158,54 @@ void GameMenu::Draw(MenuRenderer& renderer) const
 {
 	if (!IsOpen() || !renderer.IsReady()) return;
 
+	const MenuPage current = m_pages.back();
+
+
 	// 左側にメインメニューを残す
-	m_window.Draw(renderer);
+	m_window.Draw(
+		renderer, 
+		m_pages.back() == MenuPage::Main);
 
 	// 選択したウィンドウを後から描画する
-	if (m_pages.back() == MenuPage::Inventory)
+	if (current == MenuPage::Inventory ||
+		current == MenuPage::ItemAction)
 	{
-		m_inventoryWindow.Draw(renderer);
+		m_inventoryWindow.Draw(
+			renderer,
+			current == MenuPage::Inventory);
+	}
+
+	if (current == MenuPage::ItemAction)
+	{
+		m_actionWindow.Draw(renderer);
 	}
 }
  
 MenuPage GameMenu::GetSelectedPage() const
 {
 	return m_window.GetSelectedPage();
+}
+
+std::optional<ItemActionRequest>
+GameMenu::ConsumeItemAction()
+{
+	auto request = m_pendingItemAction;
+	m_pendingItemAction.reset();
+
+	return request;
+}
+
+void GameMenu::FinishItemAction(const Inventory& inventory)
+{
+	m_pendingItemAction.reset();
+	m_actionTarget.reset();
+
+	if (!IsOpen() ||
+		m_pages.back() != MenuPage::ItemAction)
+	{
+		return;
+	}
+
+	m_pages.pop_back();
+	m_inventoryWindow.Refresh(inventory);
 }

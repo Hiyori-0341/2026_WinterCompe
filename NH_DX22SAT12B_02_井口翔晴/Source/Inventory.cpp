@@ -10,6 +10,25 @@ void Inventory::AddMaterial(MaterialID id, int count)
 	m_materials[static_cast<size_t>(id)] += count;
 }
 
+bool Inventory::RemoveMaterial(MaterialID id, int count)
+{
+    const auto index =
+        static_cast<std::size_t>(id);
+
+    if (index >= m_materials.size() || count <= 0)
+    {
+        return false;
+    }
+
+    if (m_materials[index] < count)
+    {
+        return false;
+    }
+
+    m_materials[index] -= count;
+    return true;
+}
+
 int Inventory::GetMaterialCount(MaterialID id) const
 {
 	const auto index = static_cast<std::size_t>(id);
@@ -24,4 +43,47 @@ int Inventory::GetMaterialCount(MaterialID id) const
 void Inventory::Clear()
 {
 	m_materials.fill(0);
+	m_consumables.fill(0);
+}
+
+void Inventory::AddConsumable(ConsumableID id, int count)
+{
+    const auto index = static_cast<std::size_t>(id);
+
+    if (index >= m_consumables.size() || count <= 0)
+    {
+        return;
+    }
+
+    m_consumables[index] += count;
+}
+
+bool Inventory::RemoveConsumable(ConsumableID id, int count)
+{
+    const auto index = static_cast<std::size_t>(id);
+
+    if (index >= m_consumables.size() || count <= 0)
+    {
+        return false;
+    }
+
+    if (m_consumables[index] < count)
+    {
+        return false;
+    }
+
+    m_consumables[index] -= count;
+    return true;
+}
+
+int Inventory::GetConsumableCount(ConsumableID id) const
+{
+    const auto index = static_cast<std::size_t>(id);
+
+    if (index >= m_consumables.size())
+    {
+        return 0;
+    }
+
+    return m_consumables[index];
 }

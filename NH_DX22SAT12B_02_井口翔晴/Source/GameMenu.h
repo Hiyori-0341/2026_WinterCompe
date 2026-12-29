@@ -1,9 +1,17 @@
 #pragma once
+#include <optional>
 #include "MenuType.h"
 #include "MenuWindow.h"
 #include "InventoryWindow.h"
+#include "ItemActionWindow.h"
 
 class MenuRenderer;
+
+struct ItemActionRequest
+{
+	ItemAction action;
+	InventoryItem item;
+};
 
 class GameMenu
 {
@@ -18,9 +26,16 @@ public:
 	MenuPage GetSelectedPage() const;
 	void Draw(MenuRenderer& renderer) const;
 
+	std::optional<ItemActionRequest> ConsumeItemAction();
+
+	void FinishItemAction(const Inventory& inventory);
+
 private:
 	MenuWindow m_window;
 	InventoryWindow m_inventoryWindow;
+	ItemActionWindow m_actionWindow;
 
+	std::optional<InventoryItem> m_actionTarget;
+	std::optional<ItemActionRequest> m_pendingItemAction;
 	std::vector<MenuPage> m_pages;
 };
