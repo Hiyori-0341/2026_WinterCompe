@@ -18,44 +18,82 @@ void DropManager::Clear()
     m_items.clear();
 }
 
-void DropManager::Spawn(const std::vector<DropRequest>& requests)
+void DropManager::Spawn(
+    const std::vector<DropRequest>& requests)
 {
     for (const auto& request : requests)
     {
-        DropItem item{};
-        item.material = request.material;
-        item.pos = DirectX::XMFLOAT3(
+        DropItem drop{};
+
+        drop.item = request.item;
+
+        drop.pos = {
             request.pos.x,
             DROP_HEIGHT,
-            request.pos.z);
+            request.pos.z
+        };
 
-        item.age = 0.0f;
+        drop.age = 0.0f;
 
-        m_items.push_back(item);
+        m_items.push_back(drop);
     }
 }
 
-void DropManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, float playerRadius, Inventory& inventory)
+void DropManager::Update(
+    float deltaTime,
+    const DirectX::XMFLOAT3& playerPos,
+    float playerRadius,
+    Inventory& inventory)
 {
-    // åoâﬂéûä‘ÇêiÇﬂÇÈ
-    for (auto& item : m_items)
+    for (auto& drop : m_items)
     {
-        item.age += deltaTime;
+        drop.age += deltaTime;
     }
 
-    const float pickupRadius = ITEM_RADIUS + playerRadius;
-    const float pickupRadiusSq = pickupRadius * pickupRadius;
+    const float pickupRadius =
+        ITEM_RADIUS + playerRadius;
 
-    // trueÇï‘ÇµÇΩëfçﬁÇ™çÌèúëÃëÄÇ…Ç»ÇÈ
-    const auto pickup = [&](const DropItem& item)
+    const float pickupRadiusSq =
+        pickupRadius * pickupRadius;
+
+    const auto pickup = [&](const DropItem& drop)
         {
-            const float dx = item.pos.x - playerPos.x;
-            const float dz = item.pos.z - playerPos.z;
-            const float distanceSq = dx * dx + dz * dz;
+            const float dx =
+                drop.pos.x - playerPos.x;
 
-            if (distanceSq <= pickupRadiusSq)
+            const float dz =
+                drop.pos.z - playerPos.z;
+
+            if (dx * dx + dz * dz > pickupRadiusSq)
             {
-                inventory.AddMaterial(item.material, 1);
+                return false;
+            }
+
+            if (const auto* material =
+                std::get_if<MaterialID>(&drop.item))
+            {
+                const auto index =
+                    static_cast<std::size_t>(*material);
+
+                if (index >=
+                    static_cast<std::size_t>(MaterialID::Count))
+                {
+                    return false;
+                }
+
+                inventory.AddMaterial(*material, 1);
+                return true;
+            }
+
+            if (const auto* consumable =
+                std::get_if<ConsumableID>(&drop.item))
+            {
+                if (!FindConsumableData(*consumable))
+                {
+                    return false;
+                }
+
+                inventory.AddConsumable(*consumable, 1);
                 return true;
             }
 
@@ -63,10 +101,12 @@ void DropManager::Update(float deltaTime, const DirectX::XMFLOAT3& playerPos, fl
         };
 
     m_items.erase(
-        std::remove_if(m_items.begin(), m_items.end(), pickup),
+        std::remove_if(
+            m_items.begin(),
+            m_items.end(),
+            pickup),
         m_items.end());
 }
-
 void DropManager::Draw(const Camera& camera)const
 {
     Geometory::SetView(camera.GetViewMatrix());

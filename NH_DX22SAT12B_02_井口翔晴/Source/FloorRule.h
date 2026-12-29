@@ -12,6 +12,9 @@ struct FloorRule
 
 	bool canReturn = false;
 	bool requiredAdvanceConfirm = false;
+
+	// 床に配置するアイテムの数
+	int floorItemCount = 0;
 };
 
 FloorRule MakeFloorRule(FloorType type);

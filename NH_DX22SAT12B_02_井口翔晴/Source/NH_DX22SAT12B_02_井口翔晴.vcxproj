@@ -175,6 +175,7 @@
   <ItemGroup>
     <ClCompile Include="ConsumableData.cpp" />
     <ClCompile Include="ConsumableFactory.cpp" />
+    <ClCompile Include="FloorItemGenerator.cpp" />
     <ClCompile Include="GameMenu.cpp" />
     <ClCompile Include="HealingPotion.cpp" />
     <ClCompile Include="InventoryWindow.cpp" />
@@ -252,6 +253,7 @@
     <ClInclude Include="ConsumableData.h" />
     <ClInclude Include="ConsumableFactory.h" />
     <ClInclude Include="ConsumableItem.h" />
+    <ClInclude Include="FloorItemGenerator.h" />
     <ClInclude Include="GameMenu.h" />
     <ClInclude Include="HealingPotion.h" />
     <ClInclude Include="InventoryItem.h" />
