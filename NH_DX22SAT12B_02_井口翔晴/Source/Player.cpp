@@ -55,33 +55,28 @@ void Player::Update(float deltaTime)
 		});
 }
 
-void Player::UpdateAim(const Camera& camera)
+void Player::UpdateAim(
+	const DirectX::XMFLOAT3& target)
 {
-	const AimInput& aim = InputManager::Instance().GetAimInput();
-
-	if (!aim.valid) return;
-
-	DirectX::XMFLOAT3 target{};
-
-	// 現在の床の高さY = 0
-	if (!camera.ScreenToGround(
-		aim.pos, aim.vpSize, 0.0f, target))	return;
-
 	const auto playerPos = m_transform.GetPos();
 
 	const float dx = target.x - playerPos.x;
 	const float dz = target.z - playerPos.z;
 
-	// プレイヤーと照準が重なる場合は向きを維持する
-	if (dx * dx + dz * dz < 0.0001f) return;
+	// 中心では最後の向きを維持する
+	if (dx * dx + dz * dz < 0.0001f)
+	{
+		return;
+	}
 
-	// モデルの正面を+Zとして、Y軸の角度を計算する
 	m_aimYaw = std::atan2(dx, dz);
+
 	m_transform.SetRotation(
 		0.0f,
 		m_aimYaw + m_modelYawOffset,
 		0.0f);
 }
+
 
 void Player::UpdateFire(float deltaTime)
 {

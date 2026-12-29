@@ -27,6 +27,15 @@ HRESULT InputManager::Init()
         return result;
     }
 
+    if (!m_rawMouse.Init(m_window))
+    {
+        m_controller.UnInit();
+        m_keyboard.UninitInput();
+        return E_FAIL;
+    }
+
+    m_aimSample = {};
+
     m_aimCursor.Reset();
     m_initialized = true;
     return S_OK;
@@ -38,6 +47,9 @@ void InputManager::UnInit()
     {
         return;
     }
+
+    m_rawMouse.UnInit();
+    m_aimSample = {};
 
     m_controller.UnInit();
     m_keyboard.UninitInput();
@@ -330,6 +342,18 @@ void InputManager::UpdateAim(float deltaTime)
 		}
     }
 
+    // フォーカスやウィンドウ位置の変化を反映する
+    m_rawMouse.SetCaptured(m_rawMouse.IsCaptured());
+
+    const auto mouseDelta = m_rawMouse.TakeDelta();
+
+    if (sample.active)
+    {
+        sample.mouseDelta = mouseDelta;
+    }
+
+    m_aimSample = sample;
+
     // 非アクティブ状態の時も渡して、古い標準を無効にする
 	m_aimCursor.Update(sample, deltaTime);
 }
@@ -350,3 +374,23 @@ int InputManager::GetDebugBinding(DebugKey debug) const
 }
 
 #endif
+
+const AimSample& InputManager::GetAimSample() const
+{
+	return m_aimSample;
+}
+
+void InputManager::HandleRawMouseInput(LPARAM lParam)
+{
+	m_rawMouse.HandleInput(lParam);
+}
+
+void InputManager::SetGamePlayMouseMode(bool enabled)
+{
+	m_rawMouse.SetCaptured(enabled);
+}
+
+bool InputManager::IsGamePlayMouseMode() const
+{
+	return m_rawMouse.IsCaptured();
+}

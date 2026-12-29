@@ -3,6 +3,7 @@
 #include "AimInput.h"
 #include "InputKeyboard.h"
 #include "InputController.h"
+#include "RowMouseInput.h"
 
 // 入力デバイスの更新と操作の割り当てをまとめる。音声は管理しない。
 class InputManager
@@ -78,4 +79,15 @@ private:
     // 動作状態
     HWND m_window = nullptr;
     bool m_initialized = false;
+
+private:
+    RowMouseInput m_rawMouse;
+	AimSample m_aimSample;
+
+public:
+    const AimSample& GetAimSample() const;
+	void HandleRawMouseInput(LPARAM lParam);
+	void SetGamePlayMouseMode(bool enabled);
+	bool IsGamePlayMouseMode() const;
+
 };

@@ -1,6 +1,7 @@
 #include <windows.h>
 #include "Defines.h"
 #include "Main.h"
+#include "InputManager.h"
 #include "ImGui/backends/imgui_impl_win32.h"
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 #include <stdio.h>
@@ -111,14 +112,51 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 }
 
 // ウィンドウプロシージャ
-LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT CALLBACK WndProc(
+	HWND hWnd,
+	UINT message,
+	WPARAM wParam,
+	LPARAM lParam)
 {
-	if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam)) return 1;
-    switch (message)
+	auto& input = InputManager::Instance();
+
+	// ImGuiが処理を打ち切る前に受け取る
+	if (message == WM_INPUT)
+	{
+		input.HandleRawMouseInput(lParam);
+
+		return DefWindowProc(
+			hWnd, message, wParam, lParam);
+	}
+
+	if (message == WM_KILLFOCUS)
+	{
+		// 別のウィンドウへ移ったらマウス制限を解除
+		input.SetGamePlayMouseMode(false);
+	}
+
+	if (message == WM_SETCURSOR &&
+		LOWORD(lParam) == HTCLIENT &&
+		input.IsGamePlayMouseMode())
+	{
+		// ゲーム中は自前の照準だけ表示する
+		SetCursor(nullptr);
+		return TRUE;
+	}
+
+	if (ImGui_ImplWin32_WndProcHandler(
+		hWnd, message, wParam, lParam))
+	{
+		return 1;
+	}
+
+	switch (message)
 	{
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
 	}
-	return DefWindowProc(hWnd, message, wParam, lParam);
+
+	return DefWindowProc(
+		hWnd, message, wParam, lParam);
 }

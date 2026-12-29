@@ -27,6 +27,7 @@ struct AimSample
 	DirectX::XMFLOAT2 mousePos{ 0.0f, 0.0f };
 	DirectX::XMFLOAT2 rightStick{ 0.0f, 0.0f };
 	DirectX::XMFLOAT2 vpSize{ 0.0f, 0.0f };
+	DirectX::XMFLOAT2 mouseDelta{ 0.0f, 0.0f };
 
 	bool active = false;
 	bool mouseValid = false;

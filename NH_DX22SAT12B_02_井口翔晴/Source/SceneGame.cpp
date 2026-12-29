@@ -63,7 +63,10 @@ SceneGame::SceneGame()
     StartFloor(1);
 };
 
-SceneGame::~SceneGame() = default;
+SceneGame::~SceneGame()
+{
+	InputManager::Instance().SetGamePlayMouseMode(false);
+}
 
 void SceneGame::Update()
 {
@@ -77,6 +80,9 @@ void SceneGame::Update()
     {
         // 死亡時はメニューを開かない
 		m_menu.Close();
+		input.SetGamePlayMouseMode(false);
+		m_playerInput.Reset();
+
 	}
     else if (m_menuRenderer.IsReady())
     {
@@ -147,6 +153,8 @@ void SceneGame::Update()
 
         if (menuHandled)
         {
+            input.SetGamePlayMouseMode(false);
+            m_playerInput.Reset();
             return;
         }
     }
@@ -185,6 +193,9 @@ void SceneGame::Update()
     }
 #endif
 
+	// ゲームプレイ中は、マウスカーソルを非表示にして、照準操作を有効にする
+    input.SetGamePlayMouseMode(true);
+
     // プレイヤーの更新処理
     m_player.Update(dt);
 
@@ -204,7 +215,18 @@ void SceneGame::Update()
     m_camera.Update();
 
 	// プレイヤーの照準更新
-	m_player.UpdateAim(m_camera);
+    m_playerInput.Update(
+        input.GetAimSample(),
+        m_camera,
+        m_player.GetTransform().GetPos(),
+        dt);
+
+    if (m_playerInput.IsValid())
+    {
+        m_player.UpdateAim(
+            m_playerInput.GetTarget());
+    }
+
     m_player.UpdateFire(dt);
 
     // 敵の更新
@@ -316,6 +338,9 @@ void SceneGame::Draw()
     m_player.DrawDebug(m_camera);
 #endif
 
+    m_playerInput.Draw(
+        m_camera,
+        m_player.GetTransform().GetPos());
 
     m_hud.Draw();
 	DrawGuideText();
@@ -342,6 +367,7 @@ void SceneGame::StartRestFloor()
 
 void SceneGame::EnterArea(const FloorRule& rule)
 {
+    m_playerInput.Reset();
 	m_menu.Close();
 
     m_floorRule = rule;

@@ -15,7 +15,7 @@ public:
 
 	bool Init();
 	void Update(float deltaTime);
-	void UpdateAim(const Camera& camera);
+	void UpdateAim(const DirectX::XMFLOAT3& target);
 	void UpdateFire(float deltaTime);
 
 	void Draw(const Camera& camera);

@@ -4,6 +4,7 @@
 #include "GameCamera.h"
 #include "Ground.h"
 #include "Player.h"
+#include "PlayerInput.h"
 #include "BulletManager.h"
 #include "GameHUD.h"
 #include "DungeonMap.h"
@@ -50,6 +51,7 @@ private:
     float m_deadTimer = 0.0f;
 private:
     Player m_player;
+	PlayerInput m_playerInput;
     Ground m_ground;
     EnemyManager m_enemies;
     DropManager m_drops;
