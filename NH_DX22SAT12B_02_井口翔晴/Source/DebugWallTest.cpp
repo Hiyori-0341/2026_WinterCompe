@@ -12,8 +12,8 @@
 namespace
 {
 	// 見え方を計算するための仮の値。モデルの大きさに合わせて調整する
-	constexpr float kPlayerHeight = 1.0f;	// プレイヤーの高さ(m)
-	constexpr float kPlayerRadius = 0.5f;	// 壁に接したときの、壁からプレイヤーの中心までの距離(m)
+	constexpr float PLAYER_HEIGHT = 1.0f;	// プレイヤーの高さ(m)
+	constexpr float PLAYER_RADIUS = 0.5f;	// 壁に接したときの、壁からプレイヤーの中心までの距離(m)
 
 	float Clamp01(float v)
 	{
@@ -115,13 +115,13 @@ void DebugWallTest::Update(GameCamera& camera)
 		const float hiddenRange = m_wallHeight / tanPitch;
 
 		// プレイヤーが壁のすぐ奥に立ったとき、どの高さより下が隠れるか
-		const float hiddenBelow = m_wallHeight - kPlayerRadius * tanPitch;
-		const float visibleRatio = Clamp01(1.0f - hiddenBelow / kPlayerHeight);
+		const float hiddenBelow = m_wallHeight - PLAYER_RADIUS * tanPitch;
+		const float visibleRatio = Clamp01(1.0f - hiddenBelow / PLAYER_HEIGHT);
 
 		ImGui::Separator();
 		ImGui::Text("Ground hidden behind a wall: %.2f m", hiddenRange);
 		ImGui::Text("Player (%.1f m tall) next to a wall: %.0f%% visible",
-			kPlayerHeight, visibleRatio * 100.0f);
+			PLAYER_HEIGHT, visibleRatio * 100.0f);
 
 		ImGui::End();
 	}
