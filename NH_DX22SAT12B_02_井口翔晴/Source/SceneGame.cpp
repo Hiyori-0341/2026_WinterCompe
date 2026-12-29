@@ -6,6 +6,7 @@
 #include "TextRenderer.h"
 #include "TextStyle.h"
 #include "ConsumableFactory.h"
+#include "FloorItemGenerator.h"
 
 #ifdef _DEBUG
 #include "imgui.h"
@@ -55,8 +56,8 @@ SceneGame::SceneGame()
 	}
 
 #ifdef _DEBUG
-    m_run.inventory.AddConsumable(
-        ConsumableID::HealingPotion, 3);
+    //m_run.inventory.AddConsumable(
+    //    ConsumableID::HealingPotion, 3);
 #endif
 
     StartFloor(1);
@@ -369,6 +370,16 @@ void SceneGame::EnterArea(const FloorRule& rule)
 	m_player.SetPosition(m_floorWorld.GetStartPosition());
 
 	const auto& map = m_floorWorld.GetMap();
+
+	// フロアアイテムの生成
+    const auto floorItems = FloorItemGenerator::Generate(
+		map,
+        m_floorRule.floorItemCount,
+        seed);
+
+
+    // 地面のアイテムとして登録する
+	m_drops.Spawn(floorItems);
 
     // 通常敵の生成
     if (m_floorRule.spawnNormalEnemies)

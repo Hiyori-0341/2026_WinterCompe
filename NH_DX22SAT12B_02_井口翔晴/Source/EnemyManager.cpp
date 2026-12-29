@@ -242,7 +242,7 @@ void EnemyManager::RemoveDead()
 			{
 				m_pendingDrops.push_back({
 					enemy->GetPos(),
-					enemy->GetDropMaterial()
+					InventoryItem{ enemy->GetDropMaterial() }
 					});
 			}
 		}
