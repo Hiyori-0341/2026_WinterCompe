@@ -13,8 +13,10 @@ namespace
 
 	const Entry ENTRIES[] = 
 	{
+		{ u8"メイン", MenuPage::Main },
 		{ u8"インベントリ", MenuPage::Inventory },
 		{ u8"オプション", MenuPage::Options },
+		{ u8"終了", MenuPage::Exit },
 	};
 
 	constexpr float PANEL_X		=  40.0f;

@@ -74,12 +74,16 @@ void SceneGame::Update()
     else if (m_menuRenderer.IsReady())
     {
 		MenuInput menuInput;
+        menuInput.cancel    = input.IsTrigger(InputAction::Cancel);
+        menuInput.decide    = input.IsTrigger(InputAction::Decide);
 		menuInput.toggle    = input.IsTrigger(InputAction::Pause);
 		menuInput.up        = input.IsRepeat(InputAction::Up);
 		menuInput.down      = input.IsRepeat(InputAction::Down);
-		menuInput.cancel    = input.IsTrigger(InputAction::Cancel);
+		menuInput.left      = input.IsRepeat(InputAction::Left);
+		menuInput.right     = input.IsRepeat(InputAction::Right);
 
-        if (m_menu.Update(menuInput))
+
+        if (m_menu.Update(menuInput, m_run.inventory))
         {
             return;
 		}

@@ -333,6 +333,18 @@
     <ClCompile Include="CombatSystem.cpp">
       <Filter>GamePlay\Combat</Filter>
     </ClCompile>
+    <ClCompile Include="InventoryWindow.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="GameMenu.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuRenderer.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuWindow.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -571,6 +583,21 @@
     </ClInclude>
     <ClInclude Include="BossHealthInfo.h">
       <Filter>GamePlay\Enemy\BossEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryWindow.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="GameMenu.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuRenderer.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuType.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuWindow.h">
+      <Filter>UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
