@@ -4,14 +4,15 @@
 #include "DropItem.h"
 
 class DungeonMap;
+struct FloorRule;
 
 class FloorItemGenerator
 {
 public:
-	static std::vector<DropRequest> Generate(
-		const DungeonMap& map,
-		int itemCount,
-		unsigned int seed);
-
+    static bool Generate(
+        const DungeonMap& map,
+        const FloorRule& rule,
+        unsigned int seed,
+        const std::vector<DirectX::XMFLOAT3>& blockedPositions,
+        std::vector<DropRequest>& output);
 };
-

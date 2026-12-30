@@ -17,7 +17,6 @@ Player::Player()
 	, m_aimYaw(0.0f)
 	, m_modelYawOffset(0.0f)
 	, m_fireTimer(0.0f)
-	, m_fireInterval(0.15f)
 	, m_moveSpeed(PLAYER_MOVE_SPEED)
 	, m_health(100.0f)
 	, m_radius(0.4f)
@@ -30,6 +29,14 @@ Player::~Player()
 bool Player::Init()
 {
 	m_transform.Reset();
+
+	m_fireTimer = 0.0f;
+	m_pendingShots.clear();
+
+	if (!m_weapon.Init(WeaponID::StarterGun))
+	{
+		return false;
+	}
 
 	return m_renderer.Load(
 		(ASSET("Model/Player.fbx")));
@@ -77,40 +84,40 @@ void Player::UpdateAim(
 		0.0f);
 }
 
-
 void Player::UpdateFire(float deltaTime)
 {
-	InputManager& input = InputManager::Instance();
+	auto& input = InputManager::Instance();
 
 	if (m_fireTimer > 0.0f)
 	{
 		m_fireTimer -= deltaTime;
 	}
 
-	if (m_fireTimer > 0.0f)	return;
-	if (!input.IsPress(InputAction::Fire)) return;
+	if (m_fireTimer > 0.0f)
+	{
+		return;
+	}
 
-	constexpr float MUZZLE_DISTANCE = 0.5f;
-	constexpr float MUZZLE_HEIGHT = 0.5f;
-	constexpr float BULLET_DAMAGE = 1.0f;
+	if (!input.IsPress(InputAction::Fire))
+	{
+		return;
+	}
 
-	const auto pos = m_transform.GetPos();
-	const auto forward = GetForward();
+	if (!m_weapon.IsValid())
+	{
+		return;
+	}
 
-	ShotRequest shot{};
-	shot.pos = {
-		pos.x + forward.x * MUZZLE_DISTANCE,
-		pos.y + MUZZLE_HEIGHT,
-		pos.z + forward.z * MUZZLE_DISTANCE
-	};
+	const bool fired = m_weapon.CreateShots(
+		m_transform.GetPos(),
+		GetForward(),
+		m_pendingShots);
 
-	shot.dir = forward;
-	shot.damage = BULLET_DAMAGE;
-
-	// î≠éÀèàóù
-	m_pendingShots.push_back(shot);
-
-	m_fireTimer = m_fireInterval;
+	if (fired)
+	{
+		m_fireTimer =
+			m_weapon.GetStats().fireInterval;
+	}
 }
 
 void Player::Draw(const Camera& camera)
@@ -159,6 +166,34 @@ DirectX::XMFLOAT3 Player::GetForward() const
 void Player::SetPosition(const DirectX::XMFLOAT3& pos)
 {
 	m_transform.SetPos(pos);
+}
+
+const WeaponInstance&
+Player::GetEquipmentWeapon() const
+{
+	return m_weapon;
+}
+
+bool Player::EquipWeapon(
+	const WeaponInstance& weapon)
+{
+	if (!weapon.IsValid())
+	{
+		return false;
+	}
+
+	m_weapon = weapon;
+
+	// åä∑Ç…ÇÊÇ¡ÇƒéÀåÇë“Çøéûä‘ÇîÚÇŒÇπÇ»Ç¢ÇÊÇ§Ç…Ç∑ÇÈ
+	const float interval =
+		m_weapon.GetStats().fireInterval;
+
+	if (m_fireTimer < interval)
+	{
+		m_fireTimer = interval;
+	}
+
+	return true;
 }
 
 Health& Player::GetHealth()

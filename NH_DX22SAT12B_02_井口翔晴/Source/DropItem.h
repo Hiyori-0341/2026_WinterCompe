@@ -1,6 +1,9 @@
 #pragma once
 #include <DirectXMath.h>
 #include "InventoryItem.h"
+#include <cstdint>
+
+using DropID = std::uint64_t;
 
 // ‚±‚±‚É—‚Æ‚·ˆË—ŠA“G‚ª“|‚ê‚½ˆÊ’u‚Éì¬‚³‚ê‚ÄADropManager‚ªó‚¯‚Æ‚é
 // “G‚ÌŠÇ—‚Æ—‚¿‚Ä‚¢‚é‚à‚Ì‚ÌŠÇ—‚ğŒq‚®–ğŠ„‚ğ‚Â
@@ -13,7 +16,15 @@ struct DropRequest
 // ’n–Ê‚É—‚¿‚Ä‚¢‚é‘fŞ
 struct DropItem
 {
+	DropID id = 0;
+
 	DirectX::XMFLOAT3 pos;
 	InventoryItem item{};
 	float age = 0.0f;
+};
+
+struct NearbyWeapon
+{
+	DropID id;
+	WeaponInstance weapon;
 };

@@ -22,6 +22,7 @@ public:
 	void AddConsumable(ConsumableID id, int count = 1);
 	bool RemoveConsumable(ConsumableID id, int count = 1);
 	int GetConsumableCount(ConsumableID id) const;
+	int GetTotalItemCount() const;
 
 private:
 	std::array<int,

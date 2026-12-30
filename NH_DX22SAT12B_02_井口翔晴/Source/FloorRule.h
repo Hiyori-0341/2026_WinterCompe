@@ -13,8 +13,12 @@ struct FloorRule
 	bool canReturn = false;
 	bool requiredAdvanceConfirm = false;
 
-	// 床に配置するアイテムの数
-	int floorItemCount = 0;
+	// 全階層共通の武器配置数
+	int weaponCountMin = 1;
+	int weaponCountMax = 3;
+
+	// 消耗品の配置数
+	int consumableCount = 0;
 };
 
 FloorRule MakeFloorRule(FloorType type);

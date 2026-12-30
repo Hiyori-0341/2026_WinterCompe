@@ -247,6 +247,9 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Transform.cpp" />
     <ClCompile Include="UIGauge.cpp" />
+    <ClCompile Include="WeaponData.cpp" />
+    <ClCompile Include="WeaponInstance.cpp" />
+    <ClCompile Include="WeaponStatusWindow.cpp" />
     <ClCompile Include="_geometory.cpp" />
     <ClCompile Include="_model.cpp" />
   </ItemGroup>
@@ -333,6 +336,9 @@
     <ClInclude Include="TextStyle.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="UIGauge.h" />
+    <ClInclude Include="WeaponData.h" />
+    <ClInclude Include="WeaponInstance.h" />
+    <ClInclude Include="WeaponStatusWindow.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputKeyboard.cpp" />

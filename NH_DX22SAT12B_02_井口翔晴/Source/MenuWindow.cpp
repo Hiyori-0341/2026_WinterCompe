@@ -13,7 +13,7 @@ namespace
 
 	const Entry ENTRIES[] = 
 	{
-		{ u8"メイン", MenuPage::Main },
+		{ u8"ステータス・装備", MenuPage::Status },
 		{ u8"インベントリ", MenuPage::Inventory },
 		{ u8"オプション", MenuPage::Options },
 		{ u8"終了", MenuPage::Exit },

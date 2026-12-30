@@ -3,6 +3,7 @@
 #include "ModelRenderer.h"
 #include  "Health.h"
 #include "ShotRequest.h"
+#include "WeaponInstance.h"
 #include <vector>
 
 class Camera;
@@ -43,8 +44,16 @@ private:
 
 	float m_aimYaw;
 	float m_modelYawOffset;
+
+public:
+	const WeaponInstance& GetEquipmentWeapon() const;
+	bool EquipWeapon(const WeaponInstance& weapon);
+	
+private:
+	WeaponInstance m_weapon;
+
 	float m_fireTimer;
-	float m_fireInterval;
+
 
 	float m_radius;
 public:

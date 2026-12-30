@@ -87,3 +87,20 @@ int Inventory::GetConsumableCount(ConsumableID id) const
 
     return m_consumables[index];
 }
+
+int Inventory::GetTotalItemCount() const
+{
+    int total = 0;
+
+    for (int count : m_materials)
+    {
+        total += count;
+    }
+
+    for (int count : m_consumables)
+    {
+        total += count;
+    }
+
+    return total;
+}

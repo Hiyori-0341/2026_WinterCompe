@@ -2,7 +2,11 @@
 #include "MenuRenderer.h"
 #include "ConsumableFactory.h"
 
-bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
+bool GameMenu::Update(
+	const MenuInput& input,
+	const Inventory& inventory,
+	const WeaponInstance& equipped,
+	const StatusDisplayInfo& statusInfo)
 {
 	if (!IsOpen())
 	{
@@ -53,7 +57,15 @@ bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 			const MenuPage selected = 
 				m_window.GetSelectedPage();
 
-			if (selected == MenuPage::Inventory)
+			if (selected == MenuPage::Status)
+			{
+				m_statusWindow.OpenEquipment(
+					equipped,
+					statusInfo);
+
+				m_pages.push_back(MenuPage::Status);
+			}
+			else if (selected == MenuPage::Inventory)
 			{
 				m_inventoryWindow.Open(inventory);
 				m_pages.push_back(MenuPage::Inventory);
@@ -144,6 +156,7 @@ bool GameMenu::Update(const MenuInput& input, const Inventory& inventory)
 
 void GameMenu::Close()
 {
+	m_statusWindow.Close();
 	m_pages.clear();
 	m_actionTarget.reset();
 	m_pendingItemAction.reset();
@@ -178,6 +191,11 @@ void GameMenu::Draw(MenuRenderer& renderer) const
 	if (current == MenuPage::ItemAction)
 	{
 		m_actionWindow.Draw(renderer);
+	}
+
+	if (current == MenuPage::Status)
+	{
+		m_statusWindow.Draw(renderer);
 	}
 }
  

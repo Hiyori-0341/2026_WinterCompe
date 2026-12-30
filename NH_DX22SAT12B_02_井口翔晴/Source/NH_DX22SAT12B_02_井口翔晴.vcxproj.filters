@@ -100,6 +100,9 @@
     <Filter Include="GamePlay\Combat">
       <UniqueIdentifier>{43d224b4-a730-4eb4-9123-d308a9d9d61f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Weapon">
+      <UniqueIdentifier>{772d9021-36bc-49c0-b85a-1c6adf37a7e5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -345,6 +348,24 @@
     <ClCompile Include="MenuWindow.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="ConsumableData.cpp" />
+    <ClCompile Include="ConsumableFactory.cpp" />
+    <ClCompile Include="ItemActionWindow.cpp" />
+    <ClCompile Include="PlayerInput.cpp" />
+    <ClCompile Include="RowMouseInput.cpp" />
+    <ClCompile Include="WeaponData.cpp">
+      <Filter>GamePlay\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="WeaponInstance.cpp">
+      <Filter>GamePlay\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="HealingPotion.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="FloorItemGenerator.cpp">
+      <Filter>GamePlay\Floor</Filter>
+    </ClCompile>
+    <ClCompile Include="WeaponStatusWindow.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -599,6 +620,28 @@
     <ClInclude Include="MenuWindow.h">
       <Filter>UI</Filter>
     </ClInclude>
+    <ClInclude Include="ConsumableData.h" />
+    <ClInclude Include="ConsumableFactory.h" />
+    <ClInclude Include="ConsumableItem.h" />
+    <ClInclude Include="ItemActionWindow.h" />
+    <ClInclude Include="PlayerInput.h" />
+    <ClInclude Include="RowMouseInput.h" />
+    <ClInclude Include="WeaponData.h">
+      <Filter>GamePlay\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="WeaponInstance.h">
+      <Filter>GamePlay\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryItem.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="HealingPotion.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="FloorItemGenerator.h">
+      <Filter>GamePlay\Floor</Filter>
+    </ClInclude>
+    <ClInclude Include="WeaponStatusWindow.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AimInput.cpp">

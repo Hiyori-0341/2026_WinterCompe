@@ -4,6 +4,7 @@
 #include "MenuWindow.h"
 #include "InventoryWindow.h"
 #include "ItemActionWindow.h"
+#include "WeaponStatusWindow.h"
 
 class MenuRenderer;
 
@@ -18,7 +19,9 @@ class GameMenu
 public:
 	bool Update(
 		const MenuInput& input,
-		const Inventory& inventory);
+		const Inventory& inventory,
+		const WeaponInstance& equipped,
+		const StatusDisplayInfo& statusInfo);
 
 	void Close();
 	bool IsOpen() const;
@@ -34,6 +37,7 @@ private:
 	MenuWindow m_window;
 	InventoryWindow m_inventoryWindow;
 	ItemActionWindow m_actionWindow;
+	WeaponStatusWindow m_statusWindow;
 
 	std::optional<InventoryItem> m_actionTarget;
 	std::optional<ItemActionRequest> m_pendingItemAction;

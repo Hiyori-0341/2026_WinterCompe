@@ -19,6 +19,7 @@
 #include "CombatSystem.h"
 
 #include "GameMenu.h"
+#include "WeaponStatusWindow.h"
 #include "MenuRenderer.h"
 
 #ifdef _DEBUG
@@ -73,6 +74,9 @@ private:
 private:
     GameMenu m_menu;
 	MenuRenderer m_menuRenderer;
+
+private:
+    WeaponStatusWindow m_weaponStatusWindow;
 
 private:
 	FloorRule m_floorRule;

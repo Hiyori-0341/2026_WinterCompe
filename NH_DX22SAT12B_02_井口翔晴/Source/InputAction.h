@@ -11,7 +11,8 @@ enum class InputAction
     Down,
     Left,
     Right,
-    Reset
+    Reset,
+	Interact,
 };
 
 enum class DebugKey

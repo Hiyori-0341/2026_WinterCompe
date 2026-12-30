@@ -21,6 +21,24 @@ namespace
 	const char* TXT_LOCKED = u8"階段はまだ解放されていません。";
     const char* TXT_ADVANCE = u8"[決定]　先へ進む(力尽きるとアイテムを失います)";
 	const char* TXT_RETURN = u8"[決定]　帰還する(アイテムを持ち帰れます)";
+
+    MenuInput ReadMenuInput()
+    {
+        auto& input = InputManager::Instance();
+
+        MenuInput result{};
+
+        result.toggle = input.IsTrigger(InputAction::Pause);
+        result.cancel = input.IsTrigger(InputAction::Cancel);
+        result.decide = input.IsTrigger(InputAction::Decide);
+
+        result.up = input.IsRepeat(InputAction::Up);
+        result.down = input.IsRepeat(InputAction::Down);
+        result.left = input.IsRepeat(InputAction::Left);
+        result.right = input.IsRepeat(InputAction::Right);
+
+        return result;
+    }
 }
 
 DemoCamera::DemoCamera()
@@ -79,25 +97,28 @@ void SceneGame::Update()
     if (m_player.GetHealth().IsDead())
     {
         // 死亡時はメニューを開かない
-		m_menu.Close();
-		input.SetGamePlayMouseMode(false);
-		m_playerInput.Reset();
+        m_menu.Close();
+        input.SetGamePlayMouseMode(false);
+        m_playerInput.Reset();
+
+        m_weaponStatusWindow.Close();
 
 	}
     else if (m_menuRenderer.IsReady())
     {
-		MenuInput menuInput;
-        menuInput.cancel    = input.IsTrigger(InputAction::Cancel);
-        menuInput.decide    = input.IsTrigger(InputAction::Decide);
-		menuInput.toggle    = input.IsTrigger(InputAction::Pause);
-		menuInput.up        = input.IsRepeat(InputAction::Up);
-		menuInput.down      = input.IsRepeat(InputAction::Down);
-		menuInput.left      = input.IsRepeat(InputAction::Left);
-		menuInput.right     = input.IsRepeat(InputAction::Right);
+        const MenuInput menuInput = ReadMenuInput();
 
 
-        const bool menuHandled =
-            m_menu.Update(menuInput, m_run.inventory);
+        StatusDisplayInfo statusInfo{};
+
+        statusInfo.itemCount =
+            m_run.inventory.GetTotalItemCount();
+
+        const bool menuHandled = m_menu.Update(
+            menuInput,
+            m_run.inventory,
+            m_player.GetEquipmentWeapon(),
+            statusInfo);
 
         // returnする前に、操作依頼を処理する
         if (const auto request = m_menu.ConsumeItemAction())
@@ -153,8 +174,11 @@ void SceneGame::Update()
 
         if (menuHandled)
         {
+            m_weaponStatusWindow.Close();
+
             input.SetGamePlayMouseMode(false);
             m_playerInput.Reset();
+
             return;
         }
     }
@@ -212,7 +236,9 @@ void SceneGame::Update()
 	m_dungeonView.Update();
 #endif
 
+	// カメラの更新処理
     m_camera.Update();
+
 
 	// プレイヤーの照準更新
     m_playerInput.Update(
@@ -270,8 +296,67 @@ void SceneGame::Update()
 
     // ドロップアイテムの更新
     m_drops.Spawn(m_enemies.ConsumeDrops());
-    m_drops.Update(dt, m_player.GetTransform().GetPos(), m_player.GetRadius(), m_run.inventory);
+    m_drops.Update(
+        dt,
+        m_player.GetTransform().GetPos(),
+        m_player.GetRadius(),
+        m_run.inventory);
 
+    if (!m_player.GetHealth().IsDead() &&
+        m_menuRenderer.IsReady())
+    {
+        const auto playerPos =
+            m_player.GetTransform().GetPos();
+
+        const float playerRadius =
+            m_player.GetRadius();
+
+        auto nearby = m_drops.FindNearbyWeapon(
+            playerPos,
+            playerRadius);
+
+        if (nearby &&
+            input.IsTrigger(InputAction::Interact))
+        {
+            WeaponInstance nextWeapon =
+                m_player.GetEquipmentWeapon();
+
+            // 表示対象のIDを指定して交換する
+            const bool exchanged =
+                m_drops.ExchangeWeapon(
+                    nearby->id,
+                    playerPos,
+                    playerRadius,
+                    nextWeapon);
+
+            if (exchanged)
+            {
+                m_player.EquipWeapon(nextWeapon);
+
+                // 床と装備が入れ替わったので、
+                // 表示内容も取り直す
+                nearby = m_drops.FindNearbyWeapon(
+                    playerPos,
+                    playerRadius);
+            }
+        }
+
+        if (nearby)
+        {
+            // 毎フレーム、現在の装備と床の武器を表示する
+            m_weaponStatusWindow.OpenComparison(
+                m_player.GetEquipmentWeapon(),
+                nearby->weapon);
+        }
+        else
+        {
+            m_weaponStatusWindow.Close();
+        }
+    }
+    else
+    {
+        m_weaponStatusWindow.Close();
+    }
 
 #ifdef _DEBUG
     if (input.IsTrigger(DebugKey::DamagePlayer)) m_player.GetHealth().TakeDamage(10.0f);
@@ -282,9 +367,7 @@ void SceneGame::Update()
     //ImGui::Begin("Inventory");
     //ImGui::Text("%s: %d", GetMaterialInfo(MaterialID::Jelly).name, m_run.inventory.GetMaterialCount(MaterialID::Jelly));
     //ImGui::End();
-#endif
 
-#ifdef _DEBUG
 	// デバッグ用に、Bでボスを倒したことにする
     if (m_floorRule.unlockStairsOnBossDefeat &&
         input.IsKeyTrigger('B'))
@@ -311,7 +394,7 @@ void SceneGame::Draw()
 {
 	m_floorWorld.Draw(m_camera, m_player.GetTransform().GetPos());
 
-    // 地面の描画処理
+   // 地面の描画処理
    // m_ground.Draw(m_camera);
 
 #ifdef _DEBUG
@@ -347,6 +430,9 @@ void SceneGame::Draw()
 
 	// メニューの描画処理
 	m_menu.Draw(m_menuRenderer);
+
+	// 武器取得ウィンドウの描画処理
+    m_weaponStatusWindow.Draw(m_menuRenderer);
 }
 
 void SceneGame::StartFloor(int floor)
@@ -367,6 +453,9 @@ void SceneGame::StartRestFloor()
 
 void SceneGame::EnterArea(const FloorRule& rule)
 {
+	// 武器取得ウィンドウを閉じる
+    m_weaponStatusWindow.Close();
+
     m_playerInput.Reset();
 	m_menu.Close();
 
@@ -398,14 +487,48 @@ void SceneGame::EnterArea(const FloorRule& rule)
 	const auto& map = m_floorWorld.GetMap();
 
 	// フロアアイテムの生成
-    const auto floorItems = FloorItemGenerator::Generate(
-		map,
-        m_floorRule.floorItemCount,
-        seed);
+    std::vector<DirectX::XMFLOAT3> blockedPositions;
 
+    // 帰還ゲートの周囲を避ける
+    if (m_floorRule.canReturn)
+    {
+        blockedPositions.push_back(
+            m_floorWorld.GetReturnGatePosition());
+    }
 
-    // 地面のアイテムとして登録する
-	m_drops.Spawn(floorItems);
+    // ボスの初期位置の周囲を避ける
+    if (m_floorRule.spawnBoss)
+    {
+        blockedPositions.push_back(
+            m_floorWorld.GetBossSpawnPosition());
+    }
+
+    std::vector<DropRequest> floorItems;
+
+    const bool generated =
+        FloorItemGenerator::Generate(
+            map,
+            m_floorRule,
+            seed,
+            blockedPositions,
+            floorItems);
+
+    if (!generated)
+    {
+        MessageBoxA(
+            nullptr,
+            "床アイテムを指定数配置できませんでした。",
+            "Error",
+            MB_OK);
+
+        SceneManager::Instance().RequestChange(
+            SceneType::Title);
+
+        return;
+    }
+
+	// 生成された床アイテムをドロップマネージャに渡す
+    m_drops.Spawn(floorItems);
 
     // 通常敵の生成
     if (m_floorRule.spawnNormalEnemies)

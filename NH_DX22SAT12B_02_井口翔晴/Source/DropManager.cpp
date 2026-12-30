@@ -5,6 +5,7 @@
 #include "DirectX.h"
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace
 {
@@ -24,6 +25,8 @@ void DropManager::Spawn(
     for (const auto& request : requests)
     {
         DropItem drop{};
+
+        drop.id = m_nextDropID++;
 
         drop.item = request.item;
 
@@ -58,6 +61,13 @@ void DropManager::Update(
 
     const auto pickup = [&](const DropItem& drop)
         {
+            // ïêäÌÇÕÉ{É^ÉìëÄçÏÇ≈åä∑Ç∑ÇÈ
+            if (std::holds_alternative<WeaponInstance>(
+                drop.item))
+            {
+                return false;
+            }
+
             const float dx =
                 drop.pos.x - playerPos.x;
 
@@ -143,4 +153,143 @@ void DropManager::Draw(const Camera& camera)const
 int DropManager::GetCount() const
 {
     return static_cast<int>(m_items.size());
+}
+
+bool DropManager::TryExchangeWeapon(
+    const DirectX::XMFLOAT3& playerPos,
+    float playerRadius,
+    WeaponInstance& equipped)
+{
+    if (!equipped.IsValid())
+    {
+        return false;
+    }
+
+    const float radius =
+        ITEM_RADIUS + playerRadius;
+
+    float nearestDistanceSq = radius * radius;
+
+    DropItem* nearest = nullptr;
+
+    for (auto& drop : m_items)
+    {
+        const auto* weapon =
+            std::get_if<WeaponInstance>(&drop.item);
+
+        if (!weapon || !weapon->IsValid())
+        {
+            continue;
+        }
+
+        const float dx =
+            drop.pos.x - playerPos.x;
+
+        const float dz =
+            drop.pos.z - playerPos.z;
+
+        const float distanceSq =
+            dx * dx + dz * dz;
+
+        if (distanceSq <= nearestDistanceSq)
+        {
+            nearestDistanceSq = distanceSq;
+            nearest = &drop;
+        }
+    }
+
+    if (!nearest)
+    {
+        return false;
+    }
+
+    auto& groundWeapon =
+        std::get<WeaponInstance>(nearest->item);
+
+    std::swap(groundWeapon, equipped);
+
+    nearest->age = 0.0f;
+
+    return true;
+}
+
+std::optional<NearbyWeapon>
+DropManager::FindNearbyWeapon(
+    const DirectX::XMFLOAT3& playerPos,
+    float playerRadius) const
+{
+    const float radius =
+        ITEM_RADIUS + playerRadius;
+
+    float nearestDistanceSq = radius * radius;
+    std::optional<NearbyWeapon> result;
+
+    for (const auto& drop : m_items)
+    {
+        const auto* weapon =
+            std::get_if<WeaponInstance>(&drop.item);
+
+        if (!weapon || !weapon->IsValid())
+        {
+            continue;
+        }
+
+        const float dx = drop.pos.x - playerPos.x;
+        const float dz = drop.pos.z - playerPos.z;
+        const float distanceSq = dx * dx + dz * dz;
+
+        if (distanceSq <= nearestDistanceSq)
+        {
+            nearestDistanceSq = distanceSq;
+            result = NearbyWeapon{ drop.id, *weapon };
+        }
+    }
+
+    return result;
+}
+
+bool DropManager::ExchangeWeapon(
+    DropID id,
+    const DirectX::XMFLOAT3& playerPos,
+    float playerRadius,
+    WeaponInstance& equipped)
+{
+    if (!equipped.IsValid())
+    {
+        return false;
+    }
+
+    const float radius =
+        ITEM_RADIUS + playerRadius;
+
+    for (auto& drop : m_items)
+    {
+        if (drop.id != id)
+        {
+            continue;
+        }
+
+        auto* weapon =
+            std::get_if<WeaponInstance>(&drop.item);
+
+        if (!weapon || !weapon->IsValid())
+        {
+            return false;
+        }
+
+        const float dx = drop.pos.x - playerPos.x;
+        const float dz = drop.pos.z - playerPos.z;
+
+        if (dx * dx + dz * dz > radius * radius)
+        {
+            return false;
+        }
+
+        std::swap(*weapon, equipped);
+        drop.age = 0.0f;
+
+        return true;
+    }
+
+    return false;
 }
