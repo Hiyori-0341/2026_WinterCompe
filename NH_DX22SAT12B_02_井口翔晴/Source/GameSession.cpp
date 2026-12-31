@@ -3,6 +3,7 @@
 #include "RunState.h"
 
 #include <algorithm>
+#include <array>
 #include <limits>
 
 namespace
@@ -84,22 +85,7 @@ void GameSession::Reset()
     m_questRandom.seed(std::random_device{}());
 
     // 難易度ごとに2件ずつ、最大6件生成する
-    for (int i = 0; i < 6; ++i)
-    {
-        const auto difficulty =
-            static_cast<QuestDifficulty>(i % 3);
-
-        auto quest = GenerateQuest(
-            m_nextQuestID++,
-            difficulty,
-            RunState::MAX_FLOOR,
-            m_questRandom);
-
-        if (quest)
-        {
-            m_questBook.Add(*quest);
-        }
-    }
+    RefillQuestSlots();
 
     m_runInProgress = false;
     m_money = 0;
@@ -146,10 +132,15 @@ void GameSession::ApplyRunResult(
         m_townInventory.Clear();
     }
 
-	// クエストの進行状況を更新する
+    // 先に、今回の探索による進捗を反映する
     m_questBook.ApplyRunRecord(
         result.quests,
         m_townInventory);
+
+    // 探索終了時に、未受注の更新と報告済みの整理・補充を行う
+    RefreshUnacceptedQuests();
+    m_questBook.ArchiveReported();
+    RefillQuestSlots();
 }
 
 const Inventory&
@@ -261,4 +252,66 @@ QuestReportResult GameSession::ReportQuest(
         m_townInventory,
         m_warehouse,
         m_money);
+}
+
+void GameSession::RefreshUnacceptedQuests()
+{
+    // 差し替える前の一覧をコピーする
+    const auto quests = m_questBook.GetQuests();
+
+    for (const auto& quest : quests)
+    {
+        if (quest.state != QuestState::NotAccepted)
+        {
+            continue;
+        }
+
+        // 難易度は維持し、目標と報酬を再抽選する
+        auto replacement = GenerateQuest(
+            m_nextQuestID,
+            quest.difficulty,
+            RunState::MAX_FLOOR,
+            m_questRandom);
+
+        if (!replacement)
+        {
+            continue;
+        }
+
+        if (m_questBook.ReplaceUnaccepted(
+            quest.id,
+            *replacement))
+        {
+            ++m_nextQuestID;
+        }
+    }
+}
+
+void GameSession::RefillQuestSlots()
+{
+    constexpr int QUESTS_PER_DIFFICULTY = 2;
+    std::array<int, 3> counts{};
+
+    for (const auto& quest : m_questBook.GetQuests())
+    {
+        const auto index = static_cast<std::size_t>(quest.difficulty);
+        if (index < counts.size()) ++counts[index];
+    }
+
+    for (std::size_t i = 0; i < counts.size(); ++i)
+    {
+        while (counts[i] < QUESTS_PER_DIFFICULTY)
+        {
+            auto quest = GenerateQuest(
+                m_nextQuestID,
+                static_cast<QuestDifficulty>(i),
+                RunState::MAX_FLOOR,
+                m_questRandom);
+
+            if (!quest || !m_questBook.Add(*quest)) break;
+
+            ++m_nextQuestID;
+            ++counts[i];
+        }
+    }
 }

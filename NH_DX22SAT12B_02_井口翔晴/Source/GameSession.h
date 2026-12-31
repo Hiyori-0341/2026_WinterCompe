@@ -45,6 +45,9 @@ public:
     QuestReportResult ReportQuest(QuestInstanceID id);
 
 private:
+    void RefreshUnacceptedQuests();
+    void RefillQuestSlots();
+
     BuildID m_selectedBuild = BuildID::Standard;
     QuestBook m_questBook;
 

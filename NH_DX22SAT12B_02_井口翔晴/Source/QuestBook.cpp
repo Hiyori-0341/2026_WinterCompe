@@ -10,7 +10,11 @@ namespace
         return bag.GetConsumableCount(std::get<ConsumableID>(item));
     }
 }
-void QuestBook::Clear() { m_quests.clear(); }
+void QuestBook::Clear()
+{
+    m_quests.clear();
+    m_history.clear();
+}
 const std::vector<QuestInstance>& QuestBook::GetQuests()const { return m_quests; }
 const QuestInstance* QuestBook::Find(QuestInstanceID id)const
 {
@@ -22,7 +26,7 @@ QuestInstance* QuestBook::FindMutable(QuestInstanceID id)
 }
 bool QuestBook::Add(QuestInstance quest)
 {
-    if (quest.id == 0 || Find(quest.id) || GetQuestTarget(quest) <= 0)return false;
+    if (quest.id == 0 || HasQuestID(quest.id) || GetQuestTarget(quest) <= 0)return false;
     quest.state = QuestState::NotAccepted; quest.progress = 0;
     m_quests.push_back(std::move(quest)); return true;
 }
@@ -103,4 +107,57 @@ QuestReportResult QuestBook::Report(QuestInstanceID id, Inventory& bag,
     }
     bag = nextBag; warehouse = nextWarehouse; money += reward.money; q->state = QuestState::Reported;
     RefreshDeliveries(bag); return QuestReportResult::Success;
+}
+bool QuestBook::ReplaceUnaccepted(
+    QuestInstanceID oldID,
+    QuestInstance replacement)
+{
+    auto* current = FindMutable(oldID);
+
+    if (!current ||
+        current->state != QuestState::NotAccepted)
+    {
+        return false;
+    }
+
+    // 新しいクエストには、未使用のIDを付ける
+    if (replacement.id == 0 ||
+        HasQuestID(replacement.id) ||
+        GetQuestTarget(replacement) <= 0)
+    {
+        return false;
+    }
+
+    replacement.state = QuestState::NotAccepted;
+    replacement.progress = 0;
+
+    *current = std::move(replacement);
+    return true;
+}
+
+const std::vector<QuestInstance>& QuestBook::GetHistory() const
+{
+    return m_history;
+}
+
+bool QuestBook::HasQuestID(QuestInstanceID id) const
+{
+    if (Find(id)) return true;
+    return std::any_of(m_history.begin(), m_history.end(),
+        [id](const QuestInstance& quest) { return quest.id == id; });
+}
+
+void QuestBook::ArchiveReported()
+{
+    auto it = m_quests.begin();
+    while (it != m_quests.end())
+    {
+        if (it->state != QuestState::Reported)
+        {
+            ++it;
+            continue;
+        }
+        m_history.push_back(*it);
+        it = m_quests.erase(it);
+    }
 }

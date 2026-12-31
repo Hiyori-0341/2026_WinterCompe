@@ -15,8 +15,15 @@ public:
     void RefreshDeliveries(const Inventory& bag);
     QuestReportResult Report(QuestInstanceID id, Inventory& bag,
         Inventory& warehouse, std::int64_t& money);
+    bool ReplaceUnaccepted(
+        QuestInstanceID oldID,
+        QuestInstance replacement);
+    const std::vector<QuestInstance>& GetHistory() const;
+    void ArchiveReported();
 private:
+    bool HasQuestID(QuestInstanceID id) const;
     static constexpr int MAX_ACTIVE_QUESTS = 3;
     QuestInstance* FindMutable(QuestInstanceID id);
     std::vector<QuestInstance> m_quests;
+    std::vector<QuestInstance> m_history;
 };
