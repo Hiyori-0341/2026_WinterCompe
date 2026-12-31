@@ -5,6 +5,7 @@
 #include "SceneResult.h"
 #include "SceneBuildSelect.h"
 #include "SceneTown.h"  
+#include "SceneWarehouse.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
 
@@ -27,6 +28,7 @@ std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 	if (type == SceneType::Result)      return std::make_unique<SceneResult>();
 	if (type == SceneType::BuildSelect) return std::make_unique<SceneBuildSelect>();
 	if (type == SceneType::Town)        return std::make_unique<SceneTown>();
+	if (type == SceneType::Warehouse)   return std::make_unique<SceneWarehouse>();
     return std::make_unique<SceneTitle>();
 }
 void SceneManager::Shutdown()
@@ -79,33 +81,58 @@ const RunResult& SceneManager::GetRunResult() const
 bool SceneManager::RequestStartRun(
     const RunStartConfig& config)
 {
-    // 遷移中に設定だけ書き換わることを防ぐ
     if (m_transition != Transition::None)
     {
         return false;
     }
 
-    // 無効な武器では探索を開始しない
     if (!FindWeaponData(config.initialWeapon))
     {
         return false;
     }
 
-	// 回復薬の初期所持数が、インベントリの容量を超えていないかチェックする
-    const Inventory emptyInventory{};
-
-    if (config.initialEmergencyPotionCount < 0 ||
-        config.initialEmergencyPotionCount >
-        emptyInventory.GetCapacity())
+    if (config.initialEmergencyPotionCount < 0)
     {
         return false;
     }
 
-    m_runStartConfig = config;
+    // configがm_runStartConfig自身を参照していても
+    // 安全なように、先にコピーする
+    RunStartConfig nextConfig = config;
 
-    // 呼び出し元の値ではなく、現在の受注状態を採用する
-    m_runStartConfig.quest =
+    nextConfig.quest =
         m_gameSession.GetActiveQuestID();
+
+    // 持ち込み品は、現在の地上の持ち物から決める
+    nextConfig.initialInventory =
+        m_gameSession.GetTownInventory();
+
+    nextConfig.initialInventory
+        .RemoveExpiredAfterRun();
+
+    // 持ち込み品＋初期配布品が上限内か確認する
+    Inventory prepared =
+        nextConfig.initialInventory;
+
+    if (nextConfig.initialEmergencyPotionCount > 0)
+    {
+        const bool added = prepared.AddConsumable(
+            ConsumableID::EmergencyHealingPotion,
+            nextConfig.initialEmergencyPotionCount);
+
+        if (!added)
+        {
+            return false;
+        }
+    }
+
+    // 検証に成功してから、地上側の品を移す
+    if (!m_gameSession.BeginRun())
+    {
+        return false;
+    }
+
+    m_runStartConfig = nextConfig;
 
     RequestChange(SceneType::Game);
 
@@ -167,4 +194,26 @@ bool SceneManager::AcceptQuest(QuestID id)
     }
 
     return m_gameSession.AcceptQuest(id);
+}
+
+bool SceneManager::DepositItem(
+    const InventoryItem& item)
+{
+    if (m_transition != Transition::None)
+    {
+        return false;
+    }
+
+    return m_gameSession.DepositItem(item, 1);
+}
+
+bool SceneManager::WithdrawItem(
+    const InventoryItem& item)
+{
+    if (m_transition != Transition::None)
+    {
+        return false;
+    }
+
+    return m_gameSession.WithdrawItem(item, 1);
 }

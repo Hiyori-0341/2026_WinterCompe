@@ -1,5 +1,9 @@
 #include "Inventory.h"
 
+Inventory::Inventory(int capacity)
+    : m_capacity(capacity > 0 ? capacity : 0)
+{
+}
 
 bool Inventory::AddMaterial(
     MaterialID id,
@@ -141,19 +145,19 @@ int Inventory::GetTotalItemCount() const
 
 int Inventory::GetCapacity() const
 {
-    return ITEM_CAPACITY;
+    return m_capacity;
 }
 
 int Inventory::GetFreeSlotCount() const
 {
     const int used = GetTotalItemCount();
 
-    if (used >= ITEM_CAPACITY)
+    if (used >= m_capacity)
     {
         return 0;
     }
 
-    return ITEM_CAPACITY - used;
+    return m_capacity - used;
 }
 
 bool Inventory::CanAdd(int count) const

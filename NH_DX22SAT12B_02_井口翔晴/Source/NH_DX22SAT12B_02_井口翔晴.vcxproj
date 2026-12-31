@@ -240,6 +240,7 @@
     <ClCompile Include="SceneGameOver.cpp" />
     <ClCompile Include="SceneResult.cpp" />
     <ClCompile Include="SceneTown.cpp" />
+    <ClCompile Include="SceneWareHouse.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderList.cpp" />
     <ClCompile Include="Sprite.cpp" />
@@ -306,6 +307,7 @@
     <ClInclude Include="RunStartConfig.h" />
     <ClInclude Include="SceneBuildSelect.h" />
     <ClInclude Include="SceneTown.h" />
+    <ClInclude Include="SceneWareHouse.h" />
     <ClInclude Include="ShotRequest.h" />
     <ClInclude Include="FloorRule.h" />
     <ClInclude Include="FloorWorld.h" />

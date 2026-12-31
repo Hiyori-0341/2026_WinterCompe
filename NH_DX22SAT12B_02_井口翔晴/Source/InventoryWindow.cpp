@@ -52,7 +52,10 @@ void InventoryWindow::Open(const Inventory& inventory)
 	}
 }
 
-void InventoryWindow::Draw(MenuRenderer& renderer, bool showCursor) const
+void InventoryWindow::Draw(
+	MenuRenderer& renderer,
+	bool showCursor,
+	const char* title) const
 {
 	constexpr float X = 360.0f;
 	constexpr float Y = 140.0f;
@@ -67,7 +70,7 @@ void InventoryWindow::Draw(MenuRenderer& renderer, bool showCursor) const
 		});
 
 	renderer.DrawLabel(
-		u8"éùÇøï®", 
+		title, 
 		{ X + 20.0f, Y + 20.0f });
 
 	if (m_rows.empty())

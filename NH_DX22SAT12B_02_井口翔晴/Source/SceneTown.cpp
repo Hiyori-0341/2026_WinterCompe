@@ -14,6 +14,7 @@ namespace
         BuildSelect,
         AcceptQuest,
         Depart,
+		Warehouse,
         Title,
     };
 
@@ -24,8 +25,9 @@ namespace
     };
 
     const Entry ENTRIES[] = {
-        { u8"開始ビルドを選ぶ", TownAction::BuildSelect },
         { u8"探索へ出発", TownAction::Depart },
+        { u8"開始ビルドを選ぶ", TownAction::BuildSelect },
+        { u8"倉庫", TownAction::Warehouse },
         { u8"クエストを受注", TownAction::AcceptQuest },
         { u8"タイトルへ戻る", TownAction::Title },
     };
@@ -75,7 +77,14 @@ void SceneTown::Update()
             const BuildID id =
                 manager.GetGameSession().GetSelectedBuild();
 
-            manager.RequestStartBuild(id, 12345u);
+            if (!manager.RequestStartBuild(id, 12345u))
+            {
+                MessageBoxA(
+                    nullptr,
+                    "出発できません。持ち物の空き容量などを確認してください。",
+                    "出発",
+                    MB_OK);
+            }
             break;
         }
 
@@ -86,6 +95,10 @@ void SceneTown::Update()
         case TownAction::AcceptQuest:
             manager.AcceptQuest(
                 QuestID::NormalEnemyHunt);
+            break;
+
+        case TownAction::Warehouse:
+            manager.RequestChange(SceneType::Warehouse);
             break;
         }
 
@@ -129,6 +142,7 @@ void SceneTown::Draw()
         { 220.0f, 160.0f },
         28);
 
+	// 選択肢の表示
     const int count =
         static_cast<int>(std::size(ENTRIES));
 
@@ -149,6 +163,7 @@ void SceneTown::Draw()
             { 260.0f, y });
     }
 
+	// 選択中のビルドの表示
     const BuildID id =
         SceneManager::Instance()
         .GetGameSession()
@@ -187,6 +202,7 @@ void SceneTown::Draw()
             20);
     }
 
+	// クエストの表示
     const auto& quest =
         SceneManager::Instance()
         .GetGameSession()
@@ -231,6 +247,20 @@ void SceneTown::Draw()
             { 640.0f, 480.0f },
             20);
     }
+
+	// 持ち物の表示
+    const auto& bag =
+        SceneManager::Instance()
+        .GetGameSession()
+        .GetTownInventory();
+
+    m_renderer.DrawLabel(
+        std::string(u8"持ち物: ")
+        + std::to_string(bag.GetTotalItemCount())
+        + " / "
+        + std::to_string(bag.GetCapacity()),
+        { 640.0f, 390.0f },
+        18);
 
     m_renderer.DrawLabel(
         u8"上下: 選択    Enter / A: 決定    Esc / B: タイトル",

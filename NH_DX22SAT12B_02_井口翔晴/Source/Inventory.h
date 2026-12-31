@@ -8,6 +8,9 @@
 class Inventory
 {
 public:
+	Inventory() = default;
+	explicit Inventory(int capacity);
+
 	bool AddMaterial(MaterialID id, int count = 1);
 	bool RemoveMaterial(MaterialID id, int count = 1);
 	int GetMaterialCount(MaterialID id)const;
@@ -30,7 +33,9 @@ private:
 		static_cast<std::size_t>(ConsumableID::Count)> m_consumables{};
 
 private:
-	static constexpr int ITEM_CAPACITY = 20;
+	static constexpr int DEFAULT_CAPACITY = 20;
+
+	int m_capacity = DEFAULT_CAPACITY;
 public:
 	int GetCapacity() const;
 	int GetFreeSlotCount() const;

@@ -12,8 +12,10 @@ class InventoryWindow
 {
 public:
 	void Open(const Inventory& inventory);
-	void Draw(MenuRenderer& renderer,
-				bool showCursor = true) const;
+	void Draw(
+		MenuRenderer& renderer,
+		bool showCursor = true,
+		const char* title = u8"‚¿•¨") const;
 
 	void ChangePage(int direction);
 	void Refresh(const Inventory& inventory);

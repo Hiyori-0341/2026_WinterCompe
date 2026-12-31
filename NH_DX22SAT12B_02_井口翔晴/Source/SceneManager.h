@@ -11,6 +11,7 @@ enum class SceneType
 {
     Title,
     Town,
+	Warehouse,
     BuildSelect,
     Game,
     GameOver,
@@ -42,6 +43,9 @@ public:
 
     bool SelectBuild(BuildID id);
     bool AcceptQuest(QuestID id);
+
+    bool DepositItem(const InventoryItem& item);
+    bool WithdrawItem(const InventoryItem& item);
 private:
     GameSession m_gameSession;
 

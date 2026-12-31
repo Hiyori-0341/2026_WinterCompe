@@ -57,6 +57,9 @@ SceneGame::SceneGame(const RunStartConfig& config)
     m_run.quest = config.quest;
     m_run.normalEnemyKills = 0;
 
+    // 応急回復薬を配布する前に受け取る
+    m_run.inventory = config.initialInventory;
+
     if (!m_player.Init(config.initialWeapon))
     {
         MessageBoxA(
@@ -212,10 +215,10 @@ void SceneGame::Update()
 
 
     // タイトルに戻る処理
-    if (input.IsTrigger(InputAction::Cancel)) {
-        SceneManager::Instance().RequestChange(SceneType::Title);
-        return;
-    }
+    //if (input.IsTrigger(InputAction::Cancel)) {
+    //    SceneManager::Instance().RequestChange(SceneType::Title);
+    //    return;
+    //}
 
     // 死亡後、操作を止めて、少し待ってからシーンを切り替える
     if (m_player.GetHealth().IsDead())
