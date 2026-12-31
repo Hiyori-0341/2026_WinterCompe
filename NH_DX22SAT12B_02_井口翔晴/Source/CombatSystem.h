@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include <vector>
+#include <array>
 
 #include "Enemy.h"
 #include "Bullet.h"
@@ -11,7 +12,11 @@ class DungeonMap;
 struct CombatResult
 {
 	bool playerDamaged = false;
-	int normalEnemiesDefeated = 0;
+	std::array<
+		int,
+		static_cast<std::size_t>(EnemyType::Count)
+	> defeatedByType{};
+
 };
 
 class CombatSystem

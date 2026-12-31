@@ -54,7 +54,7 @@ SceneGame::SceneGame(const RunStartConfig& config)
     // マップや床アイテムの生成に使う
     m_run.baseSeed = config.baseSeed;
 
-    m_run.quest = config.quest;
+    m_run.quests.questIDs = config.questIDs;
     m_run.normalEnemyKills = 0;
 
     // 応急回復薬を配布する前に受け取る
@@ -143,6 +143,10 @@ void SceneGame::Update()
             m_run.inventory.GetTotalItemCount();
         statusInfo.itemCapacity =
             m_run.inventory.GetCapacity();
+        statusInfo.money =
+            SceneManager::Instance()
+            .GetGameSession()
+            .GetMoney();
 
         const bool menuHandled = m_menu.Update(
             menuInput,
@@ -318,8 +322,13 @@ void SceneGame::Update()
             m_playerBullets.GetBullets(),
             m_enemyBullets.GetBullets());
 
-    m_run.normalEnemyKills +=
-        combatResult.normalEnemiesDefeated;
+    for (std::size_t i = 0;
+        i < m_run.quests.kills.size();
+        ++i)
+    {
+        m_run.quests.kills[i] +=
+            combatResult.defeatedByType[i];
+    }
 
 	// プレイヤーがダメージを受けた場合、HUDに通知する
     if (combatResult.playerDamaged)

@@ -35,6 +35,11 @@ EnemyShooter::EnemyShooter(const DirectX::XMFLOAT3& pos)
 	m_color = COLOR_BASE;
 }
 
+EnemyType EnemyShooter::GetType() const
+{
+	return EnemyType::Shooter;
+}
+
 void EnemyShooter::UpdateAI(const EnemyContext& ctx)
 {
 	// 敵がプレイヤーに気づいているかどうかを判定する

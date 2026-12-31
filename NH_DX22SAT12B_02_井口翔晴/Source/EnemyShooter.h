@@ -6,6 +6,7 @@ class EnemyShooter : public Enemy
 public:
 	explicit EnemyShooter(const DirectX::XMFLOAT3& pos);
 
+	EnemyType GetType() const override;
 protected:
 	void UpdateAI(const EnemyContext& ctx) override;
 

@@ -4,11 +4,12 @@
 #include "QuestData.h"
 #include "WeaponData.h"
 #include "Inventory.h"
+#include "RandomQuest.h"
 
 // V‚µ‚¢’Tõ‚ğŠJn‚·‚é‚Æ‚«‚Ìİ’è
 struct RunStartConfig
 {
-    std::optional<QuestID> quest;
+    std::vector<QuestInstanceID> questIDs;
 
     WeaponID initialWeapon = WeaponID::StarterGun;
 

@@ -2,6 +2,7 @@
 #include "Inventory.h"
 #include "RunResult.h"
 #include "QuestData.h"
+#include "RandomQuest.h"
 
 // ŠK‘w‚ÌŽí—Þ
 enum class FloorType
@@ -20,7 +21,7 @@ struct RunState
 	int floor = 1;
 	unsigned int baseSeed = 12345u;
 
-	std::optional<QuestID> quest;
+	QuestRunRecord quests;
 
 	int normalEnemyKills = 0;
 
@@ -64,7 +65,14 @@ struct RunState
 			result.carried = remaining;
 		}
 
-		result.quest = quest;
+		result.quests = quests;
+
+		result.quests.reachedFloor = floor;
+
+		result.quests.survived =
+			end == RunEnd::Returned ||
+			end == RunEnd::Cleared;
+
 		result.normalEnemyKills = normalEnemyKills;
 
 		return result;

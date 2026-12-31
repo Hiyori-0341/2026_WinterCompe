@@ -57,9 +57,15 @@ namespace
 
                 // ループ先頭で生存確認済みなので、
                 // ここで死亡した場合だけ1回数える
-                if (!enemy->IsAlive() && !enemy->IsBoss())
+                if (!enemy->IsAlive())
                 {
-                    ++result.normalEnemiesDefeated;
+                    const auto index =
+                        static_cast<std::size_t>(enemy->GetType());
+
+                    if (index < result.defeatedByType.size())
+                    {
+                        ++result.defeatedByType[index];
+                    }
                 }
 
                 // 通常弾は1体に命中したら終了

@@ -7,6 +7,7 @@ class BossSlime final : public BossEnemy
 public:
 	explicit BossSlime(const DirectX::XMFLOAT3& pos);
 
+	EnemyType GetType() const override final;
 protected:
 	BossActionTiming SelectNextAction(const EnemyContext& ctx) override final;
 

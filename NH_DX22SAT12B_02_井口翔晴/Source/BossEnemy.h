@@ -23,6 +23,7 @@ class BossEnemy : public Enemy
 public:
 	bool IsBoss() const override final;
 
+	EnemyType GetType() const override = 0;
 protected:
 	BossEnemy(
 		const DirectX::XMFLOAT3& pos,

@@ -39,6 +39,7 @@ public:
 	void OnAttacked();
 	float GetContactDamage() const;
 
+	virtual EnemyType GetType() const = 0;
 	MaterialID GetDropMaterial() const;
 	float GetDropRate() const;
 	const Health& GetHealth() const;

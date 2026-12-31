@@ -3,6 +3,7 @@
 
 #include "BuildData.h"
 #include "QuestData.h"
+#include "QuestBook.h"
 #include "Inventory.h"
 #include "InventoryItem.h"
 
@@ -17,12 +18,6 @@ public:
     BuildID GetSelectedBuild() const;
 
     bool SelectBuild(BuildID id);
-
-    bool AcceptQuest(QuestID id);
-
-    const QuestProgress& GetQuestProgress() const;
-
-    std::optional<QuestID> GetActiveQuestID() const;
 
     void ApplyRunResult(const RunResult& result);
 
@@ -41,9 +36,21 @@ public:
         const InventoryItem& item,
         int count = 1);
 
+    std::int64_t GetMoney() const;
+
+    const QuestBook& GetQuestBook() const;
+
+    bool AcceptQuest(QuestInstanceID id);
+
+    QuestReportResult ReportQuest(QuestInstanceID id);
+
 private:
     BuildID m_selectedBuild = BuildID::Standard;
-	QuestProgress m_quest;
+    QuestBook m_questBook;
+
+    QuestInstanceID m_nextQuestID = 1;
+
+    std::mt19937 m_questRandom;
 
     Inventory m_townInventory;
 
@@ -51,4 +58,6 @@ private:
     bool m_runInProgress = false;
 
     Inventory m_warehouse{ 1000 };
+
+    std::int64_t m_money = 0;
 };

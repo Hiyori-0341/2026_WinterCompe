@@ -1,7 +1,9 @@
 #include "GameSession.h"
 #include "RunResult.h"
+#include "RunState.h"
 
 #include <algorithm>
+#include <limits>
 
 namespace
 {
@@ -74,10 +76,33 @@ namespace
 void GameSession::Reset()
 {
     m_selectedBuild = BuildID::Standard;
-    m_quest = {};
     m_townInventory.Clear();
     m_warehouse.Clear();
+    m_questBook.Clear();
+    m_nextQuestID = 1;
+
+    m_questRandom.seed(std::random_device{}());
+
+    // 難易度ごとに2件ずつ、最大6件生成する
+    for (int i = 0; i < 6; ++i)
+    {
+        const auto difficulty =
+            static_cast<QuestDifficulty>(i % 3);
+
+        auto quest = GenerateQuest(
+            m_nextQuestID++,
+            difficulty,
+            RunState::MAX_FLOOR,
+            m_questRandom);
+
+        if (quest)
+        {
+            m_questBook.Add(*quest);
+        }
+    }
+
     m_runInProgress = false;
+    m_money = 0;
 }
 
 BuildID GameSession::GetSelectedBuild() const
@@ -95,43 +120,6 @@ bool GameSession::SelectBuild(BuildID id)
     m_selectedBuild = id;
 
     return true;
-}
-
-bool GameSession::AcceptQuest(QuestID id)
-{
-    if (!FindQuestData(id))
-    {
-        return false;
-    }
-
-    // 今回は同時受注1件、完了後の再受注なし
-    if (m_quest.state != QuestState::NotAccepted)
-    {
-        return false;
-    }
-
-    m_quest.id = id;
-    m_quest.state = QuestState::Accepted;
-    m_quest.progress = 0;
-
-    return true;
-}
-
-const QuestProgress&
-GameSession::GetQuestProgress() const
-{
-    return m_quest;
-}
-
-std::optional<QuestID>
-GameSession::GetActiveQuestID() const
-{
-    if (m_quest.state != QuestState::Accepted)
-    {
-        return std::nullopt;
-    }
-
-    return m_quest.id;
 }
 
 void GameSession::ApplyRunResult(
@@ -158,44 +146,10 @@ void GameSession::ApplyRunResult(
         m_townInventory.Clear();
     }
 
-    // ここに持ち物反映処理を追加
-
-    if (m_quest.state != QuestState::Accepted)
-    {
-        return;
-    }
-
-    // 出発時に受注していたクエストだけを対象にする
-    if (!result.quest ||
-        *result.quest != m_quest.id)
-    {
-        return;
-    }
-
-    const auto* data =
-        FindQuestData(m_quest.id);
-
-    if (!data)
-    {
-        return;
-    }
-
-    if (result.end == RunEnd::Died)
-    {
-        m_quest.progress = 0;
-        return;
-    }
-
-    // 1回の探索で達成する条件なので、加算しない
-    m_quest.progress = std::clamp(
-        result.normalEnemyKills,
-        0,
-        data->requiredKills);
-
-    if (m_quest.progress >= data->requiredKills)
-    {
-        m_quest.state = QuestState::Completed;
-    }
+	// クエストの進行状況を更新する
+    m_questBook.ApplyRunRecord(
+        result.quests,
+        m_townInventory);
 }
 
 const Inventory&
@@ -233,11 +187,19 @@ bool GameSession::DepositItem(
         return false;
     }
 
-    return TransferItem(
+    const bool moved = TransferItem(
         m_townInventory,
         m_warehouse,
         item,
         count);
+
+    if (moved)
+    {
+        m_questBook.RefreshDeliveries(
+            m_townInventory);
+    }
+
+    return moved;
 }
 
 bool GameSession::WithdrawItem(
@@ -249,9 +211,54 @@ bool GameSession::WithdrawItem(
         return false;
     }
 
-    return TransferItem(
+    const bool moved = TransferItem(
         m_warehouse,
         m_townInventory,
         item,
         count);
+
+    if (moved)
+    {
+        m_questBook.RefreshDeliveries(
+            m_townInventory);
+    }
+
+    return moved;
+}
+
+std::int64_t GameSession::GetMoney() const
+{
+    return m_money;
+}
+
+const QuestBook& GameSession::GetQuestBook() const
+{
+    return m_questBook;
+}
+
+bool GameSession::AcceptQuest(QuestInstanceID id)
+{
+    if (m_runInProgress)
+    {
+        return false;
+    }
+
+    return m_questBook.Accept(
+        id,
+        m_townInventory);
+}
+
+QuestReportResult GameSession::ReportQuest(
+    QuestInstanceID id)
+{
+    if (m_runInProgress)
+    {
+        return QuestReportResult::Busy;
+    }
+
+    return m_questBook.Report(
+        id,
+        m_townInventory,
+        m_warehouse,
+        m_money);
 }

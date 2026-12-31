@@ -29,6 +29,11 @@ EnemyCharger::EnemyCharger(const DirectX::XMFLOAT3& pos)
 	m_color = COLOR_BASE;
 }
 
+EnemyType EnemyCharger::GetType() const
+{
+	return EnemyType::Charger;
+}
+
 void EnemyCharger::ChangeState(State next)
 {
 	m_state = next;

@@ -19,6 +19,11 @@ BossSlime::BossSlime(const DirectX::XMFLOAT3& pos)
 	m_pos.y = m_radius; // ínñ Ç…ê⁄Ç∑ÇÈÇÊÇ§Ç…í≤êÆ
 }
 
+EnemyType BossSlime::GetType() const
+{
+    return EnemyType::Boss;
+}
+
 BossActionTiming BossSlime::SelectNextAction(const EnemyContext& ctx)
 {
 	const auto& data = GetBossSlimeData();

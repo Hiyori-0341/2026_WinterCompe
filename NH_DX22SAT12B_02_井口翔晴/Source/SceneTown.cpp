@@ -12,9 +12,9 @@ namespace
     enum class TownAction
     {
         BuildSelect,
-        AcceptQuest,
         Depart,
 		Warehouse,
+        Quest,
         Title,
     };
 
@@ -28,7 +28,7 @@ namespace
         { u8"探索へ出発", TownAction::Depart },
         { u8"開始ビルドを選ぶ", TownAction::BuildSelect },
         { u8"倉庫", TownAction::Warehouse },
-        { u8"クエストを受注", TownAction::AcceptQuest },
+        { u8"クエスト一覧", TownAction::Quest },
         { u8"タイトルへ戻る", TownAction::Title },
     };
 }
@@ -92,14 +92,17 @@ void SceneTown::Update()
             manager.RequestChange(SceneType::Title);
             break;
 
-        case TownAction::AcceptQuest:
-            manager.AcceptQuest(
-                QuestID::NormalEnemyHunt);
-            break;
+
 
         case TownAction::Warehouse:
             manager.RequestChange(SceneType::Warehouse);
             break;
+
+
+        case TownAction::Quest:
+            manager.RequestChange(SceneType::Quest);
+            break;
+
         }
 
 
@@ -149,7 +152,7 @@ void SceneTown::Draw()
     for (int i = 0; i < count; ++i)
     {
         const float y =
-            240.0f + 60.0f * static_cast<float>(i);
+            220.0f + 48.0f * static_cast<float>(i);
 
         if (i == m_selectedIndex)
         {
@@ -203,50 +206,7 @@ void SceneTown::Draw()
     }
 
 	// クエストの表示
-    const auto& quest =
-        SceneManager::Instance()
-        .GetGameSession()
-        .GetQuestProgress();
-
-    const auto* questData =
-        FindQuestData(quest.id);
-
-    if (questData)
-    {
-        const char* stateText = u8"未受注";
-
-        switch (quest.state)
-        {
-        case QuestState::NotAccepted:
-            stateText = u8"未受注";
-            break;
-
-        case QuestState::Accepted:
-            stateText = u8"受注中";
-            break;
-
-        case QuestState::Completed:
-            stateText = u8"達成";
-            break;
-        }
-
-        m_renderer.DrawLabel(
-            std::string(u8"クエスト: ") + stateText,
-            { 640.0f, 420.0f },
-            20);
-
-        m_renderer.DrawLabel(
-            questData->name,
-            { 640.0f, 450.0f },
-            20);
-
-        m_renderer.DrawLabel(
-            std::to_string(quest.progress)
-            + " / "
-            + std::to_string(questData->requiredKills),
-            { 640.0f, 480.0f },
-            20);
-    }
+   
 
 	// 持ち物の表示
     const auto& bag =
@@ -265,6 +225,18 @@ void SceneTown::Draw()
     m_renderer.DrawLabel(
         u8"上下: 選択    Enter / A: 決定    Esc / B: タイトル",
         { 220.0f, 540.0f },
+        18);
+
+	// 所持金の表示
+    const auto money =
+        SceneManager::Instance()
+        .GetGameSession()
+        .GetMoney();
+
+    m_renderer.DrawLabel(
+        std::string(u8"所持金: ")
+        + std::to_string(money),
+        { 640.0f, 510.0f },
         18);
 
     m_renderer.EndWindow();

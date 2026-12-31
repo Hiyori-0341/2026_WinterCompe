@@ -4,6 +4,7 @@
 #include "Inventory.h"
 #include <optional>
 #include "QuestData.h"
+#include "RandomQuest.h"
 
 enum class RunEnd
 {
@@ -19,7 +20,7 @@ struct RunResult
 	Inventory carried;			//持ち帰ったアイテム
 	Inventory lost;				//探索中に失ったアイテム
 
-	std::optional<QuestID> quest;
+	QuestRunRecord quests;
 
 	int normalEnemyKills = 0;
 };

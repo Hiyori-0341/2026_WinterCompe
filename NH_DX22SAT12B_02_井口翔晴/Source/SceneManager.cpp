@@ -5,6 +5,7 @@
 #include "SceneResult.h"
 #include "SceneBuildSelect.h"
 #include "SceneTown.h"  
+#include "SceneQuest.h"
 #include "SceneWarehouse.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
@@ -29,6 +30,7 @@ std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 	if (type == SceneType::BuildSelect) return std::make_unique<SceneBuildSelect>();
 	if (type == SceneType::Town)        return std::make_unique<SceneTown>();
 	if (type == SceneType::Warehouse)   return std::make_unique<SceneWarehouse>();
+	if (type == SceneType::Quest)       return std::make_unique<SceneQuest>();
     return std::make_unique<SceneTitle>();
 }
 void SceneManager::Shutdown()
@@ -100,8 +102,9 @@ bool SceneManager::RequestStartRun(
     // 安全なように、先にコピーする
     RunStartConfig nextConfig = config;
 
-    nextConfig.quest =
-        m_gameSession.GetActiveQuestID();
+    nextConfig.questIDs =
+        m_gameSession.GetQuestBook()
+        .GetActiveQuestIDs();
 
     // 持ち込み品は、現在の地上の持ち物から決める
     nextConfig.initialInventory =
@@ -186,7 +189,7 @@ bool SceneManager::SelectBuild(BuildID id)
     return m_gameSession.SelectBuild(id);
 }
 
-bool SceneManager::AcceptQuest(QuestID id)
+bool SceneManager::AcceptQuest(QuestInstanceID id)
 {
     if (m_transition != Transition::None)
     {
@@ -216,4 +219,15 @@ bool SceneManager::WithdrawItem(
     }
 
     return m_gameSession.WithdrawItem(item, 1);
+}
+
+QuestReportResult SceneManager::ReportQuest(
+    QuestInstanceID id)
+{
+    if (m_transition != Transition::None)
+    {
+        return QuestReportResult::Busy;
+    }
+
+    return m_gameSession.ReportQuest(id);
 }

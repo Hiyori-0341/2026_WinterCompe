@@ -10,6 +10,11 @@ EnemyChaser::EnemyChaser(const DirectX::XMFLOAT3& pos)
 {
 }
 
+EnemyType EnemyChaser::GetType() const
+{
+	return EnemyType::Chaser;
+}
+
 
 
 void EnemyChaser::UpdateAI(const EnemyContext& ctx)

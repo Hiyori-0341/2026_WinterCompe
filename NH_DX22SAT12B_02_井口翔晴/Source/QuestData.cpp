@@ -9,7 +9,15 @@ namespace
         {
             u8"’Êí“G‚Ì“¢”°",
             u8"’Êí“G‚ğ5‘Ì“|‚µ‚Ä¶ŠÒ‚·‚é",
-            5
+            5,
+            {
+                100, // ‚¨‹à
+
+                {
+                    { MaterialID::Jelly, 3 },
+                    { MaterialID::MagicShard, 1 },
+                }
+            }
         },
     };
 

@@ -7,7 +7,8 @@ class EnemyChaser final : public Enemy
 {
 public:
 	explicit EnemyChaser(const DirectX::XMFLOAT3& pos);
-
+	
+	EnemyType GetType() const override;
 protected:
 	void UpdateAI(const EnemyContext& ctx) override;
 

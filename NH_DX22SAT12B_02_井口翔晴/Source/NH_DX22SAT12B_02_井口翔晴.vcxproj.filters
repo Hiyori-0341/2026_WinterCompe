@@ -106,6 +106,9 @@
     <Filter Include="GamePlay\Data">
       <UniqueIdentifier>{dc930499-00fa-486a-a818-d58f66b5b634}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Quest">
+      <UniqueIdentifier>{168d3431-c6ef-4176-9b5c-436a6a99efd5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -397,6 +400,15 @@
       <Filter>GamePlay\Data</Filter>
     </ClCompile>
     <ClCompile Include="SceneWareHouse.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="RandomQuest.cpp">
+      <Filter>GamePlay\Quest</Filter>
+    </ClCompile>
+    <ClCompile Include="QuestBook.cpp">
+      <Filter>GamePlay\Quest</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneQuest.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
   </ItemGroup>
@@ -708,6 +720,15 @@
       <Filter>GamePlay\Data</Filter>
     </ClInclude>
     <ClInclude Include="SceneWareHouse.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="RandomQuest.h">
+      <Filter>GamePlay\Quest</Filter>
+    </ClInclude>
+    <ClInclude Include="QuestBook.h">
+      <Filter>GamePlay\Quest</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneQuest.h">
       <Filter>Scene</Filter>
     </ClInclude>
   </ItemGroup>

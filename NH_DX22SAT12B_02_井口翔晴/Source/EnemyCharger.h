@@ -7,6 +7,8 @@ class EnemyCharger final : public Enemy
 public:
 	explicit EnemyCharger(const DirectX::XMFLOAT3& pos);
 
+	EnemyType GetType() const override;
+
 protected:
 	void UpdateAI(const EnemyContext& ctx) override;
 

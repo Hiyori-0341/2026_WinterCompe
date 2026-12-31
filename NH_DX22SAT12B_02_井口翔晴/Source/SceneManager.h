@@ -13,6 +13,7 @@ enum class SceneType
     Town,
 	Warehouse,
     BuildSelect,
+    Quest,
     Game,
     GameOver,
     Result
@@ -42,10 +43,13 @@ public:
         unsigned int seed);
 
     bool SelectBuild(BuildID id);
-    bool AcceptQuest(QuestID id);
+    bool AcceptQuest(QuestInstanceID id);
 
     bool DepositItem(const InventoryItem& item);
     bool WithdrawItem(const InventoryItem& item);
+
+    QuestReportResult ReportQuest(
+        QuestInstanceID id);
 private:
     GameSession m_gameSession;
 
