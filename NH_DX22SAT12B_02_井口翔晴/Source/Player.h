@@ -14,7 +14,7 @@ public:
 	Player();
 	~Player();
 
-	bool Init();
+	bool Init(WeaponID initialWeapon);
 	void Update(float deltaTime);
 	void UpdateAim(const DirectX::XMFLOAT3& target);
 	void UpdateFire(float deltaTime);

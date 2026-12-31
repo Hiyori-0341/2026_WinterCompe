@@ -48,17 +48,25 @@ DemoCamera::DemoCamera()
     m_far = 100.0f;
 }
 
-SceneGame::SceneGame()
+
+SceneGame::SceneGame(const RunStartConfig& config)
 {
-    if (!m_player.Init())
+    // マップや床アイテムの生成に使う
+    m_run.baseSeed = config.baseSeed;
+
+    m_run.quest = config.quest;
+    m_run.normalEnemyKills = 0;
+
+    if (!m_player.Init(config.initialWeapon))
     {
         MessageBoxA(
             nullptr,
-            "プレイヤーモデルの読み込みに失敗",
+            "プレイヤーの初期化に失敗",
             "Error",
-            MB_OK
-        );
+            MB_OK);
     }
+
+    // この後は既存の初期化処理を残す
 
 	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
 
@@ -78,8 +86,25 @@ SceneGame::SceneGame()
     //    ConsumableID::HealingPotion, 3);
 #endif
 
+    if (config.initialEmergencyPotionCount > 0)
+    {
+        const bool added =
+            m_run.inventory.AddConsumable(
+                ConsumableID::EmergencyHealingPotion,
+                config.initialEmergencyPotionCount);
+
+        if (!added)
+        {
+            MessageBoxA(
+                nullptr,
+                "初期アイテムの追加に失敗",
+                "Error",
+                MB_OK);
+        }
+    }
+
     StartFloor(1);
-};
+}
 
 SceneGame::~SceneGame()
 {
@@ -113,6 +138,8 @@ void SceneGame::Update()
 
         statusInfo.itemCount =
             m_run.inventory.GetTotalItemCount();
+        statusInfo.itemCapacity =
+            m_run.inventory.GetCapacity();
 
         const bool menuHandled = m_menu.Update(
             menuInput,
@@ -287,6 +314,9 @@ void SceneGame::Update()
             m_enemies.GetEnemies(),
             m_playerBullets.GetBullets(),
             m_enemyBullets.GetBullets());
+
+    m_run.normalEnemyKills +=
+        combatResult.normalEnemiesDefeated;
 
 	// プレイヤーがダメージを受けた場合、HUDに通知する
     if (combatResult.playerDamaged)

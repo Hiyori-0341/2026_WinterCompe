@@ -14,7 +14,7 @@ namespace
 	const char* TXT_FLOOR = u8"到達階層";
 	const char* TXT_CARRIED = u8"持ち帰ったアイテム";
 	const char* TXT_NONE = u8"なし";
-	const char* TXT_HINT = u8"ENTER:もう一度 Esc:タイトルに戻る";
+	const char* TXT_HINT = u8"ENTER / A: 地上へ戻る    Esc / B: タイトル";
 
 	float DrawMaterialList(const Inventory& inventory, float cx, float y)
 	{
@@ -70,11 +70,13 @@ void SceneResult::Update()
 	auto& input = InputManager::Instance();
 	if (input.IsTrigger(InputAction::Decide))
 	{
-		SceneManager::Instance().RequestChange(SceneType::Game);
+		SceneManager::Instance()
+			.RequestChange(SceneType::Town);
 	}
 	else if (input.IsTrigger(InputAction::Cancel))
 	{
-		SceneManager::Instance().RequestChange(SceneType::Title);
+		SceneManager::Instance()
+			.RequestChange(SceneType::Title);
 	}
 }
 

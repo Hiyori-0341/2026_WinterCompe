@@ -17,7 +17,9 @@ ConsumableFactory::Create(ConsumableID id)
     case ConsumableID::HealingPotion:
         return std::make_unique<HealingPotion>(
             data->healAmount);
-
+    case ConsumableID::EmergencyHealingPotion:
+        return std::make_unique<HealingPotion>(
+            data->healAmount);
     default:
         return nullptr;
     }

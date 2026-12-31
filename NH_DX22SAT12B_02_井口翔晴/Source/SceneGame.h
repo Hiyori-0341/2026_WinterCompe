@@ -3,13 +3,17 @@
 #include "Camera.h"
 #include "GameCamera.h"
 #include "Ground.h"
+
 #include "Player.h"
 #include "PlayerInput.h"
 #include "BulletManager.h"
-#include "GameHUD.h"
+
 #include "DungeonMap.h"
 #include "DungeonRenderer.h"
+
 #include "RunState.h"
+#include "RunStartConfig.h"
+
 #include "EnemyManager.h"
 #include "DropManager.h"
 
@@ -18,6 +22,7 @@
 
 #include "CombatSystem.h"
 
+#include "GameHUD.h"
 #include "GameMenu.h"
 #include "WeaponStatusWindow.h"
 #include "MenuRenderer.h"
@@ -37,7 +42,7 @@ public:
 class SceneGame final : public Scene
 {
 public:
-    SceneGame();
+    explicit SceneGame(const RunStartConfig& config);
     ~SceneGame() override;
     void Update() override;
     void Draw() override;

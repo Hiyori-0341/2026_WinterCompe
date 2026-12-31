@@ -8,7 +8,7 @@
 class Inventory
 {
 public:
-	void AddMaterial(MaterialID id, int count = 1);
+	bool AddMaterial(MaterialID id, int count = 1);
 	bool RemoveMaterial(MaterialID id, int count = 1);
 	int GetMaterialCount(MaterialID id)const;
 
@@ -19,12 +19,23 @@ private:
 	std::array<int, static_cast<size_t>(MaterialID::Count)> m_materials{};
 
 public:
-	void AddConsumable(ConsumableID id, int count = 1);
+	bool AddConsumable(ConsumableID id, int count = 1);
 	bool RemoveConsumable(ConsumableID id, int count = 1);
+	void RemoveExpiredAfterRun();
 	int GetConsumableCount(ConsumableID id) const;
 	int GetTotalItemCount() const;
 
 private:
 	std::array<int,
 		static_cast<std::size_t>(ConsumableID::Count)> m_consumables{};
+
+private:
+	static constexpr int ITEM_CAPACITY = 20;
+public:
+	int GetCapacity() const;
+	int GetFreeSlotCount() const;
+
+	bool CanAdd(int count = 1) const;
+	bool IsFull() const;
+
 };

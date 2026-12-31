@@ -26,20 +26,20 @@ Player::Player()
 Player::~Player()
 {}
 
-bool Player::Init()
+bool Player::Init(WeaponID initialWeapon)
 {
 	m_transform.Reset();
 
 	m_fireTimer = 0.0f;
 	m_pendingShots.clear();
 
-	if (!m_weapon.Init(WeaponID::StarterGun))
+	if (!m_weapon.Init(initialWeapon))
 	{
 		return false;
 	}
 
 	return m_renderer.Load(
-		(ASSET("Model/Player.fbx")));
+		ASSET("Model/Player.fbx"));
 }
 
 void Player::Update(float deltaTime)

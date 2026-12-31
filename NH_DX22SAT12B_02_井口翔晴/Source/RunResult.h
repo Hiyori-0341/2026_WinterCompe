@@ -2,6 +2,8 @@
 #define __RUN_RESULT_H__
 
 #include "Inventory.h"
+#include <optional>
+#include "QuestData.h"
 
 enum class RunEnd
 {
@@ -16,6 +18,10 @@ struct RunResult
 	int reachedFloor = 1;
 	Inventory carried;			//持ち帰ったアイテム
 	Inventory lost;				//探索中に失ったアイテム
+
+	std::optional<QuestID> quest;
+
+	int normalEnemyKills = 0;
 };
 
 #endif

@@ -6,6 +6,7 @@ namespace
     const ConsumableData DATA[] =
     {
         { u8"‰ñ•œ–ò", 30.0f },
+		{ u8"‰ž‹}‰ñ•œ–ò", 30.0f, true },
 	};
 
     static_assert(

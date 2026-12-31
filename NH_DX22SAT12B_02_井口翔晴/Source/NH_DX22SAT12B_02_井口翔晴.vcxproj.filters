@@ -103,6 +103,9 @@
     <Filter Include="GamePlay\Weapon">
       <UniqueIdentifier>{772d9021-36bc-49c0-b85a-1c6adf37a7e5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GamePlay\Data">
+      <UniqueIdentifier>{dc930499-00fa-486a-a818-d58f66b5b634}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -348,11 +351,21 @@
     <ClCompile Include="MenuWindow.cpp">
       <Filter>UI</Filter>
     </ClCompile>
-    <ClCompile Include="ConsumableData.cpp" />
-    <ClCompile Include="ConsumableFactory.cpp" />
-    <ClCompile Include="ItemActionWindow.cpp" />
-    <ClCompile Include="PlayerInput.cpp" />
-    <ClCompile Include="RowMouseInput.cpp" />
+    <ClCompile Include="ConsumableData.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="ConsumableFactory.cpp">
+      <Filter>GamePlay\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemActionWindow.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerInput.cpp">
+      <Filter>GamePlay\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="RowMouseInput.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
     <ClCompile Include="WeaponData.cpp">
       <Filter>GamePlay\Weapon</Filter>
     </ClCompile>
@@ -365,7 +378,24 @@
     <ClCompile Include="FloorItemGenerator.cpp">
       <Filter>GamePlay\Floor</Filter>
     </ClCompile>
-    <ClCompile Include="WeaponStatusWindow.cpp" />
+    <ClCompile Include="WeaponStatusWindow.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneBuildSelect.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneTown.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="BuildData.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="QuestData.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSession.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -620,12 +650,24 @@
     <ClInclude Include="MenuWindow.h">
       <Filter>UI</Filter>
     </ClInclude>
-    <ClInclude Include="ConsumableData.h" />
-    <ClInclude Include="ConsumableFactory.h" />
-    <ClInclude Include="ConsumableItem.h" />
-    <ClInclude Include="ItemActionWindow.h" />
-    <ClInclude Include="PlayerInput.h" />
-    <ClInclude Include="RowMouseInput.h" />
+    <ClInclude Include="ConsumableData.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsumableFactory.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsumableItem.h">
+      <Filter>GamePlay\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemActionWindow.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerInput.h">
+      <Filter>GamePlay\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="RowMouseInput.h">
+      <Filter>Input</Filter>
+    </ClInclude>
     <ClInclude Include="WeaponData.h">
       <Filter>GamePlay\Weapon</Filter>
     </ClInclude>
@@ -641,7 +683,27 @@
     <ClInclude Include="FloorItemGenerator.h">
       <Filter>GamePlay\Floor</Filter>
     </ClInclude>
-    <ClInclude Include="WeaponStatusWindow.h" />
+    <ClInclude Include="WeaponStatusWindow.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="RunStartConfig.h">
+      <Filter>GamePlay\State</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneBuildSelect.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneTown.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildData.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="QuestData.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSession.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AimInput.cpp">

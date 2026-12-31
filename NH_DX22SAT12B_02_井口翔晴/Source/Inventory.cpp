@@ -1,13 +1,22 @@
 #include "Inventory.h"
 
-void Inventory::AddMaterial(MaterialID id, int count)
+
+bool Inventory::AddMaterial(
+    MaterialID id,
+    int count)
 {
-	const auto index = static_cast<std::size_t>(id);
+    const auto index =
+        static_cast<std::size_t>(id);
 
-	// ”ÍˆÍŠO‚Ìê‡‚Í‰½‚à‚µ‚È‚¢
-	if (index >= m_materials.size() || count <= 0)	return;
+    if (index >= m_materials.size() ||
+        !CanAdd(count))
+    {
+        return false;
+    }
 
-	m_materials[static_cast<size_t>(id)] += count;
+    m_materials[index] += count;
+
+    return true;
 }
 
 bool Inventory::RemoveMaterial(MaterialID id, int count)
@@ -46,16 +55,22 @@ void Inventory::Clear()
 	m_consumables.fill(0);
 }
 
-void Inventory::AddConsumable(ConsumableID id, int count)
+bool Inventory::AddConsumable(
+    ConsumableID id,
+    int count)
 {
-    const auto index = static_cast<std::size_t>(id);
+    const auto index =
+        static_cast<std::size_t>(id);
 
-    if (index >= m_consumables.size() || count <= 0)
+    if (index >= m_consumables.size() ||
+        !CanAdd(count))
     {
-        return;
+        return false;
     }
 
     m_consumables[index] += count;
+
+    return true;
 }
 
 bool Inventory::RemoveConsumable(ConsumableID id, int count)
@@ -74,6 +89,25 @@ bool Inventory::RemoveConsumable(ConsumableID id, int count)
 
     m_consumables[index] -= count;
     return true;
+}
+
+void Inventory::RemoveExpiredAfterRun()
+{
+    for (std::size_t i = 0;
+        i < m_consumables.size();
+        ++i)
+    {
+        const auto id =
+            static_cast<ConsumableID>(i);
+
+        const auto* data =
+            FindConsumableData(id);
+
+        if (data && data->expiresAfterRun)
+        {
+            m_consumables[i] = 0;
+        }
+    }
 }
 
 int Inventory::GetConsumableCount(ConsumableID id) const
@@ -103,4 +137,32 @@ int Inventory::GetTotalItemCount() const
     }
 
     return total;
+}
+
+int Inventory::GetCapacity() const
+{
+    return ITEM_CAPACITY;
+}
+
+int Inventory::GetFreeSlotCount() const
+{
+    const int used = GetTotalItemCount();
+
+    if (used >= ITEM_CAPACITY)
+    {
+        return 0;
+    }
+
+    return ITEM_CAPACITY - used;
+}
+
+bool Inventory::CanAdd(int count) const
+{
+    return count > 0 &&
+        count <= GetFreeSlotCount();
+}
+
+bool Inventory::IsFull() const
+{
+    return GetFreeSlotCount() == 0;
 }

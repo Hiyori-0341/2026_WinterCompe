@@ -1,6 +1,7 @@
 #pragma once
 #include "Inventory.h"
 #include "RunResult.h"
+#include "QuestData.h"
 
 // ŠK‘w‚Ìí—Ş
 enum class FloorType
@@ -18,6 +19,10 @@ struct RunState
 
 	int floor = 1;
 	unsigned int baseSeed = 12345u;
+
+	std::optional<QuestID> quest;
+
+	int normalEnemyKills = 0;
 
 	static constexpr int MAX_FLOOR = 6;
 	static constexpr int BOSS_INTERVAL = 2;
@@ -41,12 +46,29 @@ struct RunState
 
 	RunResult MakeResult(RunEnd end) const
 	{
-		RunResult result;
+		RunResult result{};
+
 		result.end = end;
 		result.reachedFloor = floor;
-		if (end == RunEnd::Died)	result.lost = inventory;
-		else						result.carried = inventory;
+
+		// Œ‹‰Ê‚Ö“n‚·‚¿•¨‚¾‚¯‚ğ®—‚·‚é
+		Inventory remaining = inventory;
+		remaining.RemoveExpiredAfterRun();
+
+		if (end == RunEnd::Died)
+		{
+			result.lost = remaining;
+		}
+		else
+		{
+			result.carried = remaining;
+		}
+
+		result.quest = quest;
+		result.normalEnemyKills = normalEnemyKills;
 
 		return result;
 	}
+
+
 };

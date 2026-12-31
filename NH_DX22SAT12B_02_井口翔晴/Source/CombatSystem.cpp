@@ -30,7 +30,8 @@ namespace
     // ƒvƒŒƒCƒ„[’e‚Æ“G
     void CheckPlayerBullets(
         BulletList& bullets,
-        const EnemyList& enemies)
+        const EnemyList& enemies,
+        CombatResult& result)
     {
         for (auto& bullet : bullets)
         {
@@ -53,6 +54,13 @@ namespace
                 bullet.Kill();
                 enemy->TakeDamage(
                     bullet.GetDamage());
+
+                // ƒ‹[ƒvæ“ª‚Å¶‘¶Šm”FÏ‚İ‚È‚Ì‚ÅA
+                // ‚±‚±‚Å€–S‚µ‚½ê‡‚¾‚¯1‰ñ”‚¦‚é
+                if (!enemy->IsAlive() && !enemy->IsBoss())
+                {
+                    ++result.normalEnemiesDefeated;
+                }
 
                 // ’Êí’e‚Í1‘Ì‚É–½’†‚µ‚½‚çI—¹
                 break;
@@ -153,7 +161,10 @@ CombatResult CombatSystem::Resolve(
 	CheckBulletWalls(playerBullets, map);
 	CheckBulletWalls(enemyBullets, map);
 
-	CheckPlayerBullets(playerBullets, enemies);
+    CheckPlayerBullets(
+        playerBullets,
+        enemies,
+        result);
 
     // –³“G’†‚Ì“G’e‚Í’Ê‰ß‚³‚¹‚é
     if (player.GetHealth().IsDead() ||

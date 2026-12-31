@@ -91,8 +91,7 @@ void DropManager::Update(
                     return false;
                 }
 
-                inventory.AddMaterial(*material, 1);
-                return true;
+                return inventory.AddMaterial(*material, 1);
             }
 
             if (const auto* consumable =
@@ -103,8 +102,7 @@ void DropManager::Update(
                     return false;
                 }
 
-                inventory.AddConsumable(*consumable, 1);
-                return true;
+                return inventory.AddConsumable(*consumable, 1);
             }
 
             return false;

@@ -173,10 +173,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BuildData.cpp" />
     <ClCompile Include="ConsumableData.cpp" />
     <ClCompile Include="ConsumableFactory.cpp" />
     <ClCompile Include="FloorItemGenerator.cpp" />
     <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="GameSession.cpp" />
     <ClCompile Include="HealingPotion.cpp" />
     <ClCompile Include="InventoryWindow.cpp" />
     <ClCompile Include="ItemActionWindow.cpp" />
@@ -229,12 +231,15 @@
     <ClCompile Include="ModelRenderer.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerInput.cpp" />
+    <ClCompile Include="QuestData.cpp" />
     <ClCompile Include="ReturnGate.cpp" />
     <ClCompile Include="RowMouseInput.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SceneBuildSelect.cpp" />
     <ClCompile Include="SceneGame.cpp" />
     <ClCompile Include="SceneGameOver.cpp" />
     <ClCompile Include="SceneResult.cpp" />
+    <ClCompile Include="SceneTown.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderList.cpp" />
     <ClCompile Include="Sprite.cpp" />
@@ -255,11 +260,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BossHealthInfo.h" />
+    <ClInclude Include="BuildData.h" />
     <ClInclude Include="ConsumableData.h" />
     <ClInclude Include="ConsumableFactory.h" />
     <ClInclude Include="ConsumableItem.h" />
     <ClInclude Include="FloorItemGenerator.h" />
     <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="GameSession.h" />
     <ClInclude Include="HealingPotion.h" />
     <ClInclude Include="InventoryItem.h" />
     <ClInclude Include="InventoryWindow.h" />
@@ -294,7 +301,11 @@
     <ClInclude Include="EnemyPathing.h" />
     <ClInclude Include="EnemyShooter.h" />
     <ClInclude Include="PlayerInput.h" />
+    <ClInclude Include="QuestData.h" />
     <ClInclude Include="RowMouseInput.h" />
+    <ClInclude Include="RunStartConfig.h" />
+    <ClInclude Include="SceneBuildSelect.h" />
+    <ClInclude Include="SceneTown.h" />
     <ClInclude Include="ShotRequest.h" />
     <ClInclude Include="FloorRule.h" />
     <ClInclude Include="FloorWorld.h" />

@@ -11,6 +11,7 @@ class DungeonMap;
 struct CombatResult
 {
 	bool playerDamaged = false;
+	int normalEnemiesDefeated = 0;
 };
 
 class CombatSystem

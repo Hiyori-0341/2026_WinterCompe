@@ -3,8 +3,19 @@
 #include "Scene.h"
 #include "SceneFade.h"
 #include "RunResult.h"
+#include "RunStartConfig.h"
+#include "GameSession.h"
 
-enum class SceneType { Title, Game, GameOver, Result };
+// ÉVÅ[ÉìÇÃéÌóﬁ
+enum class SceneType
+{
+    Title,
+    Town,
+    BuildSelect,
+    Game,
+    GameOver,
+    Result
+};
 
 class SceneManager
 {
@@ -19,7 +30,21 @@ public:
     void SetRunResult(const RunResult& result);
     const RunResult& GetRunResult() const;
 
+    bool RequestStartRun(const RunStartConfig& config);
+
+    const RunStartConfig& GetRunStartConfig() const;
+
+    const GameSession& GetGameSession() const;
+
+    bool RequestStartBuild(
+        BuildID id,
+        unsigned int seed);
+
+    bool SelectBuild(BuildID id);
+    bool AcceptQuest(QuestID id);
 private:
+    GameSession m_gameSession;
+
     std::unique_ptr<Scene> CreateScene(SceneType type);
     std::unique_ptr<Scene> m_scene;
     SceneFade m_fade;
@@ -28,4 +53,5 @@ private:
     SceneType m_next = SceneType::Title;
 
 	RunResult m_runResult;
+    RunStartConfig m_runStartConfig{};
 };

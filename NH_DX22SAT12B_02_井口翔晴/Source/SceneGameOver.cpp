@@ -25,14 +25,17 @@ void SceneGameOver::Update()
 	// リトライ
 	if (input.IsTrigger(InputAction::Decide))
 	{
-		SceneManager::Instance().RequestChange(SceneType::Game);
+		SceneManager::Instance()
+			.RequestChange(SceneType::Town);
+
 		return;
 	}
 
 	// タイトルに戻る
 	if (input.IsTrigger(InputAction::Cancel))
 	{
-		SceneManager::Instance().RequestChange(SceneType::Title);
+		SceneManager::Instance()
+			.RequestChange(SceneType::Title);
 	}
 }
 
