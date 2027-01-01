@@ -83,7 +83,7 @@ void SceneTown::Update()
 			std::random_device rd;
 			unsigned int seed = rd();
 
-            if (!manager.RequestStartBuild(id, 12345u))
+            if (!manager.RequestStartBuild(id, seed))
             {
                 MessageBoxA(
                     nullptr,
