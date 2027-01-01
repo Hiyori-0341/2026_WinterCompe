@@ -34,6 +34,20 @@ bool DungeonMap::IsFloor(int x, int y) const
 	return Get(x,y) == TileType::Floor;
 }
 
+bool DungeonMap::IsRoom(int x, int y) const
+{
+	for (const auto& room : rooms)
+	{
+		if (x >= room.x && x < room.x + room.width &&
+			y >= room.y && y < room.y + room.height)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void DungeonMap::Set(int x, int y, TileType type)
 {
 	if (!InBounds(x, y)) return;

@@ -49,6 +49,8 @@ public:
 	TileType Get(int x, int y) const;
 	bool IsFloor(int x, int y) const;
 
+	bool IsRoom(int x, int y) const;
+
 	// ”ÍˆÍŠO‚Í‰½‚à‚µ‚È‚¢
 	void Set(int x, int y, TileType type);
 	void FillRect(int x, int y, int width, int height, TileType type);

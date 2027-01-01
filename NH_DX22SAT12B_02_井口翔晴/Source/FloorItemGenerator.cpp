@@ -69,10 +69,17 @@ bool FloorItemGenerator::Generate(
     {
         for (int x = 0; x < map.GetWidth(); ++x)
         {
+			// °‚Å‚È‚¢êŠ‚ÍŒó•â‚É‚µ‚È‚¢
             if (!map.IsFloor(x, y))
             {
                 continue;
             }
+
+            // ’Ê˜H‚É”z’u‚µ‚È‚¢
+            if (!map.IsRoom(x, y))
+            {
+                continue;
+			}
 
             if (IsNear(
                 x, y,

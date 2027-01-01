@@ -79,6 +79,10 @@ void SceneTown::Update()
             const BuildID id =
                 manager.GetGameSession().GetSelectedBuild();
 
+            // ƒ‰ƒ“ƒ_ƒ€—”‚Ì¶¬
+			std::random_device rd;
+			unsigned int seed = rd();
+
             if (!manager.RequestStartBuild(id, 12345u))
             {
                 MessageBoxA(
