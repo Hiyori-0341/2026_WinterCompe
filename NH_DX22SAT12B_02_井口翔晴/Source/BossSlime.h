@@ -4,6 +4,7 @@
 
 class BossSlime final : public BossEnemy
 {
+    friend class SuspendSystem;
 public:
 	explicit BossSlime(const DirectX::XMFLOAT3& pos);
 

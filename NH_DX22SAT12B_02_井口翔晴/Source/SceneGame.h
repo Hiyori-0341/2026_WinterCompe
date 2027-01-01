@@ -41,13 +41,15 @@ public:
 
 class SceneGame final : public Scene
 {
+    friend class SuspendSystem;
 public:
-    explicit SceneGame(const RunStartConfig& config);
+    explicit SceneGame(const RunStartConfig& config, bool buildFirstFloor = true);
     ~SceneGame() override;
     void Update() override;
     void Draw() override;
 
 private:
+    bool m_initialized = false;
     GameCamera m_camera;
 
     float m_x = 0.0f;

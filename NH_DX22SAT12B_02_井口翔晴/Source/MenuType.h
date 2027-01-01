@@ -8,6 +8,7 @@ enum class MenuPage
 	ItemAction,
 	Status,
 	Exit,
+    Suspend,
 };
 
 // InputManager‚Å“ü—Í‚ğó‚¯æ‚é‚½‚ß‚Ì\‘¢‘Ì

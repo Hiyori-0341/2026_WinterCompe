@@ -49,7 +49,7 @@ DemoCamera::DemoCamera()
 }
 
 
-SceneGame::SceneGame(const RunStartConfig& config)
+SceneGame::SceneGame(const RunStartConfig& config, bool buildFirstFloor)
 {
     // マップや床アイテムの生成に使う
     m_run.baseSeed = config.baseSeed;
@@ -60,7 +60,8 @@ SceneGame::SceneGame(const RunStartConfig& config)
     // 応急回復薬を配布する前に受け取る
     m_run.inventory = config.initialInventory;
 
-    if (!m_player.Init(config.initialWeapon))
+    const bool playerReady = m_player.Init(config.initialWeapon);
+    if (!playerReady)
     {
         MessageBoxA(
             nullptr,
@@ -74,7 +75,8 @@ SceneGame::SceneGame(const RunStartConfig& config)
 	m_enemyBullets.SetColor({ 1.0f, 0.6f, 0.1f, 1.0f });
 
 
-    if (!m_menuRenderer.Init())
+    const bool menuReady = m_menuRenderer.Init();
+    if (!menuReady)
     {
         MessageBoxA(
             nullptr,
@@ -106,7 +108,8 @@ SceneGame::SceneGame(const RunStartConfig& config)
         }
     }
 
-    StartFloor(1);
+    m_initialized = playerReady && menuReady;
+    if (buildFirstFloor) StartFloor(1);
 }
 
 SceneGame::~SceneGame()
@@ -204,6 +207,12 @@ void SceneGame::Update()
                 0.0f,
                 m_player.GetHealth(),
                 m_run.floor);
+        }
+
+        if (m_menu.ConsumeSuspendRequest())
+        {
+            SceneManager::Instance().SuspendGame(*this);
+            return;
         }
 
         if (menuHandled)

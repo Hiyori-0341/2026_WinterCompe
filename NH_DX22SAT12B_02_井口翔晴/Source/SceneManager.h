@@ -6,6 +6,9 @@
 #include "RunStartConfig.h"
 #include "GameSession.h"
 
+class SceneGame;
+struct SuspendData;
+
 // ÉVÅ[ÉìÇÃéÌóﬁ
 enum class SceneType
 {
@@ -28,6 +31,8 @@ public:
     bool NewGame();
     bool ContinueGame();
     bool SaveGame();
+    bool SuspendGame(const SceneGame& game);
+    bool ResumeGame();
     void Shutdown();
     void RequestChange(SceneType type);
     void Update();
@@ -57,6 +62,7 @@ public:
         QuestInstanceID id);
 private:
     GameSession m_gameSession;
+    std::shared_ptr<SuspendData> m_resumeData;
 
     std::unique_ptr<Scene> CreateScene(SceneType type);
     std::unique_ptr<Scene> m_scene;

@@ -178,6 +178,9 @@
     <ClCompile Include="ConsumableFactory.cpp" />
     <ClCompile Include="FloorItemGenerator.cpp" />
     <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="SuspendData.cpp" />
+    <ClCompile Include="SuspendStorage.cpp" />
+    <ClCompile Include="SuspendSystem.cpp" />
     <ClCompile Include="SaveSystem.cpp" />
     <ClCompile Include="GameSession.cpp" />
     <ClCompile Include="HealingPotion.cpp" />
@@ -272,6 +275,8 @@
     <ClInclude Include="ConsumableItem.h" />
     <ClInclude Include="FloorItemGenerator.h" />
     <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="SuspendData.h" />
+    <ClInclude Include="SuspendSystem.h" />
     <ClInclude Include="SaveSystem.h" />
     <ClInclude Include="GameSession.h" />
     <ClInclude Include="HealingPotion.h" />

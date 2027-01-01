@@ -19,6 +19,7 @@ class DungeonMap;
 // 3.•Ç‚É‚ß‚è‚ñ‚Å‚¢‚éê‡‚Í‰Ÿ‚µo‚·
 class Enemy
 {
+    friend class SuspendSystem;
 public:
 	Enemy(const DirectX::XMFLOAT3& pos, const EnemyData& data);
 	virtual ~Enemy() = default;

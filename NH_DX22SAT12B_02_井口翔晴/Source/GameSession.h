@@ -13,6 +13,7 @@ struct RunResult;
 // ƒV[ƒ“‚ğØ‚è‘Ö‚¦‚Ä‚à•Û‚·‚éƒQ[ƒ€î•ñ
 class GameSession
 {
+    friend class SuspendSystem;
 public:
     void Reset();
 

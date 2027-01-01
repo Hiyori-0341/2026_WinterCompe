@@ -10,6 +10,7 @@ class Camera;
 
 class Player
 {
+    friend class SuspendSystem;
 public:
 	Player();
 	~Player();

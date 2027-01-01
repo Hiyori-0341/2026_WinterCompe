@@ -11,6 +11,7 @@ class Camera;
 
 class FloorWorld
 {
+    friend class SuspendSystem;
 public:
 	void Build(const FloorRule& rule, unsigned int seed);
 

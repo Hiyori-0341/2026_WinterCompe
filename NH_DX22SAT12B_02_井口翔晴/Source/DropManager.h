@@ -9,6 +9,7 @@ class Inventory;
 
 class DropManager
 {
+    friend class SuspendSystem;
 public:
 	void Clear();
 

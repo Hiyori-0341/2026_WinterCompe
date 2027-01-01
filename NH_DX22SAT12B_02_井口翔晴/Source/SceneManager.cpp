@@ -8,6 +8,7 @@
 #include "SceneQuest.h"
 #include "SceneShop.h"
 #include "SaveSystem.h"
+#include "SuspendSystem.h"
 #include "SceneWarehouse.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
@@ -17,6 +18,7 @@ bool SceneManager::Init()
     Shutdown();
 
     m_gameSession.Reset();
+    m_resumeData.reset();
     m_runStartConfig = {};
     m_runResult = {};
 
@@ -26,7 +28,18 @@ bool SceneManager::Init()
 }
 std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 {
-    if (type == SceneType::Game)        return std::make_unique<SceneGame>(m_runStartConfig);
+    if (type == SceneType::Game)
+    {
+        if (!m_resumeData) return std::make_unique<SceneGame>(m_runStartConfig);
+        auto data = std::move(m_resumeData);
+        auto game = std::make_unique<SceneGame>(m_runStartConfig, false);
+        std::string error;
+        if (SuspendSystem::Restore(*game, *data, error)
+            && SuspendSystem::Remove(error) && m_gameSession.BeginRun())
+            return game;
+        MessageBoxA(nullptr, error.c_str(), "Cannot resume exploration", MB_OK | MB_ICONERROR);
+        return std::make_unique<SceneTitle>();
+    }
     if (type == SceneType::GameOver)    return std::make_unique<SceneGameOver>();
 	if (type == SceneType::Result)      return std::make_unique<SceneResult>();
 	if (type == SceneType::BuildSelect) return std::make_unique<SceneBuildSelect>();
@@ -275,6 +288,11 @@ bool SceneManager::NewGame()
     GameSession next;
     next.Reset();
     std::string error;
+    if (!SuspendSystem::Remove(error))
+    {
+        MessageBoxA(nullptr, error.c_str(), "Cannot discard suspend data", MB_OK | MB_ICONERROR);
+        return false;
+    }
     if (!SaveSystem::Save(next, error))
     {
         MessageBoxA(nullptr, error.c_str(), "Cannot start a new game", MB_OK | MB_ICONERROR);
@@ -291,13 +309,50 @@ bool SceneManager::ContinueGame()
 {
     if (m_transition != Transition::None) return false;
     std::string error;
-    if (!SaveSystem::Load(m_gameSession, error))
+    GameSession next; next.Reset();
+    if (!SaveSystem::Load(next, error) || !SuspendSystem::Remove(error))
     {
         MessageBoxA(nullptr, error.c_str(), "Load failed - save file was not changed", MB_OK | MB_ICONERROR);
         return false;
     }
+    m_gameSession = std::move(next);
+    m_resumeData.reset();
     m_runStartConfig = {};
     m_runResult = {};
     RequestChange(SceneType::Town);
+    return true;
+}
+
+bool SceneManager::SuspendGame(const SceneGame& game)
+{
+    if (m_transition != Transition::None) return false;
+    std::string error;
+    if (!SuspendSystem::Save(game, m_gameSession, error))
+    {
+        MessageBoxA(nullptr, error.c_str(), "Suspend failed - exploration can continue", MB_OK | MB_ICONERROR);
+        return false;
+    }
+    RequestChange(SceneType::Title);
+    return true;
+}
+
+bool SceneManager::ResumeGame()
+{
+    if (m_transition != Transition::None) return false;
+    auto data = std::make_shared<SuspendData>();
+    GameSession next; next.Reset();
+    std::string error;
+    if (!SuspendSystem::Read(*data, error) || !SaveSystem::Deserialize(next, data->session, error))
+    {
+        MessageBoxA(nullptr, error.c_str(), "Suspend load failed - file was not changed", MB_OK | MB_ICONERROR);
+        return false;
+    }
+    m_gameSession = std::move(next);
+    m_runStartConfig = {};
+    m_runStartConfig.initialWeapon = static_cast<WeaponID>(data->weapon.id);
+    m_runStartConfig.initialEmergencyPotionCount = 0;
+    m_runResult = {};
+    m_resumeData = std::move(data);
+    RequestChange(SceneType::Game);
     return true;
 }

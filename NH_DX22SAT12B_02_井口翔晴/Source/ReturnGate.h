@@ -5,6 +5,7 @@ class Camera;
 
 class ReturnGate final
 {
+    friend class SuspendSystem;
 public:
 	void Place(int tileX, int tileY);
 	void Clear();

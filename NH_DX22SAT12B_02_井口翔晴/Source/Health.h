@@ -3,6 +3,7 @@
 // 体力を管理するクラス、プレイヤー、敵の両方で使用可能
 class Health
 {
+    friend class SuspendSystem;
 public:
 	explicit Health(float maxValue);
 

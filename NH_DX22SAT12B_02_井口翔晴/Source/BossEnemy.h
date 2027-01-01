@@ -20,6 +20,7 @@ struct BossActionTiming
 
 class BossEnemy : public Enemy
 {
+    friend class SuspendSystem;
 public:
 	bool IsBoss() const override final;
 

@@ -6,6 +6,7 @@ class Camera;
 
 class PlayerInput
 {
+    friend class SuspendSystem;
 
 public:
 	void Reset();

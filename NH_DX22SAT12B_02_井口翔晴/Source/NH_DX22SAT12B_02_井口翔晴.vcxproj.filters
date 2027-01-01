@@ -405,6 +405,15 @@
     <ClCompile Include="SaveSystem.cpp">
       <Filter>GamePlay\Data</Filter>
     </ClCompile>
+    <ClCompile Include="SuspendSystem.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="SuspendStorage.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="SuspendData.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
     <ClCompile Include="SceneWareHouse.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
@@ -729,6 +738,12 @@
       <Filter>GamePlay\Data</Filter>
     </ClInclude>
     <ClInclude Include="SaveSystem.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="SuspendSystem.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="SuspendData.h">
       <Filter>GamePlay\Data</Filter>
     </ClInclude>
     <ClInclude Include="SceneWareHouse.h">

@@ -23,6 +23,7 @@ public:
 		const WeaponInstance& equipped,
 		const StatusDisplayInfo& statusInfo);
 
+    bool ConsumeSuspendRequest();
 	void Close();
 	bool IsOpen() const;
 
@@ -34,6 +35,8 @@ public:
 	void FinishItemAction(const Inventory& inventory);
 
 private:
+    bool m_suspendYes = false;
+    bool m_pendingSuspend = false;
 	MenuWindow m_window;
 	InventoryWindow m_inventoryWindow;
 	ItemActionWindow m_actionWindow;
