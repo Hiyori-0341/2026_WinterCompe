@@ -16,6 +16,7 @@ class Health;
 // 生成、更新、描画、弾との当たり判定、接触ダメージ、死んだ敵の削除を行う
 class EnemyManager
 {
+    friend class SuspendSystem;
 public:
 	EnemyManager();
 

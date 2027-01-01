@@ -4,6 +4,7 @@
 // —\”õ“®ìŒã‚É‚Ü‚Á‚·‚®“Ëi‚·‚é“G
 class EnemyCharger final : public Enemy
 {
+    friend class SuspendSystem;
 public:
 	explicit EnemyCharger(const DirectX::XMFLOAT3& pos);
 

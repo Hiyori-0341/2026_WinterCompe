@@ -70,6 +70,11 @@ bool GameMenu::Update(
 				m_inventoryWindow.Open(inventory);
 				m_pages.push_back(MenuPage::Inventory);
 			}
+            else if (selected == MenuPage::Suspend)
+            {
+                m_suspendYes = false;
+                m_pages.push_back(MenuPage::Suspend);
+            }
 
 			// 遷移先で同じ決定入力を処理しない
 			return true;
@@ -81,6 +86,16 @@ bool GameMenu::Update(
 				input.up ? -1 : 1);
 		}
 	}
+    else if (current == MenuPage::Suspend)
+    {
+        if (input.decide)
+        {
+            if (m_suspendYes) m_pendingSuspend = true;
+            else m_pages.pop_back();
+            return true;
+        }
+        if (input.up != input.down) m_suspendYes = !m_suspendYes;
+    }
 	else if (current == MenuPage::Inventory)
 	{
 		if (input.decide)
@@ -156,6 +171,8 @@ bool GameMenu::Update(
 
 void GameMenu::Close()
 {
+    m_pendingSuspend = false;
+    m_suspendYes = false;
 	m_statusWindow.Close();
 	m_pages.clear();
 	m_actionTarget.reset();
@@ -197,6 +214,17 @@ void GameMenu::Draw(MenuRenderer& renderer) const
 	{
 		m_statusWindow.Draw(renderer);
 	}
+    if (current == MenuPage::Suspend)
+    {
+        renderer.BeginWindow();
+        renderer.DrawPanel({350,180,850,340});
+        renderer.DrawLabel(u8"探索を保存してタイトルへ戻りますか？", {380,220},24);
+        renderer.DrawLabel(u8"再開が成功すると中断データは消費されます。", {380,270},20);
+        renderer.DrawLabel(u8"はい", {430,350},24);
+        renderer.DrawLabel(u8"いいえ", {430,410},24);
+        renderer.DrawCursor({390,m_suspendYes?354.0f:414.0f,16,16});
+        renderer.EndWindow();
+    }
 }
  
 MenuPage GameMenu::GetSelectedPage() const
@@ -226,4 +254,10 @@ void GameMenu::FinishItemAction(const Inventory& inventory)
 
 	m_pages.pop_back();
 	m_inventoryWindow.Refresh(inventory);
+}
+bool GameMenu::ConsumeSuspendRequest()
+{
+    const bool requested=m_pendingSuspend;
+    m_pendingSuspend=false;
+    return requested;
 }

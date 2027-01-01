@@ -35,6 +35,7 @@ struct Room
 /// </summary>
 class DungeonMap
 {
+    friend class SuspendSystem;
 public:
 	DungeonMap();
 	DungeonMap(int width, int height);

@@ -8,6 +8,7 @@
 
 class WeaponInstance
 {
+    friend class SuspendSystem;
 public:
     // Šî€’l‚»‚Ì‚Ü‚Ü‚Å¶¬‚·‚é
     bool Init(WeaponID id);

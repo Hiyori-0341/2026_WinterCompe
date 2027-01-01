@@ -16,7 +16,8 @@ namespace
 		{ u8"ステータス・装備", MenuPage::Status },
 		{ u8"インベントリ", MenuPage::Inventory },
 		{ u8"オプション", MenuPage::Options },
-		{ u8"終了", MenuPage::Exit },
+		{ u8"中断して保存", MenuPage::Suspend },
+        { u8"終了", MenuPage::Exit },
 	};
 
 	constexpr float PANEL_X		=  40.0f;

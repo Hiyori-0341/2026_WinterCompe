@@ -129,15 +129,7 @@ bool SaveSystem::Save(const GameSession& s, std::string& error, const std::files
     error.clear();
     try
     {
-        Require(!s.m_runInProgress);
-        Json j = {{"version",1},{"money",s.m_money},{"selectedBuild",static_cast<int>(s.m_selectedBuild)},
-            {"nextQuestID",s.m_nextQuestID},{"bag",WriteInventory(s.m_townInventory)},
-            {"warehouse",WriteInventory(s.m_warehouse)},{"unlocked",s.m_unlockedBuilds}};
-        std::ostringstream rng; rng << s.m_questRandom; j["random"] = rng.str();
-        j["quests"] = Json::array(); j["history"] = Json::array();
-        for (const auto& q : s.m_questBook.m_quests) j["quests"].push_back(WriteQuest(q));
-        for (const auto& q : s.m_questBook.m_history) j["history"].push_back(WriteQuest(q));
-        const auto content = j.dump(2); Require(content.size() <= 8 * 1024 * 1024);
+        const auto content = Serialize(s); Require(content.size() <= 8 * 1024 * 1024);
         if (!path.parent_path().empty()) std::filesystem::create_directories(path.parent_path());
         auto temporary = path; temporary += L".tmp";
         { std::ofstream out(temporary,std::ios::binary|std::ios::trunc); out << content; out.flush(); Require(out.good()); out.close(); Require(!out.fail()); }
@@ -155,6 +147,32 @@ bool SaveSystem::Load(GameSession& s, std::string& error, const std::filesystem:
         Require(!s.m_runInProgress && std::filesystem::file_size(path) <= 8 * 1024 * 1024);
         std::ifstream input(path,std::ios::binary); Require(input.good()); Json j; input >> j;
         input >> std::ws; Require(input.eof());
+        return Deserialize(s, j.dump(), error);
+    }
+    catch (const std::exception& e) { error = e.what(); return false; }
+}
+
+std::string SaveSystem::Serialize(const GameSession& s)
+{
+        Require(!s.m_runInProgress);
+        Json j = {{"version",1},{"money",s.m_money},{"selectedBuild",static_cast<int>(s.m_selectedBuild)},
+            {"nextQuestID",s.m_nextQuestID},{"bag",WriteInventory(s.m_townInventory)},
+            {"warehouse",WriteInventory(s.m_warehouse)},{"unlocked",s.m_unlockedBuilds}};
+        std::ostringstream rng; rng << s.m_questRandom; j["random"] = rng.str();
+        j["quests"] = Json::array(); j["history"] = Json::array();
+        for (const auto& q : s.m_questBook.m_quests) j["quests"].push_back(WriteQuest(q));
+        for (const auto& q : s.m_questBook.m_history) j["history"].push_back(WriteQuest(q));
+        return j.dump(2);
+
+}
+
+bool SaveSystem::Deserialize(GameSession& s, const std::string& data, std::string& error)
+{
+    error.clear();
+    try
+    {
+        Require(!s.m_runInProgress);
+        const auto j = Json::parse(data);
         Require(Number(j.at("version"),1,1) == 1);
         GameSession next; next.Reset();
         next.m_money = Number(j.at("money"),0,(std::numeric_limits<std::int64_t>::max)());
@@ -169,7 +187,7 @@ bool SaveSystem::Load(GameSession& s, std::string& error, const std::filesystem:
         next.m_questBook.Clear(); std::set<QuestInstanceID> ids; QuestInstanceID maxID = 0; int active = 0;
         for (const auto* name : {"quests","history"})
         {
-            const auto& list = j.at(name); Require(list.is_array() && list.size() <= 10000);
+            const auto& list = j.at(name); Require(list.is_array());
             for (const auto& entry : list)
             {
                 auto q = ReadQuest(entry); Require(ids.insert(q.id).second); maxID = (std::max)(maxID,q.id);

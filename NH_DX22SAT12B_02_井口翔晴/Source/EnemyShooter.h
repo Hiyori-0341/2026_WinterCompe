@@ -3,6 +3,7 @@
 
 class EnemyShooter : public Enemy
 {
+    friend class SuspendSystem;
 public:
 	explicit EnemyShooter(const DirectX::XMFLOAT3& pos);
 

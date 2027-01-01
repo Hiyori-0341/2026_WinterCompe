@@ -5,6 +5,7 @@
 // ”­Œ©‚·‚é‘O‚Í‚»‚Ìê‚Å“®‚©‚È‚¢‚ªA”­Œ©‚·‚é‚Æ’ÇÕ‚³‚ê‚é
 class EnemyChaser final : public Enemy
 {
+    friend class SuspendSystem;
 public:
 	explicit EnemyChaser(const DirectX::XMFLOAT3& pos);
 	

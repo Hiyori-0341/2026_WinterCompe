@@ -7,6 +7,7 @@ class Camera;
 
 class BulletManager
 {
+    friend class SuspendSystem;
 public:
 	void Spawn(const ShotRequest& shot);
 

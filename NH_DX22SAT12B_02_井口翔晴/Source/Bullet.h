@@ -7,6 +7,7 @@
 /// </summary>
 class Bullet
 {
+    friend class SuspendSystem;
 public:
 	Bullet(const ShotRequest& shot);
 
