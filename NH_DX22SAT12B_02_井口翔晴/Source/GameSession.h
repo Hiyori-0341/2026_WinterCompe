@@ -1,5 +1,6 @@
 #pragma once
 #include <optional>
+#include <array>
 
 #include "BuildData.h"
 #include "QuestData.h"
@@ -18,6 +19,9 @@ public:
     BuildID GetSelectedBuild() const;
 
     bool SelectBuild(BuildID id);
+    bool IsBuildUnlocked(BuildID id) const;
+    BuildUnlockResult UnlockBuild(BuildID id);
+    std::vector<BuildID> GetUnlockedBuildIDs() const;
 
     void ApplyRunResult(const RunResult& result);
 
@@ -45,10 +49,12 @@ public:
     QuestReportResult ReportQuest(QuestInstanceID id);
 
 private:
+    friend class SaveSystem;
     void RefreshUnacceptedQuests();
     void RefillQuestSlots();
 
     BuildID m_selectedBuild = BuildID::Standard;
+    std::array<bool, static_cast<std::size_t>(BuildID::Count)> m_unlockedBuilds{};
     QuestBook m_questBook;
 
     QuestInstanceID m_nextQuestID = 1;

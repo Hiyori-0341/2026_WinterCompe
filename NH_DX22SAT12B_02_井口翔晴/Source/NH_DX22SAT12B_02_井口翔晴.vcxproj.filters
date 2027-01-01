@@ -387,6 +387,9 @@
     <ClCompile Include="SceneBuildSelect.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
+    <ClCompile Include="SceneShop.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
     <ClCompile Include="SceneTown.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
@@ -397,6 +400,9 @@
       <Filter>GamePlay\Data</Filter>
     </ClCompile>
     <ClCompile Include="GameSession.cpp">
+      <Filter>GamePlay\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveSystem.cpp">
       <Filter>GamePlay\Data</Filter>
     </ClCompile>
     <ClCompile Include="SceneWareHouse.cpp">
@@ -707,6 +713,9 @@
     <ClInclude Include="SceneBuildSelect.h">
       <Filter>Scene</Filter>
     </ClInclude>
+    <ClInclude Include="SceneShop.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
     <ClInclude Include="SceneTown.h">
       <Filter>Scene</Filter>
     </ClInclude>
@@ -717,6 +726,9 @@
       <Filter>GamePlay\Data</Filter>
     </ClInclude>
     <ClInclude Include="GameSession.h">
+      <Filter>GamePlay\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveSystem.h">
       <Filter>GamePlay\Data</Filter>
     </ClInclude>
     <ClInclude Include="SceneWareHouse.h">

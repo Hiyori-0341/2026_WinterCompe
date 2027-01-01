@@ -14,6 +14,7 @@ enum class SceneType
 	Warehouse,
     BuildSelect,
     Quest,
+    Shop,
     Game,
     GameOver,
     Result
@@ -24,6 +25,9 @@ class SceneManager
 public:
     static SceneManager& Instance();
     bool Init();
+    bool NewGame();
+    bool ContinueGame();
+    bool SaveGame();
     void Shutdown();
     void RequestChange(SceneType type);
     void Update();
@@ -43,6 +47,7 @@ public:
         unsigned int seed);
 
     bool SelectBuild(BuildID id);
+    BuildUnlockResult UnlockBuild(BuildID id);
     bool AcceptQuest(QuestInstanceID id);
 
     bool DepositItem(const InventoryItem& item);

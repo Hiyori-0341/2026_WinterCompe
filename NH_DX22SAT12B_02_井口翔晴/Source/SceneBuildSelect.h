@@ -1,4 +1,6 @@
 #pragma once
+#include <vector>
+#include "BuildData.h"
 #include "Scene.h"
 #include "MenuRenderer.h"
 
@@ -14,6 +16,7 @@ public:
 private:
     MenuRenderer m_renderer;
 
+    std::vector<BuildID> m_buildIDs;
     int m_selectedIndex = 0;
 };
 

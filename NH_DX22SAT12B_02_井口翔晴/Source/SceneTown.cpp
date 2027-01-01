@@ -15,6 +15,7 @@ namespace
         Depart,
 		Warehouse,
         Quest,
+        Shop,
         Title,
     };
 
@@ -29,6 +30,7 @@ namespace
         { u8"開始ビルドを選ぶ", TownAction::BuildSelect },
         { u8"倉庫", TownAction::Warehouse },
         { u8"クエスト一覧", TownAction::Quest },
+        { u8"ショップ", TownAction::Shop },
         { u8"タイトルへ戻る", TownAction::Title },
     };
 }
@@ -87,6 +89,10 @@ void SceneTown::Update()
             }
             break;
         }
+
+        case TownAction::Shop:
+            manager.RequestChange(SceneType::Shop);
+            break;
 
         case TownAction::Title:
             manager.RequestChange(SceneType::Title);

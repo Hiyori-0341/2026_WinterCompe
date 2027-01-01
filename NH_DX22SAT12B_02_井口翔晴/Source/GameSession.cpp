@@ -77,6 +77,12 @@ namespace
 void GameSession::Reset()
 {
     m_selectedBuild = BuildID::Standard;
+    m_unlockedBuilds.fill(false);
+    for (std::size_t i = 0; i < m_unlockedBuilds.size(); ++i)
+    {
+        const auto* data = FindBuildData(static_cast<BuildID>(i));
+        m_unlockedBuilds[i] = data && data->unlock.initiallyUnlocked;
+    }
     m_townInventory.Clear();
     m_warehouse.Clear();
     m_questBook.Clear();
@@ -98,7 +104,7 @@ BuildID GameSession::GetSelectedBuild() const
 
 bool GameSession::SelectBuild(BuildID id)
 {
-    if (!FindBuildData(id))
+    if (!IsBuildUnlocked(id))
     {
         return false;
     }
@@ -314,4 +320,51 @@ void GameSession::RefillQuestSlots()
             ++counts[i];
         }
     }
+}
+
+bool GameSession::IsBuildUnlocked(BuildID id) const
+{
+    const auto index = static_cast<std::size_t>(id);
+    return FindBuildData(id) && index < m_unlockedBuilds.size()
+        && m_unlockedBuilds[index];
+}
+
+std::vector<BuildID> GameSession::GetUnlockedBuildIDs() const
+{
+    std::vector<BuildID> ids;
+    for (std::size_t i = 0; i < m_unlockedBuilds.size(); ++i)
+    {
+        const auto id = static_cast<BuildID>(i);
+        if (IsBuildUnlocked(id)) ids.push_back(id);
+    }
+    return ids;
+}
+
+BuildUnlockResult GameSession::UnlockBuild(BuildID id)
+{
+    if (m_runInProgress) return BuildUnlockResult::Busy;
+    const auto* data = FindBuildData(id);
+    if (!data) return BuildUnlockResult::InvalidBuild;
+    if (IsBuildUnlocked(id)) return BuildUnlockResult::AlreadyUnlocked;
+    const auto& cost = data->unlock;
+    if (cost.money < 0) return BuildUnlockResult::InvalidCost;
+    for (const auto& material : cost.materials)
+    {
+        if (material.count <= 0 || static_cast<std::size_t>(material.id)
+            >= static_cast<std::size_t>(MaterialID::Count))
+            return BuildUnlockResult::InvalidCost;
+    }
+    if (m_money < cost.money) return BuildUnlockResult::NotEnoughMoney;
+
+    // 倉庫のコピーで支払いを行い、全て成功した場合だけ反映する。
+    Inventory nextWarehouse = m_warehouse;
+    for (const auto& material : cost.materials)
+    {
+        if (!nextWarehouse.RemoveMaterial(material.id, material.count))
+            return BuildUnlockResult::NotEnoughMaterials;
+    }
+    m_warehouse = nextWarehouse;
+    m_money -= cost.money;
+    m_unlockedBuilds[static_cast<std::size_t>(id)] = true;
+    return BuildUnlockResult::Success;
 }

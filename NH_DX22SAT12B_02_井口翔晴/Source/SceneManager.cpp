@@ -6,6 +6,8 @@
 #include "SceneBuildSelect.h"
 #include "SceneTown.h"  
 #include "SceneQuest.h"
+#include "SceneShop.h"
+#include "SaveSystem.h"
 #include "SceneWarehouse.h"
 
 SceneManager& SceneManager::Instance() { static SceneManager instance; return instance; }
@@ -31,6 +33,7 @@ std::unique_ptr<Scene> SceneManager::CreateScene(SceneType type)
 	if (type == SceneType::Town)        return std::make_unique<SceneTown>();
 	if (type == SceneType::Warehouse)   return std::make_unique<SceneWarehouse>();
 	if (type == SceneType::Quest)       return std::make_unique<SceneQuest>();
+    if (type == SceneType::Shop) return std::make_unique<SceneShop>();
     return std::make_unique<SceneTitle>();
 }
 void SceneManager::Shutdown()
@@ -73,6 +76,7 @@ void SceneManager::SetRunResult(
     m_runResult = result;
 
     m_gameSession.ApplyRunResult(result);
+    SaveGame();
 }
 
 const RunResult& SceneManager::GetRunResult() const
@@ -158,6 +162,11 @@ bool SceneManager::RequestStartBuild(
     BuildID id,
     unsigned int seed)
 {
+    if (!m_gameSession.IsBuildUnlocked(id))
+    {
+        return false;
+    }
+
     const auto config =
         MakeRunStartConfig(id, seed);
 
@@ -186,7 +195,9 @@ bool SceneManager::SelectBuild(BuildID id)
         return false;
     }
 
-    return m_gameSession.SelectBuild(id);
+    const bool success = m_gameSession.SelectBuild(id);
+    if (success) SaveGame();
+    return success;
 }
 
 bool SceneManager::AcceptQuest(QuestInstanceID id)
@@ -196,7 +207,9 @@ bool SceneManager::AcceptQuest(QuestInstanceID id)
         return false;
     }
 
-    return m_gameSession.AcceptQuest(id);
+    const bool success = m_gameSession.AcceptQuest(id);
+    if (success) SaveGame();
+    return success;
 }
 
 bool SceneManager::DepositItem(
@@ -207,7 +220,9 @@ bool SceneManager::DepositItem(
         return false;
     }
 
-    return m_gameSession.DepositItem(item, 1);
+    const bool success = m_gameSession.DepositItem(item, 1);
+    if (success) SaveGame();
+    return success;
 }
 
 bool SceneManager::WithdrawItem(
@@ -218,7 +233,9 @@ bool SceneManager::WithdrawItem(
         return false;
     }
 
-    return m_gameSession.WithdrawItem(item, 1);
+    const bool success = m_gameSession.WithdrawItem(item, 1);
+    if (success) SaveGame();
+    return success;
 }
 
 QuestReportResult SceneManager::ReportQuest(
@@ -229,5 +246,58 @@ QuestReportResult SceneManager::ReportQuest(
         return QuestReportResult::Busy;
     }
 
-    return m_gameSession.ReportQuest(id);
+    const auto result = m_gameSession.ReportQuest(id);
+    if (result == QuestReportResult::Success) SaveGame();
+    return result;
+}
+BuildUnlockResult SceneManager::UnlockBuild(BuildID id)
+{
+    if (m_transition != Transition::None)
+    {
+        return BuildUnlockResult::Busy;
+    }
+    const auto result = m_gameSession.UnlockBuild(id);
+    if (result == BuildUnlockResult::Success) SaveGame();
+    return result;
+}
+
+bool SceneManager::SaveGame()
+{
+    std::string error;
+    if (SaveSystem::Save(m_gameSession, error)) return true;
+    MessageBoxA(nullptr, error.c_str(), "Save failed - progress is not saved", MB_OK | MB_ICONERROR);
+    return false;
+}
+
+bool SceneManager::NewGame()
+{
+    if (m_transition != Transition::None) return false;
+    GameSession next;
+    next.Reset();
+    std::string error;
+    if (!SaveSystem::Save(next, error))
+    {
+        MessageBoxA(nullptr, error.c_str(), "Cannot start a new game", MB_OK | MB_ICONERROR);
+        return false;
+    }
+    m_gameSession = std::move(next);
+    m_runStartConfig = {};
+    m_runResult = {};
+    RequestChange(SceneType::Town);
+    return true;
+}
+
+bool SceneManager::ContinueGame()
+{
+    if (m_transition != Transition::None) return false;
+    std::string error;
+    if (!SaveSystem::Load(m_gameSession, error))
+    {
+        MessageBoxA(nullptr, error.c_str(), "Load failed - save file was not changed", MB_OK | MB_ICONERROR);
+        return false;
+    }
+    m_runStartConfig = {};
+    m_runResult = {};
+    RequestChange(SceneType::Town);
+    return true;
 }

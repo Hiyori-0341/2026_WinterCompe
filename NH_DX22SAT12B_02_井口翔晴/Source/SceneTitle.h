@@ -1,8 +1,6 @@
 #pragma once
 #include "Scene.h"
-#include "Texture.h"
-#include "UIBase.h"
-
+#include "MenuRenderer.h"
 class SceneTitle final : public Scene
 {
 public:
@@ -10,11 +8,11 @@ public:
     void Update() override;
     void Draw() override;
 private:
-    class Panel final : public UIBase {
-    public:
-        void Update(float) override {}
-        void Draw() override {}
-    } m_panel;
-    Texture m_white;
-    float m_elapsed = 0.0f;
+    enum class Stage { Prompt, Menu, ConfirmNew };
+    MenuRenderer m_renderer;
+    Stage m_stage = Stage::Prompt;
+    bool m_hasSave = false;
+    bool m_confirmYes = false;
+    int m_selectedIndex = 0;
+    float m_elapsed = 0;
 };

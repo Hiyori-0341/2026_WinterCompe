@@ -21,6 +21,7 @@ public:
     const std::vector<QuestInstance>& GetHistory() const;
     void ArchiveReported();
 private:
+    friend class SaveSystem;
     bool HasQuestID(QuestInstanceID id) const;
     static constexpr int MAX_ACTIVE_QUESTS = 3;
     QuestInstance* FindMutable(QuestInstanceID id);

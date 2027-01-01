@@ -13,8 +13,11 @@ SceneBuildSelect::SceneBuildSelect()
         .GetGameSession()
         .GetSelectedBuild();
 
-    m_selectedIndex =
-        static_cast<int>(selected);
+    m_buildIDs = SceneManager::Instance().GetGameSession().GetUnlockedBuildIDs();
+    for (std::size_t i = 0; i < m_buildIDs.size(); ++i)
+    {
+        if (m_buildIDs[i] == selected) m_selectedIndex = static_cast<int>(i);
+    }
 
     if (!m_renderer.Init())
     {
@@ -43,10 +46,12 @@ void SceneBuildSelect::Update()
         return;
     }
 
+    if (m_buildIDs.empty()) return;
+
     if (input.IsTrigger(InputAction::Decide))
     {
         const BuildID id =
-            static_cast<BuildID>(m_selectedIndex);
+            m_buildIDs[m_selectedIndex];
 
         auto& manager = SceneManager::Instance();
 
@@ -67,7 +72,7 @@ void SceneBuildSelect::Update()
     if (up != down)
     {
         const int count =
-            static_cast<int>(BuildID::Count);
+            static_cast<int>(m_buildIDs.size());
 
         const int step = up ? -1 : 1;
 
@@ -95,12 +100,12 @@ void SceneBuildSelect::Draw()
         28);
 
     const int count =
-        static_cast<int>(BuildID::Count);
+        static_cast<int>(m_buildIDs.size());
 
     for (int i = 0; i < count; ++i)
     {
         const auto* data =
-            FindBuildData(static_cast<BuildID>(i));
+            FindBuildData(m_buildIDs[i]);
 
         if (!data)
         {
@@ -122,8 +127,8 @@ void SceneBuildSelect::Draw()
             { 260.0f, y });
     }
 
-    const auto* selected = FindBuildData(
-        static_cast<BuildID>(m_selectedIndex));
+    const auto* selected = m_buildIDs.empty() ? nullptr
+        : FindBuildData(m_buildIDs[m_selectedIndex]);
 
     if (selected)
     {

@@ -10,19 +10,22 @@ namespace
             u8"標準",
             u8"回復薬が多い、安定した構成",
             WeaponID::StarterGun,
-            2
+            2,
+            { true, 0, {} }
         },
         {
             u8"拡散",
             u8"近距離で複数の弾を当てる構成",
             WeaponID::ShotGun,
-            1
+            1,
+            { false, 300, {} }
         },
         {
             u8"連射",
             u8"素早い連射で攻撃する構成",
             WeaponID::RapidGun,
-            1
+            1,
+            { false, 500, { { MaterialID::Jelly, 5 }, { MaterialID::MagicShard, 3 } } }
         },
     };
 

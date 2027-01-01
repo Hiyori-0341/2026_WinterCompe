@@ -178,6 +178,7 @@
     <ClCompile Include="ConsumableFactory.cpp" />
     <ClCompile Include="FloorItemGenerator.cpp" />
     <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="SaveSystem.cpp" />
     <ClCompile Include="GameSession.cpp" />
     <ClCompile Include="HealingPotion.cpp" />
     <ClCompile Include="InventoryWindow.cpp" />
@@ -237,6 +238,7 @@
     <ClCompile Include="ReturnGate.cpp" />
     <ClCompile Include="RowMouseInput.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SceneShop.cpp" />
     <ClCompile Include="SceneBuildSelect.cpp" />
     <ClCompile Include="SceneGame.cpp" />
     <ClCompile Include="SceneGameOver.cpp" />
@@ -270,6 +272,7 @@
     <ClInclude Include="ConsumableItem.h" />
     <ClInclude Include="FloorItemGenerator.h" />
     <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="SaveSystem.h" />
     <ClInclude Include="GameSession.h" />
     <ClInclude Include="HealingPotion.h" />
     <ClInclude Include="InventoryItem.h" />
@@ -310,6 +313,7 @@
     <ClInclude Include="RandomQuest.h" />
     <ClInclude Include="RowMouseInput.h" />
     <ClInclude Include="RunStartConfig.h" />
+    <ClInclude Include="SceneShop.h" />
     <ClInclude Include="SceneBuildSelect.h" />
     <ClInclude Include="SceneQuest.h" />
     <ClInclude Include="SceneTown.h" />
