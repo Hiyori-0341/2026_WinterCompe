@@ -406,7 +406,8 @@ bool SuspendSystem::Restore(SceneGame& g, const SuspendData& d, std::string& err
         g.m_weaponStatusWindow.Close();
         g.m_camera.SetTargetPos(d.position);
         g.m_camera.Update();
-        g.m_hud.Update(0, p.m_health, g.m_run.floor);
+        g.m_hud.Update(0, p.m_health, g.m_run.floor,
+        g.m_player.GetEquipmentWeapon());
         g.m_hud.ResetBossHealth();
         g.m_hud.UpdateBossHealth(0, manager.GetBossHealthInfo());
         return true;

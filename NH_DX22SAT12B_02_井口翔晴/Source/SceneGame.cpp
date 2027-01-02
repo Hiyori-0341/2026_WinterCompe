@@ -198,7 +198,8 @@ void SceneGame::Update()
             m_hud.Update(
                 0.0f,
                 m_player.GetHealth(),
-                m_run.floor);
+                m_run.floor, 
+                m_player.GetEquipmentWeapon());
         }
 
         if (m_menu.ConsumeSuspendRequest())
@@ -226,7 +227,7 @@ void SceneGame::Update()
         m_deadTimer += dt;
         m_playerBullets.Update(dt);
         m_hud.Update(dt, m_player.GetHealth(),
-            m_run.floor);
+            m_run.floor, m_player.GetEquipmentWeapon());
 		m_hud.UpdateBossHealth(dt, m_enemies.GetBossHealthInfo());
 
         if (m_deadTimer >= GAMEOVER_DELAY)
@@ -417,7 +418,7 @@ void SceneGame::Update()
         m_stairsUnlocked = true;
 	}
 
-    m_hud.Update(dt, m_player.GetHealth(),m_run.floor);
+    m_hud.Update(dt, m_player.GetHealth(),m_run.floor,m_player.GetEquipmentWeapon());
 
 
 

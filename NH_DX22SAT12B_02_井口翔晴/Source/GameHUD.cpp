@@ -3,6 +3,7 @@
 #include "Defines.h"
 #include "TextRenderer.h"
 #include "TextStyle.h"
+#include "WeaponInstance.h"
 #include <string>
 
 namespace
@@ -89,7 +90,11 @@ GameHUD::GameHUD()
 
 }
 
-void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor)
+void GameHUD::Update(
+	float deltaTime,
+	const Health& playerHealth,
+	int floor,
+	const WeaponInstance& weapon)
 {
 	m_hitFlash -= deltaTime;
 	if (m_hitFlash < 0.0f) m_hitFlash = 0.0f;
@@ -100,6 +105,12 @@ void GameHUD::Update(float deltaTime, const Health& playerHealth, int floor)
 	m_hpGauge.SetFrontColor(HPColor(ratio));
 	m_hpGauge.SetRatio(ratio);
 	m_hpGauge.Update(deltaTime);
+
+	m_loadedAmmo = weapon.GetLoadedAmmo();
+	m_reserveAmmo = weapon.GetReserveAmmo();
+	m_infiniteReserveAmmo = weapon.HasInfiniteReserve();
+	m_reloading = weapon.IsReloading();
+
 }
 
 void GameHUD::Draw()
@@ -147,6 +158,32 @@ void GameHUD::DrawTexts()
 	text.DrawString(
 		u8"階層" + std::to_string(m_floor),
 		screenWidth - MARGIN ,MARGIN,style);
+
+	// 武器関連のテキスト
+	std::string ammo = std::to_string(m_loadedAmmo) + u8" / ";
+
+	// 予備弾数が無限なら∞を表示する
+	if (m_infiniteReserveAmmo)
+	{
+		ammo += u8"∞";
+	}
+	else
+	{
+		ammo += std::to_string(m_reserveAmmo);
+	}
+
+	// リロード中ならリロード中と表示する
+	if (m_reloading)
+	{
+		ammo = u8"リロード中";
+	}
+
+	// 右下に弾数
+	text.DrawString(
+		ammo,
+		screenWidth - MARGIN,
+		static_cast<float>(SCREEN_HEIGHT) - MARGIN - HUD_FONT_SIZE,
+		style);
 
 	text.SetFontSize(prevSize);
 

@@ -4,6 +4,7 @@
 #include "BossHealthInfo.h"
 
 class Health;
+class WeaponInstance;
 
 /// <summary>
 /// ÉQÅ[ÉÄâÊñ ÇÃHUDÇÇ‹Ç∆ÇﬂÇÈ
@@ -14,7 +15,7 @@ class GameHUD
 public:
 	GameHUD();
 
-	void Update(float deltaTime, const Health& playerHealth, int floor);
+	void Update(float deltaTime, const Health& playerHealth, int floor, const WeaponInstance& weapon);
 	void Draw();
 
 private:
@@ -45,4 +46,10 @@ private:
 	} m_panel;
 
 	float m_hitFlash = 0.0f;
+
+private:
+	int m_loadedAmmo = 0;
+	int m_reserveAmmo = 0;
+	bool m_infiniteReserveAmmo = false;
+	bool m_reloading = false;
 };

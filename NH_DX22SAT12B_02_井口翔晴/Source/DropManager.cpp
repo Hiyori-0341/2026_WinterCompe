@@ -204,6 +204,7 @@ bool DropManager::TryExchangeWeapon(
     auto& groundWeapon =
         std::get<WeaponInstance>(nearest->item);
 
+    equipped.CancelReload();
     std::swap(groundWeapon, equipped);
 
     nearest->age = 0.0f;
@@ -283,7 +284,12 @@ bool DropManager::ExchangeWeapon(
             return false;
         }
 
+        // 地面に落とす武器のリロードをキャンセル
+        equipped.CancelReload();
+
+        // 装備中の武器と地面の武器を交換
         std::swap(*weapon, equipped);
+
         drop.age = 0.0f;
 
         return true;
