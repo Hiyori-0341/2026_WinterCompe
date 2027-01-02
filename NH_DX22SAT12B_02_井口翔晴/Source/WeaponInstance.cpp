@@ -245,3 +245,11 @@ bool WeaponInstance::IsMagazineEmpty() const
 {
     return m_loadedAmmo <= 0;
 }
+
+bool WeaponInstance::IsOutofAmmo() const
+{
+    return 
+        !m_infiniteReserveAmmo &&
+         m_loadedAmmo <= 0 &&
+         m_reserveAmmo <= 0;
+}

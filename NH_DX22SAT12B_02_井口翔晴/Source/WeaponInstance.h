@@ -37,6 +37,9 @@ public:
     void SetInfiniteReserve();
 	bool IsMagazineEmpty()const;                     // ’e‘q‚ª‹ó‚©‚Ç‚¤‚©
 
+    // ’eØ‚ê”»’è
+    bool IsOutofAmmo() const;
+
 private:
     WeaponID m_id = WeaponID::Count;
     WeaponStats m_stats{};

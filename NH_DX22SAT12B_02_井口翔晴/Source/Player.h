@@ -55,6 +55,7 @@ public:
 	
 private:
 	WeaponInstance m_weapon;
+	WeaponInstance m_baseWeapon;
 
 	float m_fireTimer;
 	float m_radius;

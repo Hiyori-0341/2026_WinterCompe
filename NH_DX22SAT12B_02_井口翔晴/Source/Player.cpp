@@ -54,12 +54,21 @@ bool Player::Init(WeaponID initialWeapon)
 	// ‰Šú•Ší‚Í—\”õ’e‘q‚ð–³ŒÀ‚É‚·‚é
 	m_weapon.SetInfiniteReserve();
 
+	// ‰Šú•Ší‚ð•Ê‚Å•Û‘¶‚µ‚Ä‚¨‚­
+	m_baseWeapon = m_weapon;
+
 	return m_renderer.Load(
 		ASSET("Model/Player.fbx"));
 }
 
 void Player::Update(float deltaTime)
 {
+	// ŠŽ‚µ‚Ä‚¢‚é•Ší‚ª’eØ‚ê‚É‚È‚Á‚½‚çA‰Šú•Ší‚É•Ší‚ð–ß‚·
+	if (m_weapon.IsOutofAmmo())
+	{
+		m_weapon = m_baseWeapon;
+	}
+
 	if (m_invincibleTimer > 0.0f)
 	{
 		m_invincibleTimer -= deltaTime;

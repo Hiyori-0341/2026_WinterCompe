@@ -61,10 +61,21 @@ namespace
                 + u8" •b",
 
             std::string(u8"“¯”­Ë”: ")
-                + std::to_string(data->projectileCount)
+                + std::to_string(data->projectileCount),
+
+            std::string(u8"ƒ}ƒKƒWƒ“ƒTƒCƒY: ")
+                + Number(stats.magazineSize),
+
+            std::string(u8"—\”õ’e‘q: ")
+                + Number(stats.reserveAmmo),
+
+            std::string(u8"ƒŠƒ[ƒhŠÔ: ")
+                + Number(stats.reloadTime)
+                + u8"•b"
+
         };
 
-        for (int i = 0; i < 5; ++i)
+        for (int i = 0; i < 7; ++i)
         {
             renderer.DrawLabel(
                 rows[i],
