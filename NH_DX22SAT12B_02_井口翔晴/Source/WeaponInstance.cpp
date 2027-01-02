@@ -12,6 +12,17 @@ bool WeaponInstance::Init(WeaponID id)
 
     m_id = id;
     m_stats = data->stats;
+    
+    // 装填数をMAXにし、予備弾倉を設定
+    m_loadedAmmo = m_stats.magazineSize;
+    m_reserveAmmo = m_stats.reserveAmmo;
+
+
+    // 初期銃なら予備弾倉を無限にする
+    m_infiniteReserveAmmo = false;
+
+    // リロードタイマーを0にする
+    m_reloadTimer = 0.0f;
 
     return true;
 }
@@ -32,9 +43,9 @@ bool WeaponInstance::InitRandom(
         return true;
     }
 
-    // 各性能を基準値の80～120%で抽選する
+    // 各性能を基準値の80～160%で抽選する
     std::uniform_real_distribution<float>
-        multiplier(0.8f, 1.2f);
+        multiplier(0.8f, 1.6f);
 
     m_stats.damage *= multiplier(random);
 
@@ -66,14 +77,28 @@ const WeaponStats& WeaponInstance::GetStats() const
 bool WeaponInstance::CreateShots(
     const DirectX::XMFLOAT3& position,
     const DirectX::XMFLOAT3& forward,
-    std::vector<ShotRequest>& output) const
+    std::vector<ShotRequest>& output)
 {
+    // リロード中は射撃不可
+    if (IsReloading())
+    {
+        return false;
+	}
+
     const auto* data = FindWeaponData(m_id);
 
+	// 武器データが見つからない場合は発射しない
+	// 弾数が0以下の場合は発射しない
     if (!data || data->projectileCount <= 0)
     {
         return false;
     }
+
+	// 残り弾数が0以下の場合はリロード処理を挟む
+    if (m_loadedAmmo <= 0)
+    {
+        return false;
+	}
 
     // 地面上の発射方向を正規化する
     const float length = std::sqrt(
@@ -141,5 +166,82 @@ bool WeaponInstance::CreateShots(
         output.push_back(shot);
     }
 
+    // 弾薬を減らす
+    m_loadedAmmo--;
+
+
     return true;
+}
+
+bool WeaponInstance::StartReload()
+{
+	// 無効な武器ならリロードできない
+    if (!IsValid()) return false;
+
+	// すでに満タンならリロードできない
+	if (m_loadedAmmo >= m_stats.magazineSize) return false;
+
+	// 既にリロード中ならリロードできない
+	if (IsReloading()) return false;
+
+	// 予備弾倉が無い場合で、無限じゃない場合はリロードできない
+	if (!m_infiniteReserveAmmo && m_reserveAmmo <= 0) return false;
+
+	// リロードタイマーを設定する
+	m_reloadTimer = m_stats.reloadTime;
+
+    return true;
+}
+
+void WeaponInstance::UpdateReload(float deltaTime)
+{
+	// リロード中でなければ何もしない
+	if (!IsReloading()) return;
+
+    // 残り時間を減らす
+	m_reloadTimer -= deltaTime;
+
+	// リロードが完了したら弾を補充する
+    if (m_reloadTimer <= 0.0f)
+    {
+		m_reloadTimer = 0.0f;
+
+        // 補充に必要な弾の計算
+		int need = m_stats.magazineSize - m_loadedAmmo;
+
+        // 予備弾が有限の場合
+        if (!m_infiniteReserveAmmo)
+        {
+            // 予備弾が足りない場合は、補充できるだけ補充する
+            if (m_reserveAmmo < need)
+            {
+                need = m_reserveAmmo;
+            }
+            // 予備弾を減らす
+            m_reserveAmmo -= need;
+		}
+
+		// 装填数を増やす
+		m_loadedAmmo += need;
+    }
+}
+
+void WeaponInstance::CancelReload()
+{
+	m_reloadTimer = 0.0f;
+}
+
+bool WeaponInstance::IsReloading() const
+{
+    return m_reloadTimer > 0.0f;
+}
+
+void WeaponInstance::SetInfiniteReserve()
+{
+	m_infiniteReserveAmmo = true;
+}
+
+bool WeaponInstance::IsMagazineEmpty() const
+{
+    return m_loadedAmmo <= 0;
 }

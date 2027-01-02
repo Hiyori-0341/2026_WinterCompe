@@ -277,16 +277,18 @@ InputManager::Binding InputManager::GetBinding(InputAction action) const
 {
     switch (action)
     {
-	case InputAction::Fire:     return { VK_LBUTTON, 0, XINPUT_GAMEPAD_RIGHT_SHOULDER };
-    case InputAction::Decide:   return { VK_RETURN, 0, XINPUT_GAMEPAD_A};
-    case InputAction::Cancel:   return { VK_ESCAPE, 0, XINPUT_GAMEPAD_B};
-    case InputAction::Pause:    return { 'P', 0, XINPUT_GAMEPAD_START};
-    case InputAction::Up:       return { VK_UP, 'W', XINPUT_GAMEPAD_DPAD_UP};
-    case InputAction::Down:     return { VK_DOWN, 'S', XINPUT_GAMEPAD_DPAD_DOWN};
-    case InputAction::Left:     return { VK_LEFT, 'A', XINPUT_GAMEPAD_DPAD_LEFT};
-    case InputAction::Right:    return { VK_RIGHT, 'D', XINPUT_GAMEPAD_DPAD_RIGHT};
-    case InputAction::Reset:    return { 'R', 0, XINPUT_GAMEPAD_X};
-    case InputAction::Interact: return { 'F', 0, XINPUT_GAMEPAD_Y };
+	case InputAction::Fire:     return { VK_LBUTTON, 0,  XINPUT_GAMEPAD_RIGHT_SHOULDER };
+	case InputAction::Dash:     return { VK_RBUTTON, 0,  XINPUT_GAMEPAD_LEFT_SHOULDER };
+    case InputAction::Reload:   return { 'R',        0,  XINPUT_GAMEPAD_X };
+    case InputAction::Decide:   return { VK_RETURN,  0,  XINPUT_GAMEPAD_A};
+    case InputAction::Cancel:   return { VK_ESCAPE,  0,  XINPUT_GAMEPAD_B};
+    case InputAction::Pause:    return { VK_ESCAPE,  0,  XINPUT_GAMEPAD_START};
+    case InputAction::Up:       return { VK_UP,     'W', XINPUT_GAMEPAD_DPAD_UP};
+    case InputAction::Down:     return { VK_DOWN,   'S', XINPUT_GAMEPAD_DPAD_DOWN};
+    case InputAction::Left:     return { VK_LEFT,   'A', XINPUT_GAMEPAD_DPAD_LEFT};
+    case InputAction::Right:    return { VK_RIGHT,  'D', XINPUT_GAMEPAD_DPAD_RIGHT};
+    case InputAction::Reset:    return { 'R',        0,  XINPUT_GAMEPAD_X};
+    case InputAction::Interact: return { 'F',        0,  XINPUT_GAMEPAD_Y };
     }
 
     return {};

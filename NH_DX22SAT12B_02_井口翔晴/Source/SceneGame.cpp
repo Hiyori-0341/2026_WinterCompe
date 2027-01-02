@@ -41,14 +41,6 @@ namespace
     }
 }
 
-DemoCamera::DemoCamera()
-{
-    m_pos = {0.0f, 8.0f, -10.0f};
-    m_near = 0.1f;
-    m_far = 100.0f;
-}
-
-
 SceneGame::SceneGame(const RunStartConfig& config, bool buildFirstFloor)
 {
     // マップや床アイテムの生成に使う
@@ -225,13 +217,6 @@ void SceneGame::Update()
             return;
         }
     }
-
-
-    // タイトルに戻る処理
-    //if (input.IsTrigger(InputAction::Cancel)) {
-    //    SceneManager::Instance().RequestChange(SceneType::Title);
-    //    return;
-    //}
 
     // 死亡後、操作を止めて、少し待ってからシーンを切り替える
     if (m_player.GetHealth().IsDead())

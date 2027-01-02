@@ -27,9 +27,22 @@ public:
     bool CreateShots(
         const DirectX::XMFLOAT3& position,
         const DirectX::XMFLOAT3& forward,
-        std::vector<ShotRequest>& output) const;
+        std::vector<ShotRequest>& output);
+
+    //リロード処理
+    bool StartReload();                     // 満タン、予備弾倉無し、リロード中ならfalse 
+    void UpdateReload(float deltaTime);     // リロード完了したら弾をほじゅうする
+    void CancelReload();                    // 持ち替え、リロードキャンセルに使用
+    bool IsReloading()const;                // リロードしているか
+    void SetInfiniteReserve();
+	bool IsMagazineEmpty()const;                     // 弾倉が空かどうか
 
 private:
     WeaponID m_id = WeaponID::Count;
     WeaponStats m_stats{};
+
+	int m_loadedAmmo = 0;   // 現在装填されている弾数
+	int m_reserveAmmo = 0;  // 所持している予備弾数
+	bool m_infiniteReserveAmmo = false; // 予備弾数が無限かどうか 初期武器はtrue
+	float m_reloadTimer = 0.0f; // リロード中の残り時間（秒）
 };

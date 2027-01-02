@@ -19,6 +19,8 @@ public:
 	void Update(float deltaTime);
 	void UpdateAim(const DirectX::XMFLOAT3& target);
 	void UpdateFire(float deltaTime);
+	void UpdateDash(float deltaTime);
+
 
 	void Draw(const Camera& camera);
 #ifdef _DEBUG
@@ -46,6 +48,7 @@ private:
 	float m_aimYaw;
 	float m_modelYawOffset;
 
+// 武器関連
 public:
 	const WeaponInstance& GetEquipmentWeapon() const;
 	bool EquipWeapon(const WeaponInstance& weapon);
@@ -54,9 +57,9 @@ private:
 	WeaponInstance m_weapon;
 
 	float m_fireTimer;
-
-
 	float m_radius;
+
+// 体力関連
 public:
 	Health& GetHealth();
 	const Health& GetHealth() const;
@@ -64,12 +67,26 @@ public:
 private:
 	Health m_health;
 
+//ダメージ.無敵時間関連
 public:
-	// ダメージを受ける
 	bool TakeDamage(float damage);
 	bool IsInvincible() const;
 
 private:
 	float m_invincibleTimer;
-	
+
+// ダッシュ関連
+public:
+	bool IsDashing() const;
+
+private:
+
+	bool m_isDashing;				  // ダッシュ中かどうか
+
+	DirectX::XMFLOAT2 m_dashDirection;			  // ダッシュ方向
+
+	float m_dashTimer;				  // ダッシュ時間
+	float m_dashCooldownTimer;		  // ダッシュCT
+	float m_dashSpeed;				  // ダッシュ速度
+
 };
