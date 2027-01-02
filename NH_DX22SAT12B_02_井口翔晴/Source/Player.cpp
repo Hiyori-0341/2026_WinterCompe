@@ -9,6 +9,9 @@
 #endif
 
 constexpr float PLAYER_MOVE_SPEED = 3.0f;
+constexpr float PLAYER_DASH_SPEED = 10.0f;
+constexpr float PLAYER_DASH_COOLDOWN = 1.0f;
+constexpr float PLAYER_DASH_DURATION = 0.25f;
 constexpr float PLAYER_INVINCIBLE_TIME = 0.5f;	// 被弾後の無敵時間
 
 Player::Player()
@@ -21,6 +24,11 @@ Player::Player()
 	, m_health(100.0f)
 	, m_radius(0.4f)
 	, m_invincibleTimer(0.0f)
+	, m_dashTimer(PLAYER_DASH_DURATION)
+	, m_dashCooldownTimer(PLAYER_DASH_COOLDOWN)
+	, m_dashSpeed(PLAYER_DASH_SPEED)
+	, m_isDashing(false)
+	, m_dashDirection({ 0.0f, 0.0f })
 {}
 
 Player::~Player()
@@ -33,10 +41,18 @@ bool Player::Init(WeaponID initialWeapon)
 	m_fireTimer = 0.0f;
 	m_pendingShots.clear();
 
+	m_isDashing = false;
+	m_dashTimer			= 0.0f;
+	m_dashCooldownTimer = 0.0f;
+	m_invincibleTimer   = 0.0f;
+
 	if (!m_weapon.Init(initialWeapon))
 	{
 		return false;
 	}
+
+	// 初期武器は予備弾倉を無限にする
+	m_weapon.SetInfiniteReserve();
 
 	return m_renderer.Load(
 		ASSET("Model/Player.fbx"));
@@ -50,16 +66,75 @@ void Player::Update(float deltaTime)
 		if (m_invincibleTimer < 0.0f) m_invincibleTimer = 0.0f;
 	}
 
+	if (m_dashCooldownTimer > 0.0f)
+	{
+		m_dashCooldownTimer -= deltaTime;
+
+		// 0以下になったらダッシュ状態を解除する
+		if (m_dashCooldownTimer < 0.0f)
+		{
+			m_dashCooldownTimer = 0.0f;
+		}
+	}
+
 	InputManager &input = InputManager::Instance();
 
+	// リロード時間を更新
+	m_weapon.UpdateReload(deltaTime);
+
+	const bool reloadPressed = input.IsTrigger(InputAction::Reload);
+	const bool emptyFirePressed = 
+		input.IsTrigger(InputAction::Fire) && m_weapon.IsMagazineEmpty();
+
+	// リロード入力
+	if (reloadPressed || emptyFirePressed)
+	{
+		m_weapon.StartReload();
+	}
+
+	// 移動入力の取得
 	const Float2 axis = input.GetMoveAxis();
 
-	// 入力方向の横をX、縦をZに対応
-	m_transform.Translate({
-		axis.x * m_moveSpeed * deltaTime,
-		0.0f,
-		axis.y * m_moveSpeed * deltaTime
-		});
+
+
+	// ダッシュ関連の更新
+	if (input.IsTrigger(InputAction::Dash) && !m_isDashing
+		&& m_dashCooldownTimer <= 0.0f
+		&& !m_isDashing)
+	{
+		// 方向を保存して、フラグとタイマーをセット
+		if (axis.x != 0.0f || axis.y != 0.0f)
+		{
+			m_dashDirection.x = axis.x;
+			m_dashDirection.y = axis.y;
+		}
+		else
+		{
+			// 入力がない場合は、現在の向きに沿ってダッシュする
+			const auto forward = GetForward();
+			m_dashDirection = { forward.x, forward.z };
+		}
+
+		m_isDashing = true;
+		m_dashTimer = PLAYER_DASH_DURATION;
+	}
+
+	if (m_isDashing)
+	{
+		// ダッシュ処理
+		UpdateDash(deltaTime);
+
+	}
+	else
+	{
+		// 通常移動処理
+		// 入力方向の横をX、縦をZに対応
+		m_transform.Translate({
+			axis.x * m_moveSpeed * deltaTime,
+			0.0f,
+			axis.y * m_moveSpeed * deltaTime
+			});
+	}
 }
 
 void Player::UpdateAim(
@@ -117,6 +192,33 @@ void Player::UpdateFire(float deltaTime)
 	{
 		m_fireTimer =
 			m_weapon.GetStats().fireInterval;
+	}
+}
+
+void Player::UpdateDash(float deltaTime)
+{
+	m_dashTimer -= deltaTime;
+	if (m_dashTimer <= 0.0f)
+	{
+		m_isDashing = false;
+		m_dashCooldownTimer = PLAYER_DASH_COOLDOWN;
+	}
+	else
+	{
+		// ダッシュ中の移動処理
+		const float length = std::sqrt(
+			m_dashDirection.x * m_dashDirection.x +
+			m_dashDirection.y * m_dashDirection.y);
+		if (length > 0.0001f)
+		{
+			const float dx = m_dashDirection.x / length;
+			const float dz = m_dashDirection.y / length;
+			m_transform.Translate({
+				dx * m_dashSpeed * deltaTime,
+				0.0f,
+				dz * m_dashSpeed * deltaTime
+				});
+		}
 	}
 }
 
@@ -217,7 +319,12 @@ bool Player::TakeDamage(float damage)
 
 bool Player::IsInvincible() const
 {
-	return m_invincibleTimer > 0.0f;
+	return m_invincibleTimer > 0.0f || m_isDashing;
+}
+
+bool Player::IsDashing() const
+{
+	return m_isDashing;
 }
 
 float Player::GetRadius() const

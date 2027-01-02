@@ -4,6 +4,8 @@
 enum class InputAction
 {
     Fire,
+    Reload,
+	Dash,
     Decide, 
     Cancel,
     Pause, 

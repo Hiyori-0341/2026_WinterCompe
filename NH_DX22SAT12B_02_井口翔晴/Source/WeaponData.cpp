@@ -12,11 +12,17 @@ namespace
             {
                 1.0f,   // damage
                 0.15f,  // fireInterval
+
                 12.0f,  // bulletSpeed
                 1.5f,   // bulletLifeTime
                 0.15f,  // bulletRadius
+                
                 0.5f,   // muzzleDistance
                 0.5f,   // muzzleHeight
+
+				12,     // magazineSize
+				1.0f,   // reloadTime
+                100
             },
             1,
             0.0f,
@@ -32,6 +38,9 @@ namespace
                 0.15f,
                 0.5f,
                 0.5f,
+                5,
+                1.0f,
+                50
             },
             3,
             30.0f,
@@ -47,6 +56,9 @@ namespace
                 0.12f,
                 0.5f,
                 0.5f,
+				25,
+                2.0f,
+                250
             },
             1,
             0.0f,
