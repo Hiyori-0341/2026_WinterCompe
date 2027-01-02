@@ -253,3 +253,18 @@ bool WeaponInstance::IsOutofAmmo() const
          m_loadedAmmo <= 0 &&
          m_reserveAmmo <= 0;
 }
+
+int WeaponInstance::GetLoadedAmmo() const
+{
+    return m_loadedAmmo;
+}
+
+int WeaponInstance::GetReserveAmmo() const
+{
+    return m_reserveAmmo;
+}
+
+bool WeaponInstance::HasInfiniteReserve() const
+{
+    return m_infiniteReserveAmmo;
+}

@@ -9,9 +9,30 @@
 #include "DungeonMap.h"
 #include "DropItem.h"
 
-struct SuspendInventory { std::vector<int> materials, consumables; };
-struct SuspendWeapon { int id = 0; WeaponStats stats; };
-struct SuspendHealth { float maximum = 1, current = 1; };
+// 中断データの保存形式のバージョン
+inline constexpr int SUSPEND_DATA_VERSION = 2;
+
+struct SuspendInventory
+{
+    std::vector<int> materials, consumables;
+};
+
+// 武器の基本性能とプレイ中に変動する状態
+struct SuspendWeapon
+{
+    int id = 0;
+    WeaponStats stats;
+    int loadedAmmo = 0;             // 現在の装填数
+    int reserveAmmo = 0;            // 現在の予備弾数
+    bool infiniteReserveAmmo = false; // 予備弾が無限か
+    float reloadTimer = 0.0f;       // リロード完了までの残り時間（秒）
+};
+
+struct SuspendHealth
+{
+    float maximum = 1, current = 1;
+};
+
 struct SuspendEnemy
 {
     int type = 0;
@@ -28,6 +49,7 @@ struct SuspendEnemy
     SlimeFanAttackData attack{};
     std::vector<ShotRequest> shots;
 };
+
 struct SuspendDrop
 {
     DropID id = 0;
@@ -36,22 +58,26 @@ struct SuspendDrop
     int kind = 0, item = 0;
     SuspendWeapon weapon;
 };
+
 struct SuspendBullet
 {
     DirectX::XMFLOAT3 position{}, previous{}, velocity{};
     float life = 0, radius = 0, damage = 0;
 };
+
+// 中断時点のゲーム内の状態
 struct SuspendData
 {
-    int version = 1;
+    int version = SUSPEND_DATA_VERSION;
     std::string session;
     int floor = 1, area = 0, normalKills = 0;
     unsigned int seed = 0;
     SuspendInventory inventory;
     QuestRunRecord quests;
-    DirectX::XMFLOAT3 position{}, rotation{}, scale{1,1,1};
+    DirectX::XMFLOAT3 position{}, rotation{}, scale{1, 1, 1};
     SuspendHealth health;
     SuspendWeapon weapon;
+    SuspendWeapon baseWeapon;       // 弾切れ時に戻る初期武器
     float aimYaw = 0, fireTimer = 0, invincibleTimer = 0, elapsed = 0;
     std::vector<ShotRequest> playerShots, enemyShots;
     int width = 0, height = 0, startX = 0, startY = 0, stairsX = 0, stairsY = 0;

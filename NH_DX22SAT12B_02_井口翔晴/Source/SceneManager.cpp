@@ -349,7 +349,7 @@ bool SceneManager::ResumeGame()
     }
     m_gameSession = std::move(next);
     m_runStartConfig = {};
-    m_runStartConfig.initialWeapon = static_cast<WeaponID>(data->weapon.id);
+    m_runStartConfig.initialWeapon = static_cast<WeaponID>(data->baseWeapon.id);
     m_runStartConfig.initialEmergencyPotionCount = 0;
     m_runResult = {};
     m_resumeData = std::move(data);

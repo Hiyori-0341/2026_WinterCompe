@@ -56,33 +56,33 @@ namespace
             std::string(u8"’e‘¬: ")
                 + Number(stats.bulletSpeed),
 
-            std::string(u8"’e‚Ìõ–½: ")
-                + Number(stats.bulletLifeTime)
-                + u8" •b",
-
             std::string(u8"“¯”­Ë”: ")
                 + std::to_string(data->projectileCount),
 
-            std::string(u8"ƒ}ƒKƒWƒ“ƒTƒCƒY: ")
-                + Number(stats.magazineSize),
+            std::string(u8"‘•“U”: ")
+                + std::to_string(weapon.GetLoadedAmmo())
+                + " / "
+                + std::to_string(stats.magazineSize),
 
-            std::string(u8"—\”õ’e‘q: ")
-                + Number(stats.reserveAmmo),
-
+             std::string(u8"—\”õ’e”: ")
+               + (weapon.HasInfiniteReserve()
+                   ? std::string(u8"‡")
+                   : std::to_string(weapon.GetReserveAmmo())),
+            
             std::string(u8"ƒŠƒ[ƒhŠÔ: ")
                 + Number(stats.reloadTime)
                 + u8"•b"
 
         };
 
-        for (int i = 0; i < 7; ++i)
+        for (int i = 0; i < std::size(rows); ++i)
         {
             renderer.DrawLabel(
                 rows[i],
                 {
                     x,
                     y + 82.0f
-                        + 32.0f * static_cast<float>(i)
+                        + 28.0f * static_cast<float>(i)
                 },
                 20);
         }

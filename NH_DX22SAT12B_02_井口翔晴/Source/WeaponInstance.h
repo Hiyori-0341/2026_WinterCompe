@@ -39,6 +39,9 @@ public:
 
     // ’eØ‚ê”»’è
     bool IsOutofAmmo() const;
+	int GetLoadedAmmo() const;
+	int GetReserveAmmo() const;
+	bool HasInfiniteReserve() const;
 
 private:
     WeaponID m_id = WeaponID::Count;
