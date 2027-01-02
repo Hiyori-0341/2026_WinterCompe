@@ -239,13 +239,6 @@ void SceneGame::Update()
         return;
     }
 
-#ifdef _DEBUG
-    if (input.IsTrigger(InputAction::Reset))
-    {
-        m_player.SetPosition(m_floorWorld.GetStartPosition());
-    }
-#endif
-
 	// ゲームプレイ中は、マウスカーソルを非表示にして、照準操作を有効にする
     input.SetGamePlayMouseMode(true);
 

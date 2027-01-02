@@ -13,7 +13,6 @@ enum class InputAction
     Down,
     Left,
     Right,
-    Reset,
 	Interact,
 };
 

@@ -1,4 +1,5 @@
 #include "BossSlime.h"
+#include "EnemyPathing.h"
 #include <cmath>
 
 namespace
@@ -49,6 +50,51 @@ void BossSlime::OnActionStart(const EnemyContext& ctx)
 
 void BossSlime::OnActionUpdate(const EnemyContext& ctx)
 {
+    // プレイヤーとの距離
+    const float dx = ctx.playerPos.x - m_pos.x;
+    const float dz = ctx.playerPos.z - m_pos.z;
+
+    const float distance = std::sqrt(dx * dx + dz * dz);
+
+    // プレイヤーに接近しすぎないようにする
+    const float stopDistance = m_radius + 0.4f;
+
+    if (distance <= stopDistance)
+    {
+        return;
+    }
+
+    // 移動先を取得
+    const auto target = EnemyPathing::NextWaypoint(
+        ctx.map,
+        ctx.distanceField,
+        m_pos,
+        ctx.playerPos,
+        m_radius);
+
+    const float toX = target.x - m_pos.x;
+    const float toZ = target.z - m_pos.z;
+
+    const float toDistance =
+        std::sqrt(toX * toX + toZ * toZ);
+
+    if (toDistance < 0.0001f)
+    {
+        return;
+    }
+
+    // ボスの移動速度を取得
+    const float moveSpeed =
+        GetEnemyData(EnemyType::Boss).moveSpeed;
+
+    // 移動距離を計算
+    const float step = std::fmin(
+        moveSpeed * ctx.deltaTime,
+        std::fmin(toDistance, distance - stopDistance));
+
+    // 座標を更新
+    m_pos.x += toX / toDistance * step;
+    m_pos.z += toZ / toDistance * step;
 }
 
 void BossSlime::OnActionEnd()
@@ -80,13 +126,20 @@ void BossSlime::FireFanShot(const EnemyContext& ctx)
     const float dz = ctx.playerPos.z - m_pos.z;
     const float length = std::sqrt(dx * dx + dz * dz);
 
-    if (length < 0.0001f || m_attack.count <= 0)
+    // 弾数が0以下なら攻撃しない
+    if (m_attack.count <= 0)
     {
         return;
     }
 
-    const float aimX = dx / length;
-    const float aimZ = dz / length;
+    // プレイヤーと座標が一致している場合は
+    // Z軸正方向を基準とする
+    const float aimX =
+        (length >= 0.0001f) ? dx / length : 0.0f;
+
+    const float aimZ =
+        (length >= 0.0001f) ? dz / length : 1.0f;
+
     const float muzzle = m_radius + m_attack.radius;
 
     for (int i = 0; i < m_attack.count; ++i)

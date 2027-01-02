@@ -287,7 +287,6 @@ InputManager::Binding InputManager::GetBinding(InputAction action) const
     case InputAction::Down:     return { VK_DOWN,   'S', XINPUT_GAMEPAD_DPAD_DOWN};
     case InputAction::Left:     return { VK_LEFT,   'A', XINPUT_GAMEPAD_DPAD_LEFT};
     case InputAction::Right:    return { VK_RIGHT,  'D', XINPUT_GAMEPAD_DPAD_RIGHT};
-    case InputAction::Reset:    return { 'R',        0,  XINPUT_GAMEPAD_X};
     case InputAction::Interact: return { 'F',        0,  XINPUT_GAMEPAD_Y };
     }
 
